@@ -24,11 +24,11 @@
   s.src = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';
   s.onload = () => {
     if (reduce || !window.Lenis) return;
-    lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = new window.Lenis({ lerp: 0.12, smoothWheel: true });
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
   };
   document.head.appendChild(s);
-  const scrollTo = (el) => { if (!el) return; lenis ? lenis.scrollTo(el, { duration: 1.4 }) : el.scrollIntoView({ behavior: 'smooth' }); };
+  const scrollTo = (el) => { if (!el) return; lenis ? lenis.scrollTo(el, { duration: 1 }) : el.scrollIntoView({ behavior: 'smooth' }); };
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href'); const t = id === '#top' ? document.body : document.querySelector(id);
     if (t) { e.preventDefault(); id === '#top' ? (lenis ? lenis.scrollTo(0) : scrollTo(document.body)) : scrollTo(t); }
@@ -57,9 +57,9 @@
     if (a.classList.contains('on')) { e.preventDefault(); return; }
     if (reduce) return; e.preventDefault();
     const t = curtain.querySelector('.mark span:last-child'); if (t) t.textContent = a.textContent === 'All' ? 'All versions' : '925 Studios · ' + a.textContent;
-    curtain.classList.add('down-start'); curtain.classList.remove('up', 'show'); setTimeout(() => curtain.classList.add('show'), 350);
+    curtain.classList.add('down-start'); curtain.classList.remove('up', 'show'); setTimeout(() => curtain.classList.add('show'), 250);
     void curtain.offsetWidth; curtain.classList.remove('down-start');
-    setTimeout(() => { location.href = a.href; }, 900);
+    setTimeout(() => { location.href = a.href; }, 700);
   }));
 
   /* ---------- word split for headline reveals ---------- */
@@ -86,7 +86,7 @@
     const tn = [...el.childNodes].find((c) => c.nodeType === 3 && /\d/.test(c.textContent)); if (!tn || el.dataset.counted) return;
     el.dataset.counted = 1; const final = tn.textContent; const m = final.match(/^([^\d]*)([\d,]+)(.*)$/); if (!m) return;
     const target = parseInt(m[2].replace(/,/g, ''), 10); const comma = m[2].includes(','); const pad = m[2].length;
-    const t0 = performance.now(); const dur = 1400;
+    const t0 = performance.now(); const dur = 1100;
     const tick = (t) => {
       const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3); let v = Math.round(target * e);
       let str = comma ? v.toLocaleString('en-US') : String(v); if (!comma && m[2].startsWith('0')) str = str.padStart(pad, '0');
@@ -113,12 +113,12 @@
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e, i) => {
-      const el = e.target; if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', Math.min(i * 0.06, 0.45) + 's');
+      const el = e.target; if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', Math.min(i * 0.05, 0.3) + 's');
       el.classList.add('in'); io.unobserve(el);
       if (numberEls.includes(el)) setTimeout(() => countUp(el), 200);
       if (monoEls.includes(el)) setTimeout(() => scramble(el), 150);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
 
   const hasTransform = (el) => /transform:/.test(el.getAttribute('style') || '');
   sections.slice(1).forEach((sec) => {
@@ -142,38 +142,37 @@
   const h1 = N('Headline', hero)[0] || $$('h1', hero)[0];
   const heroText = $$('p, a.navlink, h3, [data-n^="Button"], [data-n="Primary"], [data-n="Logo"], [data-n="925 / Logo lockup"], [data-n="Card"], [data-n="Client logos"]', hero)
     .filter((el) => !el.closest('h1') && !hasTransform(el) && !(el.tagName === 'P' && el.closest('[data-n^="Button"], [data-n="Primary"]')));
-  if (h1) split(h1, 0.15, 0.07);
-  heroText.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (0.35 + Math.min(i, 14) * 0.05).toFixed(2) + 's'); });
-  if (heroBg && !reduce) { heroBg.style.transition = 'transform 2.4s cubic-bezier(.2,.8,.2,1)'; heroBg.style.transform = 'scale(1.18)'; }
+  if (h1) split(h1, 0.05, 0.05);
+  heroText.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (0.3 + Math.min(i, 14) * 0.04).toFixed(2) + 's'); });
+  if (heroBg && !reduce) { heroBg.style.transition = 'transform 1.8s cubic-bezier(.16,1,.3,1)'; heroBg.style.transform = 'scale(1.12)'; }
   const enterHero = () => {
     if (h1) h1.classList.add('in');
     heroText.forEach((el) => el.classList.add('in'));
-    if (heroBg) heroBg.style.transform = 'scale(1.04)';
+    if (heroBg) heroBg.style.transform = 'none';
     numberEls.filter((el) => hero.contains(el)).forEach((el) => setTimeout(() => countUp(el), 700));
     monoEls.filter((el) => hero.contains(el)).forEach((el) => setTimeout(() => scramble(el), 500));
   };
   const start = () => {
     if (reduce) { curtain.remove(); enterHero(); return; }
     requestAnimationFrame(() => curtain.classList.add('show'));
-    setTimeout(() => { curtain.classList.add('up'); setTimeout(enterHero, 250); }, 1000);
+    setTimeout(() => { curtain.classList.add('up'); setTimeout(enterHero, 150); }, 650);
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else addEventListener('load', start);
 
-  /* hero parallax */
-  if (heroBg && !reduce) addEventListener('scroll', () => {
-    const y = scrollY / Z; if (y > 1600) return;
-    heroBg.style.translate = `0 ${(y * 0.28).toFixed(1)}px`;
-  }, { passive: true });
+  /* No hero background parallax: on V2 the photo sits in the same section as the About block,
+     so moving it on scroll slid it over About and the page looked split in two. */
 
   /* ---------- buttons ---------- */
   const toast = document.createElement('div'); toast.className = 'toast'; document.body.appendChild(toast);
   const say = (msg) => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 2600); };
   $$('[data-n^="Button"], [data-n="Button"], [data-n="Primary"], [data-n="Read link"], [data-n="View link"], [data-n="More"]').forEach((b) => {
     b.classList.add('hov-btn'); b.setAttribute('role', 'button'); b.tabIndex = 0;
+    if (b.style.width && b.style.height) { b.style.justifyContent = 'center'; b.style.alignItems = 'center'; }
     const p = $$('p', b).find((x) => x.textContent.trim().length > 2);
     if (p && !p.querySelector('.roll')) {
       const r = document.createElement('span'); r.className = 'roll';
-      const inner = document.createElement('span'); inner.style.textShadow = '0 1.25em 0 currentColor';
+      const lh = getComputedStyle(p).lineHeight; r.style.setProperty('--lh', lh);
+      const inner = document.createElement('span'); inner.style.textShadow = `0 ${lh} 0 currentColor`;
       inner.append(...p.childNodes); r.appendChild(inner); p.appendChild(r);
     }
     b.addEventListener('click', () => {
@@ -199,13 +198,13 @@
   if (fine && owlSrc) {
     document.documentElement.classList.add('has-cursor');
     const cur = document.createElement('div'); cur.className = 'owl-cursor is-hidden'; cur.setAttribute('aria-hidden', 'true');
-    const o = document.createElement('div'); o.className = 'owl'; o.appendChild(owlClone(14, 22)); cur.appendChild(o);
+    const o = document.createElement('div'); o.className = 'owl'; o.appendChild(owlClone(22, 34)); cur.appendChild(o);
     const lbl = document.createElement('span'); lbl.className = 'lbl'; lbl.textContent = 'View'; cur.appendChild(lbl);
     document.body.appendChild(cur);
     let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
     addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; cur.classList.remove('is-hidden'); }, { passive: true });
     document.addEventListener('mouseleave', () => cur.classList.add('is-hidden'));
-    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); }; loop();
+    const loop = () => { cx += (x - cx) * 0.35; cy += (y - cy) * 0.35; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); }; loop();
     const linkSel = 'a, [role="button"], .chip, .faq-item, input, textarea, [data-n="Previous"], [data-n="Next"], [data-n="Prev"], [data-n^="Tab ·"], [data-n="Arrow"], .row-hov';
     const viewSel = '[data-n^="Gallery card"], [data-n^="Work card"], [data-n^="Tile ·"], [data-n="Article card"], [data-n^="Photo ·"], [data-n="Player"], [data-n="Glass screen"]';
     document.addEventListener('mouseover', (e) => {
