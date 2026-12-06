@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/prototype/index.html" },
+    { "source": "/v1", "destination": "/prototype/v1/index.html" },
+    { "source": "/v1/", "destination": "/prototype/v1/index.html" },
+    { "source": "/v2", "destination": "/prototype/v2/index.html" },
+    { "source": "/v2/", "destination": "/prototype/v2/index.html" },
+    { "source": "/:path((?!prototype/).*)", "destination": "/prototype/:path" }
+  ]
+}

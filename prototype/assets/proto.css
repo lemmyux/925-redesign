@@ -19,7 +19,7 @@ img{max-width:none}
   transition:width .25s cubic-bezier(.16,1,.3,1),height .25s cubic-bezier(.16,1,.3,1),margin .25s cubic-bezier(.16,1,.3,1),background .2s,opacity .2s;mix-blend-mode:difference}
 .owl-cursor .owl{width:22px;height:34px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .owl-cursor .owl svg{width:100%;height:100%}
-.owl-cursor .owl svg *{fill:#fff}
+.owl-cursor .owl svg *{stroke:#fff}
 .owl-cursor .lbl{position:absolute;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
 .owl-cursor.is-link{}
 .owl-cursor.is-link .owl{transform:scale(1.5)}
@@ -33,7 +33,7 @@ img{max-width:none}
   transition:transform .8s cubic-bezier(.76,0,.24,1)}
 .curtain .mark{display:flex;align-items:flex-end;gap:10px;color:#fff;font:500 15px/1 'Instrument Sans',sans-serif;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .curtain .mark .o{display:block;width:26px;height:40px}
-.curtain .mark svg *{fill:#fff}
+.curtain .mark svg *{stroke:#fff}
 .curtain .bar{position:absolute;left:50%;bottom:48px;width:140px;height:1px;margin-left:-70px;background:rgba(255,255,255,.15);overflow:hidden}
 .curtain .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .55s cubic-bezier(.6,0,.2,1)}
 .curtain.show .mark{opacity:1;transform:none}
@@ -82,7 +82,8 @@ a.navlink:hover::after{transform:scaleX(1);transform-origin:left}
 /* FAQ */
 .faq-item{cursor:pointer}
 .faq-ans{overflow:hidden;transition:max-height .55s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:1}
-.faq-item:not(.open) .faq-ans{max-height:0!important;opacity:0}
+.faq-ans{transition:max-height .55s cubic-bezier(.2,.8,.2,1),opacity .4s,margin-top .55s cubic-bezier(.2,.8,.2,1)}
+.faq-item:not(.open) .faq-ans{max-height:0!important;opacity:0;margin-top:calc(-1 * var(--gap,0px))}
 .faq-icon .vline{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .faq-item.open .faq-icon .vline{transform:rotate(90deg) scaleY(0)}
 
@@ -100,10 +101,32 @@ a.navlink:hover::after{transform:scaleX(1);transform-origin:left}
 .float-img.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
 
 @media (prefers-reduced-motion:reduce){
-  .js .rv,.js .rv-img,.w>i{transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+  .js .rv,.w>i{transition:none!important;opacity:1!important;transform:none!important}
+  .js .rv-img{transition:none!important;clip-path:none!important}
   .curtain{display:none}
 }
 
 /* show reel thumbnails lift on hover */
 [data-n^="Thumb 0"]{transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)!important}
 [data-n^="Thumb 0"]:hover{transform:translateY(-6px) scale(1.06);opacity:1!important;z-index:2}
+
+/* V1 hero golden button: gradient ring from Figma (5px stroke) + a glow that travels round it */
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ga{to{--ga:360deg}}
+@keyframes breathe{from{transform:scale(.92);opacity:.75}to{transform:scale(1.12);opacity:1}}
+.gold-btn{overflow:visible!important;border:5px solid transparent;justify-content:center!important;align-items:center!important;
+  background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ga),#ffffcf,#a98d7e 25%,#e2a98e 50%,#ffc684 75%,#ffffcf) border-box!important;
+  animation:ga 4s linear infinite;z-index:1}
+.gold-halo{position:absolute;border-radius:999px;pointer-events:none;filter:blur(12px);opacity:.95;
+  background:conic-gradient(from var(--ga),transparent 0deg,#ffc684 35deg,#fff3c4 60deg,transparent 110deg,transparent 180deg,#e2a98e 215deg,#ffd2a4 240deg,transparent 290deg);
+  animation:ga 4s linear infinite}
+.gold-btn:hover,.gold-btn:hover~*{animation-duration:1.6s}
+[data-n="Group 1"]:hover .gold-halo{animation-duration:1.6s;filter:blur(16px)}
+body.v1 [data-n="Group 1"] [data-n^="Ellipse"]{animation:breathe 2.6s ease-in-out infinite alternate}
+body.v1 [data-n="Group 1"] [data-n="Ellipse 5"]{animation-delay:-1.3s}
+@media (prefers-reduced-motion:reduce){.gold-btn,.gold-halo,body.v1 [data-n="Group 1"] [data-n^="Ellipse"]{animation:none}}
+
+/* arrow and tick glyphs: the Google latin subset leaves them out, so they fell back to a system font */
+@font-face{font-family:'Instrument Sans';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/InstrumentSans-400-arrows.ttf) format('truetype');unicode-range:U+2192,U+2197,U+2713}
+@font-face{font-family:'Instrument Sans';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/InstrumentSans-500-arrows.ttf) format('truetype');unicode-range:U+2192,U+2197,U+2713}
+@font-face{font-family:'Fragment Mono';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/FragmentMono-400-arrows.ttf) format('truetype');unicode-range:U+2192,U+2197,U+2713}

@@ -185,6 +185,15 @@
     b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } });
   });
 
+  /* ---------- V1 hero: golden button, glow travels round the edge ---------- */
+  const gold = ver === 'v1' && N1('Primary', hero);
+  if (gold) {
+    gold.classList.add('gold-btn');
+    const halo = document.createElement('div'); halo.className = 'gold-halo'; halo.setAttribute('aria-hidden', 'true');
+    halo.style.cssText = `left:${parseFloat(gold.style.left) - 10}px;top:${parseFloat(gold.style.top) - 10}px;width:${parseFloat(gold.style.width) + 20}px;height:${parseFloat(gold.style.height) + 20}px`;
+    gold.before(halo);
+  }
+
   /* ---------- image cards: hover zoom ---------- */
   const cardSel = '[data-n^="Gallery card"], [data-n^="Work card"], [data-n^="Tile ·"], [data-n="Article card"], [data-n^="Card /"], [data-n^="Plan /"], [data-n^="Photo ·"], [data-n^="Thumb 0"]';
   $$(cardSel).forEach((c) => {
@@ -333,7 +342,7 @@
         ans = tmplAns.cloneNode(true); $$('.rv', ans).forEach((x) => x.classList.add('in')); const p = $$('p', ans)[0]; if (p) p.textContent = answers[q] || 'We will walk you through this on a short call.';
         it.appendChild(ans);
       }
-      ans.classList.add('faq-ans');
+      ans.classList.add('faq-ans'); ans.style.setProperty('--gap', getComputedStyle(it).rowGap === 'normal' ? '0px' : getComputedStyle(it).rowGap);
       const icon = N1('Icon / minus', it) || N1('Icon / plus', it); if (icon) icon.classList.add('faq-icon');
       if (icon && !N1('V', icon) && vT) icon.appendChild(vT.cloneNode(true));
       const v = icon && N1('V', icon); if (v) v.classList.add('vline');
@@ -435,13 +444,15 @@
   const fieldTexts = $$('[data-n^="Input"] p, [data-n="Email form"] p, [data-n^="Field ·"] p').filter((p) => !p.closest('[data-n^="Button"]'));
   fieldTexts.forEach((p) => {
     const field = p.closest('[data-n^="Field ·"]');
+    if (field && p.parentElement !== field) return; // label rows like "YOUR NAME  *" stay text
     const label = field && $$('p', field)[0];
     if (label === p && field && $$('p', field).length > 1) return; // the label itself
     if (/^(Your name|Work email|What do you need|Tell us|How did you find)/i.test(p.textContent) && field && $$('p', field).length > 1) return;
     const long = /project|tell us|building|about/i.test((field && field.dataset.n) || '') && p.textContent.length > 25;
     const inp = document.createElement(long ? 'textarea' : 'input');
     inp.className = 'proto-input'; inp.placeholder = p.textContent; inp.setAttribute('style', p.getAttribute('style')); inp.style.background = 'transparent'; inp.style.border = '0'; inp.style.outline = '0';
-    if (long) { inp.style.resize = 'none'; inp.style.height = '100%'; }
+    if (!p.style.width && getComputedStyle(p.parentElement).flexDirection === 'row') { inp.style.flex = '1 1 0'; inp.style.minWidth = '0'; inp.style.width = 'auto'; }
+    if (long) { inp.style.resize = 'none'; inp.style.height = p.offsetHeight + 'px'; }
     if (/email/i.test(p.textContent + ((field && field.dataset.n) || ''))) inp.type = 'email';
     inp.setAttribute('aria-label', (field && field.dataset.n.replace('Field · ', '')) || p.textContent);
     p.replaceWith(inp);
@@ -464,45 +475,35 @@
     });
   });
 
-  /* ---------- V1 gallery wall: circles drift with scroll ---------- */
+  /* ---------- V1 gallery: endless carousel, circles grow as they reach the centre, never overlap ---------- */
   const circles = N1('Circles');
-  if (circles && !reduce) {
-    const kids = [...circles.children]; const cols = [...new Set(kids.map((k) => k.style.left))];
-    kids.forEach((k) => (k.style.transition = 'translate .2s linear'));
-    addEventListener('scroll', () => {
-      const r = circles.getBoundingClientRect(); const p = (r.top + r.height / 2) / innerHeight - 0.5;
-      kids.forEach((k) => { const col = cols.indexOf(k.style.left); k.style.translate = `${(p * (col % 2 ? -50 : 50)).toFixed(1)}px 0`; });
-    }, { passive: true });
+  if (circles) {
+    const kids = [...circles.children]; const n = kids.length; const H = circles.offsetHeight || 312;
+    const MIN = 150, MAX = H, GAP = 12, SIG = 1.1; // px sizes, gap between edges, width of the "zoom zone" in slots
+    const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+    const size = (u) => MIN + (MAX - MIN) * Math.exp(-(u * u) / (SIG * SIG));
+    // x(u): integral of size + gaps, so neighbours always sit edge to edge with GAP between them
+    const xAt = (u) => (MIN + GAP) * u + (MAX - MIN) * SIG * Math.sqrt(Math.PI) / 2 * erf(u / SIG);
+    kids.forEach((k) => { k.classList.remove('rv-img', 'card-hov'); Object.assign(k.style, { left: '0px', top: '0px', width: MAX + 'px', height: MAX + 'px', transition: 'none', willChange: 'transform' }); });
+    let t = 0, v = reduce ? 0 : 0.0045, drag = null, hover = false;
+    const place = () => {
+      const cx = circles.clientWidth / 2;
+      kids.forEach((k, i) => {
+        let u = ((i - t) % n + n) % n; if (u > n / 2) u -= n;
+        const s = size(u) / MAX, x = cx + xAt(u) - MAX / 2;
+        k.style.transform = `translate3d(${x.toFixed(1)}px,0,0) scale(${s.toFixed(4)})`; k.style.zIndex = String(100 - Math.round(Math.abs(u) * 10));
+      });
+    };
+    const loop = () => { if (!drag) t += hover ? v * 0.25 : v; place(); requestAnimationFrame(loop); };
+    circles.classList.add('drag');
+    circles.addEventListener('pointerenter', () => (hover = true)); circles.addEventListener('pointerleave', () => (hover = false));
+    circles.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, t }; circles.setPointerCapture(e.pointerId); });
+    circles.addEventListener('pointermove', (e) => { if (drag) t = drag.t - (e.clientX - drag.x) / Z / (MIN + GAP + 60); });
+    const end = () => (drag = null); circles.addEventListener('pointerup', end); circles.addEventListener('pointercancel', end);
+    place(); loop();
   }
 
-  /* ---------- inline image pill inside big headings (Estrela / Auren pins) ---------- */
-  const workUrls = $$('[data-n^="Gallery card"] [data-n="Cover"], [data-n^="Work card"] [data-n="Cover"]')
-    .map((d) => ((d.getAttribute('style') || '').match(/url\([^)]*\)/) || [])[0]).filter(Boolean);
-  const pill = (h, beforeWord, w) => {
-    if (!h || !workUrls.length) return;
-    const words = $$('.w', h); const ref = words[beforeWord]; if (!ref) return;
-    const fs = parseFloat(h.style.fontSize) || 64;
-    const el = document.createElement('span'); el.className = 'pill-img'; el.setAttribute('aria-hidden', 'true');
-    el.style.cssText = `display:inline-block;vertical-align:baseline;height:${(fs * 0.62).toFixed(0)}px;width:0;margin:0;border-radius:999px;background:${workUrls[0]} center/cover no-repeat;transition:width 1.1s cubic-bezier(.7,0,.2,1) .5s, margin 1.1s cubic-bezier(.7,0,.2,1) .5s;position:relative;top:${(fs * 0.02).toFixed(0)}px`;
-    ref.before(el);
-    const open = () => { if (!w) return; el.style.width = w + 'px'; el.style.margin = `0 ${(fs * 0.12).toFixed(0)}px`; };
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { open(); o.disconnect(); } }, { threshold: 0.4 }).observe(h);
-    let k = 0; setInterval(() => { if (document.hidden) return; k = (k + 1) % workUrls.length; el.style.backgroundImage = workUrls[k]; }, 1100);
-    if (reduce) open();
-  };
-  // V1: the pill opens in the open space between "Our" and "work", above the intro
-  const workH = N1('work'), ourH = N1('Our'), introP = workH && workH.parentElement.querySelector('[data-n="Intro"]');
-  if (workH && ourH && introP) {
-    const row = workH.parentElement; pill(workH, 0, 0); const el = row.querySelector('.pill-img');
-    const left = ourH.offsetLeft + ourH.offsetWidth + 40, right = workH.offsetLeft - 40;
-    const h = Math.min(130, introP.offsetTop - ourH.offsetTop - 40), w = Math.min(300, right - left);
-    if (el && w > 100 && h > 60) {
-      row.appendChild(el); el.style.position = 'absolute'; el.style.height = h + 'px'; el.style.margin = '0';
-      el.style.left = (left + (right - left - w) / 2) + 'px'; el.style.top = (ourH.offsetTop + 30) + 'px';
-      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.style.width = w + 'px'; o.disconnect(); } }, { threshold: 0.4 }).observe(row);
-    } else if (el) el.remove();
-  }
-  const sel = sections.find((s) => /Selected works/.test(s.dataset.n)); if (sel) pill(N1('Heading', sel), 1, 150);
+  // Inline image pills removed: Lemmy wants the headings exactly as in Figma.
 
   /* ---------- grids reveal in a scattered order (Pixelflakes pin) ---------- */
   $$('[data-n="Masonry"] .rv-img, [data-n="Circles"] .rv-img, [data-n="Grid"] .rv-img').forEach((el) => el.style.setProperty('--d', (Math.random() * 0.5).toFixed(2) + 's'));
