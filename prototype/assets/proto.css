@@ -104,3 +104,7 @@ a.navlink:hover::after{transform:scaleX(1);transform-origin:left}
   .js .rv,.js .rv-img,.w>i{transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
   .curtain{display:none}
 }
+
+/* show reel thumbnails lift on hover */
+[data-n^="Thumb 0"]{transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)!important}
+[data-n^="Thumb 0"]:hover{transform:translateY(-6px) scale(1.06);opacity:1!important;z-index:2}

@@ -15,6 +15,8 @@ Clickable builds of the V1 (Figma `1696:460`) and V2 (`1696:533`) landing pages,
 - V2: client logo marquee, show reel play/pause with progress, award rows highlight with an image that follows the cursor, process tabs switch the step, blog topics open on click, Fragment Mono labels scramble in.
 - Both: services list hover swaps the active row, testimonial arrows and swipe, FAQ accordion, real form inputs, selectable chips, pill buttons with a text roll.
 
+- From the Pinterest references: an image pill that opens inside big headings and cycles through case study covers (V1 "Our work", V2 "Selected works"), grids that reveal in a scattered order, thumbnails that lift on hover, and a page switch curtain that names the destination.
+
 ## Notes
 - FAQ answers for the closed questions and the process step copy for Call, Scope, Build and Launch on V2 are placeholder text written for the prototype.
 - The 1440 artboard scales to the window width; it is not a responsive mobile layout yet.

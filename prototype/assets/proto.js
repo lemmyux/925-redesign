@@ -56,7 +56,8 @@
   $$('a', sw).forEach((a) => a.addEventListener('click', (e) => {
     if (a.classList.contains('on')) { e.preventDefault(); return; }
     if (reduce) return; e.preventDefault();
-    curtain.classList.add('down-start'); curtain.classList.remove('up', 'show');
+    const t = curtain.querySelector('.mark span:last-child'); if (t) t.textContent = a.textContent === 'All' ? 'All versions' : '925 Studios · ' + a.textContent;
+    curtain.classList.add('down-start'); curtain.classList.remove('up', 'show'); setTimeout(() => curtain.classList.add('show'), 350);
     void curtain.offsetWidth; curtain.classList.remove('down-start');
     setTimeout(() => { location.href = a.href; }, 900);
   }));
@@ -474,6 +475,38 @@
       kids.forEach((k) => { const col = cols.indexOf(k.style.left); k.style.translate = `${(p * (col % 2 ? -50 : 50)).toFixed(1)}px 0`; });
     }, { passive: true });
   }
+
+  /* ---------- inline image pill inside big headings (Estrela / Auren pins) ---------- */
+  const workUrls = $$('[data-n^="Gallery card"] [data-n="Cover"], [data-n^="Work card"] [data-n="Cover"]')
+    .map((d) => ((d.getAttribute('style') || '').match(/url\([^)]*\)/) || [])[0]).filter(Boolean);
+  const pill = (h, beforeWord, w) => {
+    if (!h || !workUrls.length) return;
+    const words = $$('.w', h); const ref = words[beforeWord]; if (!ref) return;
+    const fs = parseFloat(h.style.fontSize) || 64;
+    const el = document.createElement('span'); el.className = 'pill-img'; el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = `display:inline-block;vertical-align:baseline;height:${(fs * 0.62).toFixed(0)}px;width:0;margin:0;border-radius:999px;background:${workUrls[0]} center/cover no-repeat;transition:width 1.1s cubic-bezier(.7,0,.2,1) .5s, margin 1.1s cubic-bezier(.7,0,.2,1) .5s;position:relative;top:${(fs * 0.02).toFixed(0)}px`;
+    ref.before(el);
+    const open = () => { if (!w) return; el.style.width = w + 'px'; el.style.margin = `0 ${(fs * 0.12).toFixed(0)}px`; };
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { open(); o.disconnect(); } }, { threshold: 0.4 }).observe(h);
+    let k = 0; setInterval(() => { if (document.hidden) return; k = (k + 1) % workUrls.length; el.style.backgroundImage = workUrls[k]; }, 1100);
+    if (reduce) open();
+  };
+  // V1: the pill opens in the open space between "Our" and "work", above the intro
+  const workH = N1('work'), ourH = N1('Our'), introP = workH && workH.parentElement.querySelector('[data-n="Intro"]');
+  if (workH && ourH && introP) {
+    const row = workH.parentElement; pill(workH, 0, 0); const el = row.querySelector('.pill-img');
+    const left = ourH.offsetLeft + ourH.offsetWidth + 40, right = workH.offsetLeft - 40;
+    const h = Math.min(130, introP.offsetTop - ourH.offsetTop - 40), w = Math.min(300, right - left);
+    if (el && w > 100 && h > 60) {
+      row.appendChild(el); el.style.position = 'absolute'; el.style.height = h + 'px'; el.style.margin = '0';
+      el.style.left = (left + (right - left - w) / 2) + 'px'; el.style.top = (ourH.offsetTop + 30) + 'px';
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.style.width = w + 'px'; o.disconnect(); } }, { threshold: 0.4 }).observe(row);
+    } else if (el) el.remove();
+  }
+  const sel = sections.find((s) => /Selected works/.test(s.dataset.n)); if (sel) pill(N1('Heading', sel), 1, 150);
+
+  /* ---------- grids reveal in a scattered order (Pixelflakes pin) ---------- */
+  $$('[data-n="Masonry"] .rv-img, [data-n="Circles"] .rv-img, [data-n="Grid"] .rv-img').forEach((el) => el.style.setProperty('--d', (Math.random() * 0.5).toFixed(2) + 's'));
 
   /* ---------- footers: giant wordmark rises in ---------- */
   sections.filter((s) => /^Footer/.test(s.dataset.n)).forEach((sec) => {
