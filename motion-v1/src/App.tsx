@@ -2339,6 +2339,11 @@ export default function App() {
               Step 05
             </p>
           </div>
+          <div className="hop-x" aria-hidden="true" data-name="Jumping O">
+            <div className="hop-y">
+              <span className="hop-ball" />
+            </div>
+          </div>
         </div>
       </div>
       <div
@@ -2579,29 +2584,29 @@ export default function App() {
       </div>
       <div
         className="bg-black content-stretch flex flex-col gap-[64px] items-start overflow-clip px-[150px] py-[100px] relative shrink-0 w-full"
-        data-node-id="1942:4414"
-        data-name="Award V1 · Awards ledger · V1 style"
+        data-node-id="2020:11739"
+        data-name="Award V14 · Tabbed staggered awards · V1 style"
       >
         <div
           className="[word-break:break-word] content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full"
-          data-node-id="1942:4415"
+          data-node-id="2020:11740"
           data-name="Header"
         >
           <div
             className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 whitespace-nowrap"
-            data-node-id="1942:4416"
+            data-node-id="2020:11741"
             data-name="Title"
           >
             <p
               className="font-['Instrument_Sans:Medium'] font-medium leading-[1.33] relative shrink-0 text-[#ababab] text-[12px] tracking-[0.48px] uppercase"
-              data-node-id="1942:4417"
+              data-node-id="2020:11742"
               style={{ fontVariationSettings: '"wdth" 100' }}
             >
               RECOGNITION (06)
             </p>
             <p
               className="font-['Instrument_Serif:Regular'] leading-[0] not-italic relative shrink-0 text-[#fcfcfc] text-[0px] tracking-[-1.92px]"
-              data-node-id="1942:4418"
+              data-node-id="2020:11743"
             >
               <span className="leading-[1.05] text-[64px]">{`Awards & `}</span>
               <span className="font-['Instrument_Serif:Italic'] italic leading-[1.05] text-[#e11438] text-[64px]">
@@ -2611,7 +2616,7 @@ export default function App() {
           </div>
           <p
             className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[360px]"
-            data-node-id="1942:4419"
+            data-node-id="2020:11744"
             style={{ fontVariationSettings: '"wdth" 100' }}
           >
             Independent juries and verified client reviews. The proof behind the work, kept plain
@@ -2619,283 +2624,92 @@ export default function App() {
           </p>
         </div>
         <div
-          className="[word-break:break-word] content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full"
-          data-node-id="1942:4420"
-          data-name="Awards table"
+          className="award-stagger relative h-[494px] shrink-0 w-full"
+          data-node-id="2020:11745"
+          data-name="Card"
         >
-          <div
-            className="border-[#39393b] border-b border-solid content-stretch flex font-['Instrument_Sans:Medium'] font-medium gap-[24px] items-start leading-[1.33] overflow-clip pb-[16px] relative shrink-0 text-[#6b6b69] text-[12px] tracking-[0.48px] uppercase w-full"
-            data-node-id="1942:4421"
-            data-name="Column labels"
-          >
+          <div className="award-tile absolute w-[249px]" style={{ left: 0, top: 0 }}>
+            <img
+              alt="The SaaS-ies award"
+              className="block h-[216px] w-[249px] object-cover rounded-[4px]"
+              data-node-id="2020:11746"
+              src={`${assetPathPrefix}/award-1.jpg`}
+            />
             <p
-              className="relative shrink-0 w-[520px]"
-              data-node-id="1942:4422"
+              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] mt-[16px] text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
+              data-node-id="2020:11747"
               style={{ fontVariationSettings: '"wdth" 100' }}
             >
-              AWARD
+              Best AI SaaS & Web3 UI/UX Design Studio, The SaaS-ies
             </p>
             <p
-              className="relative shrink-0 w-[260px]"
-              data-node-id="1942:4423"
-              style={{ fontVariationSettings: '"wdth" 100' }}
+              className="font-['Doto:SemiBold'] font-semibold leading-[1.6] mt-[24px] text-[#ababab] text-[16px]"
+              data-node-id="2020:11748"
             >
-              PLATFORM
-            </p>
-            <p
-              className="relative shrink-0 w-[160px]"
-              data-node-id="1942:4424"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              RESULT
-            </p>
-            <p
-              className="flex-[1_0_0] min-w-px relative text-right"
-              data-node-id="1942:4425"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              YEAR
+              ~2026~
             </p>
           </div>
-          <div
-            className="border-[#39393b] border-b border-solid content-stretch flex gap-[24px] items-center overflow-clip py-[24px] relative shrink-0 w-full"
-            data-node-id="1942:4426"
-            data-name="Row · The SaaS-ies"
-          >
+          <div className="award-tile absolute w-[249px]" style={{ left: 297, top: 80 }}>
+            <img
+              alt="Clutch award"
+              className="block h-[216px] w-[249px] object-cover rounded-[4px]"
+              data-node-id="2020:11749"
+              src={`${assetPathPrefix}/award-2.jpg`}
+            />
             <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#fcfcfc] text-[24px] tracking-[-0.24px] w-[520px]"
-              data-node-id="1942:4427"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >{`Best AI SaaS & Web3 UI/UX Design Studio`}</p>
-            <p
-              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[260px]"
-              data-node-id="1942:4428"
+              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] mt-[16px] text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
+              data-node-id="2020:11750"
               style={{ fontVariationSettings: '"wdth" 100' }}
             >
-              The SaaS-ies
+              5.0 overall rating from verified client reviews on Clutch
             </p>
             <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#e11438] text-[16px] tracking-[-0.16px] w-[160px]"
-              data-node-id="1942:4429"
-              style={{ fontVariationSettings: '"wdth" 100' }}
+              className="font-['Doto:SemiBold'] font-semibold leading-[1.6] mt-[24px] text-[#ababab] text-[16px]"
+              data-node-id="2020:11751"
             >
-              Winner
-            </p>
-            <p
-              className="flex-[1_0_0] font-['Doto:SemiBold'] font-semibold leading-[1.6] min-w-px relative text-[#ababab] text-[16px] text-right"
-              data-node-id="1942:4430"
-              style={{ fontVariationSettings: '"ROND" 0' }}
-            >
-              2026
+              ~2026~
             </p>
           </div>
-          <div
-            className="border-[#39393b] border-b border-solid content-stretch flex gap-[24px] items-center overflow-clip py-[24px] relative shrink-0 w-full"
-            data-node-id="1942:4431"
-            data-name="Row · Clutch"
-          >
+          <div className="award-tile absolute w-[249px]" style={{ left: 594, top: 160 }}>
+            <img
+              alt="DesignRush award"
+              className="block h-[216px] w-[249px] object-cover rounded-[4px]"
+              data-node-id="2020:11752"
+              src={`${assetPathPrefix}/award-3.jpg`}
+            />
             <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#fcfcfc] text-[24px] tracking-[-0.24px] w-[520px]"
-              data-node-id="1942:4432"
+              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] mt-[16px] text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
+              data-node-id="2020:11753"
               style={{ fontVariationSettings: '"wdth" 100' }}
             >
-              5.0 overall rating, verified client reviews
+              5.0 rated agency profile on DesignRush
             </p>
             <p
-              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[260px]"
-              data-node-id="1942:4433"
-              style={{ fontVariationSettings: '"wdth" 100' }}
+              className="font-['Doto:SemiBold'] font-semibold leading-[1.6] mt-[24px] text-[#ababab] text-[16px]"
+              data-node-id="2020:11754"
             >
-              Clutch
-            </p>
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] w-[160px]"
-              data-node-id="1942:4434"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              5.0 ★
-            </p>
-            <p
-              className="flex-[1_0_0] font-['Doto:SemiBold'] font-semibold leading-[1.6] min-w-px relative text-[#ababab] text-[16px] text-right"
-              data-node-id="1942:4435"
-              style={{ fontVariationSettings: '"ROND" 0' }}
-            >
-              2026
+              ~2026~
             </p>
           </div>
-          <div
-            className="border-[#39393b] border-b border-solid content-stretch flex gap-[24px] items-center overflow-clip py-[24px] relative shrink-0 w-full"
-            data-node-id="1942:4436"
-            data-name="Row · DesignRush"
-          >
+          <div className="award-tile absolute w-[249px]" style={{ left: 891, top: 0 }}>
+            <img
+              alt="Behance award"
+              className="block h-[216px] w-[249px] object-cover rounded-[4px]"
+              data-node-id="2020:11755"
+              src={`${assetPathPrefix}/award-4.jpg`}
+            />
             <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#fcfcfc] text-[24px] tracking-[-0.24px] w-[520px]"
-              data-node-id="1942:4437"
+              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] mt-[16px] text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
+              data-node-id="2020:11756"
               style={{ fontVariationSettings: '"wdth" 100' }}
             >
-              5.0 rated agency profile
+              Product and web design portfolio on Behance
             </p>
             <p
-              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[260px]"
-              data-node-id="1942:4438"
-              style={{ fontVariationSettings: '"wdth" 100' }}
+              className="font-['Doto:SemiBold'] font-semibold leading-[1.6] mt-[24px] text-[#ababab] text-[16px]"
+              data-node-id="2020:11757"
             >
-              DesignRush
-            </p>
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] w-[160px]"
-              data-node-id="1942:4439"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              5.0 ★
-            </p>
-            <p
-              className="flex-[1_0_0] font-['Doto:SemiBold'] font-semibold leading-[1.6] min-w-px relative text-[#ababab] text-[16px] text-right"
-              data-node-id="1942:4440"
-              style={{ fontVariationSettings: '"ROND" 0' }}
-            >
-              2026
-            </p>
-          </div>
-          <div
-            className="border-[#39393b] border-b border-solid content-stretch flex gap-[24px] items-center overflow-clip py-[24px] relative shrink-0 w-full"
-            data-node-id="1942:4441"
-            data-name="Row · Behance"
-          >
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#fcfcfc] text-[24px] tracking-[-0.24px] w-[520px]"
-              data-node-id="1942:4442"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              Product and web design portfolio
-            </p>
-            <p
-              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[260px]"
-              data-node-id="1942:4443"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              Behance
-            </p>
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] w-[160px]"
-              data-node-id="1942:4444"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              Portfolio
-            </p>
-            <p
-              className="flex-[1_0_0] font-['Doto:SemiBold'] font-semibold leading-[1.6] min-w-px relative text-[#ababab] text-[16px] text-right"
-              data-node-id="1942:4445"
-              style={{ fontVariationSettings: '"ROND" 0' }}
-            >
-              2026
-            </p>
-          </div>
-          <div
-            className="border-[#39393b] border-b border-solid content-stretch flex gap-[24px] items-center overflow-clip py-[24px] relative shrink-0 w-full"
-            data-node-id="1942:4446"
-            data-name="Row · Awwwards (placeholder)"
-          >
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#fcfcfc] text-[24px] tracking-[-0.24px] w-[520px]"
-              data-node-id="1942:4447"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              Honorable Mention
-            </p>
-            <p
-              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[260px]"
-              data-node-id="1942:4448"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              Awwwards
-            </p>
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] w-[160px]"
-              data-node-id="1942:4449"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              HM
-            </p>
-            <p
-              className="flex-[1_0_0] font-['Doto:SemiBold'] font-semibold leading-[1.6] min-w-px relative text-[#ababab] text-[16px] text-right"
-              data-node-id="1942:4450"
-              style={{ fontVariationSettings: '"ROND" 0' }}
-            >
-              2025
-            </p>
-          </div>
-          <div
-            className="border-[#39393b] border-b border-solid content-stretch flex gap-[24px] items-center overflow-clip py-[24px] relative shrink-0 w-full"
-            data-node-id="1942:4451"
-            data-name="Row · CSS Design Awards (placeholder)"
-          >
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#fcfcfc] text-[24px] tracking-[-0.24px] w-[520px]"
-              data-node-id="1942:4452"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              Special Kudos
-            </p>
-            <p
-              className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[260px]"
-              data-node-id="1942:4453"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              CSS Design Awards
-            </p>
-            <p
-              className="font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] w-[160px]"
-              data-node-id="1942:4454"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              Kudos
-            </p>
-            <p
-              className="flex-[1_0_0] font-['Doto:SemiBold'] font-semibold leading-[1.6] min-w-px relative text-[#ababab] text-[16px] text-right"
-              data-node-id="1942:4455"
-              style={{ fontVariationSettings: '"ROND" 0' }}
-            >
-              2025
-            </p>
-          </div>
-        </div>
-        <div
-          className="content-stretch flex gap-[8px] items-center justify-center overflow-clip relative shrink-0 w-full"
-          data-node-id="1942:4456"
-          data-name="More"
-        >
-          <div
-            className="border border-[#39393b] border-solid content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[50px]"
-            data-node-id="1942:4457"
-            data-name="Circle · +"
-          >
-            <p
-              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] whitespace-nowrap"
-              data-node-id="1942:4458"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              +
-            </p>
-          </div>
-          <div
-            className="[word-break:break-word] border border-[#39393b] border-solid content-stretch flex font-['Instrument_Sans:Medium'] font-medium gap-[8px] h-[50px] items-center leading-[1.6] overflow-clip px-[20px] py-[12px] relative rounded-[999px] shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] whitespace-nowrap"
-            data-node-id="1942:4459"
-            data-name="Button · See all reviews on Clutch"
-          >
-            <p
-              className="relative shrink-0"
-              data-node-id="1942:4460"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              See all reviews on Clutch
-            </p>
-            <p
-              className="relative shrink-0"
-              data-node-id="1942:4461"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              ↗
+              ~2026~
             </p>
           </div>
         </div>
