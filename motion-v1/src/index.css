@@ -133,7 +133,7 @@
 
 .hero-primary-button {
   background:
-    linear-gradient(#e11438, #e11438) padding-box,
+    linear-gradient(#fcfcfc, #fcfcfc) padding-box,
     conic-gradient(
         from var(--stroke-angle),
         #ffffcf 0%,

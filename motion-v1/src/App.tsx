@@ -615,7 +615,7 @@ export default function App() {
                 data-name="Primary"
               >
                 <p
-                  className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] whitespace-nowrap"
+                  className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#000000] text-[16px] tracking-[-0.16px] whitespace-nowrap"
                   data-node-id="1942:4084"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
