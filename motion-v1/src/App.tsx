@@ -982,6 +982,163 @@ export default function App() {
             </div>
           </a>
         </div>
+        <Marquee
+          className="case-marquee"
+          data-node-id="1942:4147"
+          data-name="Gallery strip (scrolls)"
+          groupClassName="flex gap-[16px] items-start pr-[16px]"
+        >
+          <div
+            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
+            data-node-id="1942:4148"
+            data-name="Gallery card / Hoppin"
+          >
+            <div
+              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
+              data-node-id="1942:4149"
+              data-name="Cover"
+            >
+              <img
+                alt=""
+                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
+                src={imgCover}
+              />
+            </div>
+            <div
+              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
+              data-node-id="1942:4150"
+              style={{ fontVariationSettings: '"wdth" 100' }}
+            >
+              <p className="leading-[1.33] mb-0">Hoppin</p>
+              <p className="leading-[1.33]">App Design</p>
+            </div>
+          </div>
+          <div
+            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
+            data-node-id="1942:4151"
+            data-name="Gallery card / Offa"
+          >
+            <div
+              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
+              data-node-id="1942:4152"
+              data-name="Cover"
+            >
+              <img
+                alt=""
+                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
+                src={imgCover1}
+              />
+            </div>
+            <div
+              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
+              data-node-id="1942:4153"
+              style={{ fontVariationSettings: '"wdth" 100' }}
+            >
+              <p className="leading-[1.33] mb-0">Offa</p>
+              <p className="leading-[1.33]">App Design · MVP Design</p>
+            </div>
+          </div>
+          <div
+            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
+            data-node-id="1942:4154"
+            data-name="Gallery card / Flux"
+          >
+            <div
+              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
+              data-node-id="1942:4155"
+              data-name="Cover"
+            >
+              <img
+                alt=""
+                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
+                src={imgCover2}
+              />
+            </div>
+            <div
+              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
+              data-node-id="1942:4156"
+              style={{ fontVariationSettings: '"wdth" 100' }}
+            >
+              <p className="leading-[1.33] mb-0">Flux</p>
+              <p className="leading-[1.33]">App Design</p>
+            </div>
+          </div>
+          <div
+            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
+            data-node-id="1942:4157"
+            data-name="Gallery card / Audioh"
+          >
+            <div
+              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
+              data-node-id="1942:4158"
+              data-name="Cover"
+            >
+              <img
+                alt=""
+                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
+                src={imgCover3}
+              />
+            </div>
+            <div
+              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
+              data-node-id="1942:4159"
+              style={{ fontVariationSettings: '"wdth" 100' }}
+            >
+              <p className="leading-[1.33] mb-0">Audioh</p>
+              <p className="leading-[1.33]">App Design</p>
+            </div>
+          </div>
+          <div
+            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
+            data-node-id="1942:4160"
+            data-name="Gallery card / Aloha"
+          >
+            <div
+              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
+              data-node-id="1942:4161"
+              data-name="Cover"
+            >
+              <img
+                alt=""
+                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
+                src={imgCover4}
+              />
+            </div>
+            <div
+              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
+              data-node-id="1942:4162"
+              style={{ fontVariationSettings: '"wdth" 100' }}
+            >
+              <p className="leading-[1.33] mb-0">Aloha</p>
+              <p className="leading-[1.33]">App Design</p>
+            </div>
+          </div>
+          <div
+            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
+            data-node-id="1942:4163"
+            data-name="Gallery card / Better Fast"
+          >
+            <div
+              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
+              data-node-id="1942:4164"
+              data-name="Cover"
+            >
+              <img
+                alt=""
+                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
+                src={imgCover5}
+              />
+            </div>
+            <div
+              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
+              data-node-id="1942:4165"
+              style={{ fontVariationSettings: '"wdth" 100' }}
+            >
+              <p className="leading-[1.33] mb-0">Better Fast</p>
+              <p className="leading-[1.33]">App Design · Web design</p>
+            </div>
+          </div>
+        </Marquee>
         <div
           className="[word-break:break-word] content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full"
           data-node-id="1942:4166"
@@ -2558,7 +2715,7 @@ export default function App() {
               data-node-id="2020:11742"
               style={{ fontVariationSettings: '"wdth" 100' }}
             >
-              RECOGNITION (06)
+              RECOGNITION
             </p>
             <p
               className="font-['Instrument_Serif:Regular'] leading-[0] not-italic relative shrink-0 text-[#fcfcfc] text-[0px] tracking-[-1.92px]"

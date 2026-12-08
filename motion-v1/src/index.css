@@ -1132,3 +1132,21 @@
 .work-card .work-arrow{transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1);backdrop-filter:blur(6px)}
 .work-card:hover .work-arrow{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (max-width:900px){.case-grid{grid-template-columns:1fr}}
+
+/* Award V14: tiles slide in one after another when they scroll into view, and reset when they leave. */
+.award-tile {
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.award-stagger.tiles-out .award-tile {
+  opacity: 0;
+  transform: translate3d(60px, 120px, 0);
+}
+.award-stagger.tiles-in .award-tile:nth-child(2) { transition-delay: 0.12s; }
+.award-stagger.tiles-in .award-tile:nth-child(3) { transition-delay: 0.24s; }
+.award-stagger.tiles-in .award-tile:nth-child(4) { transition-delay: 0.36s; }
+.prototype-page[data-scroll-dir="up"] .award-stagger.tiles-in .award-tile { transition-delay: 0s; transition-duration: 0.3s, 0.45s; }
+@media (prefers-reduced-motion: reduce) {
+  .award-tile, .award-stagger.tiles-out .award-tile { opacity: 1; transform: none; transition: none; }
+}

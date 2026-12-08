@@ -368,6 +368,25 @@ function setupTimeline(page: HTMLElement, signal: AbortSignal) {
   signal.addEventListener("abort", () => observer.disconnect());
 }
 
+/** Award tiles slide in, staggered, each time they enter the view; they reset when they leave. */
+function setupAwardTiles(page: HTMLElement, signal: AbortSignal) {
+  const groups = page.querySelectorAll<HTMLElement>(".award-stagger");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("tiles-in", entry.isIntersecting);
+        entry.target.classList.toggle("tiles-out", !entry.isIntersecting);
+      });
+    },
+    { root: document, threshold: 0, rootMargin: "0px 0px -20% 0px" },
+  );
+  groups.forEach((group) => observer.observe(group));
+  signal.addEventListener("abort", () => {
+    observer.disconnect();
+    groups.forEach((group) => group.classList.remove("tiles-in", "tiles-out"));
+  });
+}
+
 export function setupInteractions(page: HTMLElement) {
   const onPointerDown = (event: PointerEvent) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(BUTTON_SELECTOR);
@@ -393,6 +412,7 @@ export function setupInteractions(page: HTMLElement) {
   setupCounters(page, signal);
   setupPricingSwitch(page, signal);
   setupTimeline(page, signal);
+  setupAwardTiles(page, signal);
 
   return () => controller.abort();
 }
