@@ -427,26 +427,6 @@ function setupCaseStack(page: HTMLElement, signal: AbortSignal) {
   });
 }
 
-/** The "Our work" pill shows a different work cover every 120px of scrolling. */
-function setupPillFlip(page: HTMLElement, signal: AbortSignal) {
-  page.querySelectorAll<HTMLElement>(".pill-flip").forEach((pill) => {
-    const images = [...pill.querySelectorAll<HTMLImageElement>("img")];
-    if (images.length < 2) return;
-    let current = 0;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const next = Math.floor(window.scrollY / 120) % images.length;
-      if (next === current) return;
-      images[current].classList.remove("is-on");
-      images[next].classList.add("is-on");
-      current = next;
-    };
-    window.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true, signal });
-    update();
-  });
-}
-
 export function setupInteractions(page: HTMLElement) {
   const onPointerDown = (event: PointerEvent) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(BUTTON_SELECTOR);
@@ -474,7 +454,6 @@ export function setupInteractions(page: HTMLElement) {
   setupTimeline(page, signal);
   setupAwardTiles(page, signal);
   setupCaseStack(page, signal);
-  setupPillFlip(page, signal);
 
   return () => controller.abort();
 }

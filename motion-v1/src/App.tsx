@@ -234,11 +234,16 @@ export default function App() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle("is-visible", entry.isIntersecting);
-          entry.target.classList.toggle("is-out", !entry.isIntersecting);
+          // Tall sections (the stacked case study) can never reach 12% of their own height,
+          // so also count them as visible once they fill a third of the screen.
+          const visible =
+            entry.isIntersecting &&
+            (entry.intersectionRatio >= 0.12 || entry.intersectionRect.height >= window.innerHeight * 0.3);
+          entry.target.classList.toggle("is-visible", visible);
+          entry.target.classList.toggle("is-out", !visible);
         });
       },
-      { threshold: 0.12, rootMargin: "-4% 0px -4%" },
+      { threshold: [0, 0.02, 0.05, 0.08, 0.12], rootMargin: "-4% 0px -4%" },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -1047,15 +1052,26 @@ export default function App() {
           </p>
           <div className="flex flex-col gap-[16px] shrink-0 w-[283px] self-end mb-[8px]" data-node-id="2006:11019" data-name="Frame 20">
             <div className="pill-flip relative h-[120px] w-[283px] overflow-hidden rounded-[1000px]" data-node-id="2038:1332" data-name="Image · Product redesign">
-              <img alt="" className={"absolute inset-0 size-full object-cover is-on"} src={`${assetPathPrefix}/case-pill.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-1.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-2.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-3.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-4.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-5.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-6.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-7.jpg`} />
-              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-8.jpg`} />
+              <div className="pill-track flex w-max">
+                <img alt="" aria-hidden={false} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-pill.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-1.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-2.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-3.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-4.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-5.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-6.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-7.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-8.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-pill.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-1.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-2.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-3.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-4.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-5.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-6.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-7.jpg`} />
+                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-8.jpg`} />
+              </div>
             </div>
             <p
             className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[240px]"
