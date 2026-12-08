@@ -387,6 +387,66 @@ function setupAwardTiles(page: HTMLElement, signal: AbortSignal) {
   });
 }
 
+/** Skarlo-style card stack: the next card grows in from 86% and covers the pinned one. */
+function setupCaseStack(page: HTMLElement, signal: AbortSignal) {
+  const stack = page.querySelector<HTMLElement>(".case-stack");
+  if (!stack || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const slots = [...stack.querySelectorAll<HTMLElement>(".stack-slot")];
+  const cards = slots.map((slot) => slot.querySelector<HTMLElement>(".stack-card")!);
+  let stickTop = 140;
+  let frame = 0;
+  const measure = () => {
+    stickTop = parseFloat(getComputedStyle(slots[0]).top) || 0;
+  };
+  const update = () => {
+    frame = 0;
+    const vh = window.innerHeight;
+    const arrived = slots.map((slot) => {
+      const top = slot.getBoundingClientRect().top;
+      return Math.min(1, Math.max(0, (vh - top) / Math.max(1, vh - stickTop)));
+    });
+    cards.forEach((card, i) => {
+      const enter = i === 0 ? 1 : arrived[i];
+      const covered = arrived[i + 1] ?? 0;
+      const buried = arrived[i + 2] ?? 0;
+      const scale = (0.86 + 0.14 * enter) * (1 - 0.06 * covered);
+      card.style.transform = `translate3d(0, ${(-24 * covered).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      card.style.setProperty("--dim", Math.min(1, 0.5 * covered + 0.5 * buried).toFixed(3));
+    });
+  };
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  measure();
+  update();
+  window.addEventListener("scroll", request, { passive: true, signal });
+  window.addEventListener("resize", () => { measure(); request(); }, { signal });
+  signal.addEventListener("abort", () => {
+    cancelAnimationFrame(frame);
+    cards.forEach((card) => { card.style.transform = ""; card.style.removeProperty("--dim"); });
+  });
+}
+
+/** The "Our work" pill shows a different work cover every 120px of scrolling. */
+function setupPillFlip(page: HTMLElement, signal: AbortSignal) {
+  page.querySelectorAll<HTMLElement>(".pill-flip").forEach((pill) => {
+    const images = [...pill.querySelectorAll<HTMLImageElement>("img")];
+    if (images.length < 2) return;
+    let current = 0;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const next = Math.floor(window.scrollY / 120) % images.length;
+      if (next === current) return;
+      images[current].classList.remove("is-on");
+      images[next].classList.add("is-on");
+      current = next;
+    };
+    window.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true, signal });
+    update();
+  });
+}
+
 export function setupInteractions(page: HTMLElement) {
   const onPointerDown = (event: PointerEvent) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(BUTTON_SELECTOR);
@@ -413,6 +473,8 @@ export function setupInteractions(page: HTMLElement) {
   setupPricingSwitch(page, signal);
   setupTimeline(page, signal);
   setupAwardTiles(page, signal);
+  setupCaseStack(page, signal);
+  setupPillFlip(page, signal);
 
   return () => controller.abort();
 }

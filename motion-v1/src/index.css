@@ -94,13 +94,14 @@
 
   body {
     background: #000;
-    overflow-x: hidden;
+    /* clip (not hidden) so body is not a scroll container and sticky works */
+    overflow-x: clip;
   }
 }
 
 .prototype-page {
   isolation: isolate;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Content is visible by default; only elements confirmed off-screen are hidden,
@@ -1149,4 +1150,38 @@
 .prototype-page[data-scroll-dir="up"] .award-stagger.tiles-in .award-tile { transition-delay: 0s; transition-duration: 0.3s, 0.45s; }
 @media (prefers-reduced-motion: reduce) {
   .award-tile, .award-stagger.tiles-out .award-tile { opacity: 1; transform: none; transition: none; }
+}
+
+/* Case study V7: Skarlo-style stacked cards. Each slot pins near the top; the next card rises
+   from 86% to full size and covers it, while the covered card tucks back to 94% at half opacity.
+   Transforms are written by setupCaseStack in interactions.ts. */
+.case-stack { display: flex; flex-direction: column; }
+.stack-slot {
+  position: sticky;
+  top: clamp(24px, calc(50vh - 301px), 140px);
+  height: 602px;
+  margin-bottom: 160px;
+}
+.stack-slot:last-child { margin-bottom: 0; }
+.stack-card { position: relative; transform-origin: 50% 0; will-change: transform; }
+/* Covered cards darken (Figma shows them at 50%) but stay opaque, so nothing shows through the pinned card. */
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+.stack-cover img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.stack-card:hover .stack-cover img { transform: scale(1.04); }
+.stack-btn { transition: transform 0.25s ease; }
+.stack-card:hover .stack-btn { transform: translateY(-2px); }
+
+/* "Our work" pill flips through the work covers as the page scrolls. */
+.pill-flip img { opacity: 0; transition: opacity 0.12s linear; }
+.pill-flip img.is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-card { transform: none !important; opacity: 1 !important; }
 }

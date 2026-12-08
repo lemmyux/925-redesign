@@ -275,7 +275,7 @@ export default function App() {
     sections.forEach((section) => {
       section.querySelectorAll<HTMLElement>("p").forEach((text, index) => {
         // Marquee captions stay visible; timeline text has its own step sequence.
-        if (text.closest('.marquee, [data-name="Timeline"]')) return;
+        if (text.closest('.marquee, .case-stack, [data-name="Timeline"]')) return;
         text.classList.add("reveal-text");
         text.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 25}ms`);
         textObserver.observe(text);
@@ -840,7 +840,7 @@ export default function App() {
       <div
         className="bg-black content-stretch flex flex-col gap-[64px] items-start overflow-clip px-[150px] py-[100px] relative shrink-0 w-full"
         data-node-id="1942:4142"
-        data-name="Case study · V2 · Gallery strip"
+        data-name="Case study · V7 · Stacked cards · V1 style · Dark"
       >
         <div
           className="[word-break:break-word] content-stretch flex font-['Instrument_Sans:Medium'] font-medium items-start justify-between overflow-clip relative shrink-0 text-[12px] tracking-[0.48px] uppercase w-full whitespace-nowrap"
@@ -872,273 +872,168 @@ export default function App() {
             (10) Projects ↗
           </p>
         </div>
-        <div
-          className="case-grid grid grid-cols-2 gap-x-[24px] gap-y-[64px] relative shrink-0 w-full"
-          data-node-id="2006:10951"
-          data-name="Grid"
-        >
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:10953" data-name="Work card / Hoppin">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Hoppin case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-1.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:10959">Hoppin</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:10960">App Design</p>
+        <div className="case-stack relative w-full shrink-0" data-node-id="2038:1294" data-name="Stack">
+          <div className="stack-slot" data-name="Stack card / Hoppin">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Hoppin case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-1.jpg`} />
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:10961">2025</p>
-            </div>
-          </a>
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:10962" data-name="Work card / Ayurveda Sofia Clinic">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Ayurveda Sofia Clinic case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-2.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:10966">Ayurveda Sofia Clinic</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:10967">App Design  ·  Web design</p>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Hoppin</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2025</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">App Design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">01 / 08</p>
+                </div>
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:10968">2026</p>
-            </div>
-          </a>
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:10970" data-name="Work card / Flux">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Flux case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-3.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:10974">Flux</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:10975">App Design</p>
+            </a>
+          </div>
+          <div className="stack-slot" data-name="Stack card / Ayurveda Sofia Clinic">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Ayurveda Sofia Clinic case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-2.jpg`} />
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:10976">2026</p>
-            </div>
-          </a>
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:10977" data-name="Work card / Better Fast">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Better Fast case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-4.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:10981">Better Fast</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:10982">App Design  ·  Web design</p>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Ayurveda Sofia Clinic</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2026</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">App Design  ·  Web design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">02 / 08</p>
+                </div>
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:10983">2025</p>
-            </div>
-          </a>
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:10985" data-name="Work card / Offa">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Offa case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-5.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:10989">Offa</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:10990">App Design  ·  MVP Design</p>
+            </a>
+          </div>
+          <div className="stack-slot" data-name="Stack card / Flux">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Flux case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-3.jpg`} />
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:10991">2026</p>
-            </div>
-          </a>
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:10992" data-name="Work card / Cerebria">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Cerebria case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-6.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:10996">Cerebria</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:10997">MVP Design</p>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Flux</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2026</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">App Design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">03 / 08</p>
+                </div>
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:10998">2025</p>
-            </div>
-          </a>
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:11000" data-name="Work card / Audioh">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Audioh case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-7.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:11004">Audioh</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:11005">App Design</p>
+            </a>
+          </div>
+          <div className="stack-slot" data-name="Stack card / Better Fast">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Better Fast case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-4.jpg`} />
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:11006">2026</p>
-            </div>
-          </a>
-          <a href="#" className="work-card flex flex-col gap-[16px] min-w-0" data-node-id="2006:11007" data-name="Work card / Vaultflow">
-            <div className="work-cover relative h-[400px] overflow-hidden rounded-[4px]" data-name="Cover">
-              <img alt="Vaultflow case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-8.jpg`} />
-              <span className="work-arrow absolute left-1/2 top-1/2 flex size-[88px] items-center justify-center rounded-[999px] border border-[#fcfcfc] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[32px]" aria-hidden="true">↗</span>
-            </div>
-            <div className="flex items-start justify-between w-full">
-              <div className="flex flex-col gap-[8px]">
-                <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]" data-node-id="2006:11011">Vaultflow</p>
-                <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#f2f2f2] text-[14px] whitespace-pre" data-node-id="2006:11012">Web design</p>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Better Fast</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2025</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">App Design  ·  Web design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">04 / 08</p>
+                </div>
               </div>
-              <p className="font-['Doto:SemiBold'] font-semibold leading-[1.33] text-[#f2f2f2] text-[12px]" data-node-id="2006:11013">2025</p>
-            </div>
-          </a>
+            </a>
+          </div>
+          <div className="stack-slot" data-name="Stack card / Offa">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Offa case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-5.jpg`} />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Offa</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2026</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">App Design  ·  MVP Design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">05 / 08</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div className="stack-slot" data-name="Stack card / Cerebria">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Cerebria case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-6.jpg`} />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Cerebria</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2025</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">MVP Design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">06 / 08</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div className="stack-slot" data-name="Stack card / Audioh">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Audioh case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-7.jpg`} />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Audioh</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2026</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">App Design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">07 / 08</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div className="stack-slot" data-name="Stack card / Vaultflow">
+            <a href="#" className="stack-card flex h-[602px] w-full overflow-hidden rounded-[14px] border border-[#39393b] bg-[#111111]">
+              <div className="stack-cover relative h-full w-[521px] shrink-0 overflow-hidden" data-name="Cover">
+                <img alt="Vaultflow case study cover" className="absolute inset-0 size-full object-cover" src={`${assetPathPrefix}/case-8.jpg`} />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-[48px]" data-name="Text side">
+                <div className="flex flex-col gap-[8px]">
+                  <div className="flex items-center justify-between">
+                    <p className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] text-[#fcfcfc] text-[24px] tracking-[-0.48px]">Vaultflow</p>
+                    <p className="font-['Doto:SemiBold'] font-semibold leading-[1.2] text-[#ababab] text-[12px]">2025</p>
+                  </div>
+                  <p className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] text-[#ababab] text-[14px] whitespace-pre">Web design</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="stack-btn flex h-[50px] items-center justify-center rounded-[999px] bg-[#e11438] px-[20px] font-['Instrument_Sans:Medium'] font-medium text-[#fcfcfc] text-[16px] whitespace-nowrap" data-name="Button / Red · View project">View project ↗</span>
+                  <p className="font-['Doto:SemiBold'] font-semibold leading-none text-[#e11438] text-[40px] whitespace-pre">08 / 08</p>
+                </div>
+              </div>
+            </a>
+          </div>
         </div>
-        <Marquee
-          className="case-marquee"
-          data-node-id="1942:4147"
-          data-name="Gallery strip (scrolls)"
-          groupClassName="flex gap-[16px] items-start pr-[16px]"
-        >
-          <div
-            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
-            data-node-id="1942:4148"
-            data-name="Gallery card / Hoppin"
-          >
-            <div
-              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
-              data-node-id="1942:4149"
-              data-name="Cover"
-            >
-              <img
-                alt=""
-                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
-                src={imgCover}
-              />
-            </div>
-            <div
-              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
-              data-node-id="1942:4150"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              <p className="leading-[1.33] mb-0">Hoppin</p>
-              <p className="leading-[1.33]">App Design</p>
-            </div>
-          </div>
-          <div
-            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
-            data-node-id="1942:4151"
-            data-name="Gallery card / Offa"
-          >
-            <div
-              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
-              data-node-id="1942:4152"
-              data-name="Cover"
-            >
-              <img
-                alt=""
-                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
-                src={imgCover1}
-              />
-            </div>
-            <div
-              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
-              data-node-id="1942:4153"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              <p className="leading-[1.33] mb-0">Offa</p>
-              <p className="leading-[1.33]">App Design · MVP Design</p>
-            </div>
-          </div>
-          <div
-            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
-            data-node-id="1942:4154"
-            data-name="Gallery card / Flux"
-          >
-            <div
-              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
-              data-node-id="1942:4155"
-              data-name="Cover"
-            >
-              <img
-                alt=""
-                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
-                src={imgCover2}
-              />
-            </div>
-            <div
-              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
-              data-node-id="1942:4156"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              <p className="leading-[1.33] mb-0">Flux</p>
-              <p className="leading-[1.33]">App Design</p>
-            </div>
-          </div>
-          <div
-            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
-            data-node-id="1942:4157"
-            data-name="Gallery card / Audioh"
-          >
-            <div
-              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
-              data-node-id="1942:4158"
-              data-name="Cover"
-            >
-              <img
-                alt=""
-                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
-                src={imgCover3}
-              />
-            </div>
-            <div
-              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
-              data-node-id="1942:4159"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              <p className="leading-[1.33] mb-0">Audioh</p>
-              <p className="leading-[1.33]">App Design</p>
-            </div>
-          </div>
-          <div
-            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
-            data-node-id="1942:4160"
-            data-name="Gallery card / Aloha"
-          >
-            <div
-              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
-              data-node-id="1942:4161"
-              data-name="Cover"
-            >
-              <img
-                alt=""
-                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
-                src={imgCover4}
-              />
-            </div>
-            <div
-              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
-              data-node-id="1942:4162"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              <p className="leading-[1.33] mb-0">Aloha</p>
-              <p className="leading-[1.33]">App Design</p>
-            </div>
-          </div>
-          <div
-            className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0"
-            data-node-id="1942:4163"
-            data-name="Gallery card / Better Fast"
-          >
-            <div
-              className="h-[300px] relative rounded-[4px] shrink-0 w-[236px]"
-              data-node-id="1942:4164"
-              data-name="Cover"
-            >
-              <img
-                alt=""
-                className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[4px] size-full"
-                src={imgCover5}
-              />
-            </div>
-            <div
-              className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
-              data-node-id="1942:4165"
-              style={{ fontVariationSettings: '"wdth" 100' }}
-            >
-              <p className="leading-[1.33] mb-0">Better Fast</p>
-              <p className="leading-[1.33]">App Design · Web design</p>
-            </div>
-          </div>
-        </Marquee>
         <div
           className="[word-break:break-word] content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full"
           data-node-id="1942:4166"
@@ -1151,7 +1046,17 @@ export default function App() {
             Our
           </p>
           <div className="flex flex-col gap-[16px] shrink-0 w-[283px] self-end mb-[8px]" data-node-id="2006:11019" data-name="Frame 20">
-            <img alt="Product redesign" className="block h-[120px] w-[283px] object-cover rounded-[1000px]" data-node-id="2006:11020" src={`${assetPathPrefix}/case-pill.jpg`} />
+            <div className="pill-flip relative h-[120px] w-[283px] overflow-hidden rounded-[1000px]" data-node-id="2038:1332" data-name="Image · Product redesign">
+              <img alt="" className={"absolute inset-0 size-full object-cover is-on"} src={`${assetPathPrefix}/case-pill.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-1.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-2.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-3.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-4.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-5.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-6.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-7.jpg`} />
+              <img alt="" className={"absolute inset-0 size-full object-cover"} src={`${assetPathPrefix}/case-8.jpg`} />
+            </div>
             <p
             className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[240px]"
             data-node-id="1942:4168"
