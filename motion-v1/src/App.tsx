@@ -404,7 +404,7 @@ export default function App() {
               data-name="Button / Book a call"
             >
               <p
-                className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#171819] text-[16px] tracking-[-0.16px] whitespace-nowrap"
+                className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#e11438] text-[16px] tracking-[-0.16px] whitespace-nowrap"
                 data-node-id="1942:4053"
                 style={{ fontVariationSettings: '"wdth" 100' }}
               >
@@ -615,7 +615,7 @@ export default function App() {
                 data-name="Primary"
               >
                 <p
-                  className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#0a0a0a] text-[16px] tracking-[-0.16px] whitespace-nowrap"
+                  className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] whitespace-nowrap"
                   data-node-id="1942:4084"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -2566,7 +2566,7 @@ export default function App() {
                 data-name="Button / Book a call"
               >
                 <p
-                  className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[16px] text-white tracking-[-0.16px] whitespace-nowrap"
+                  className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[16px] text-[#fcfcfc] tracking-[-0.16px] whitespace-nowrap"
                   data-node-id="1980:8542"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -4013,7 +4013,7 @@ export default function App() {
             </div>
           </div>
           <div
-            className="bg-[#fcfcfc] content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-start min-w-px pb-[32px] pt-[24px] px-[24px] relative rounded-[16px]"
+            className="bg-[#e11438] content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-start min-w-px pb-[32px] pt-[24px] px-[24px] relative rounded-[16px]"
             data-node-id="1980:8756"
             data-name="Card / Product design retainer"
           >
@@ -4023,14 +4023,14 @@ export default function App() {
               data-name="Title"
             >
               <p
-                className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#171819] text-[24px] tracking-[-0.24px] whitespace-nowrap"
+                className="font-['Instrument_Sans:Medium'] font-medium leading-[1.2] relative shrink-0 text-[#fcfcfc] text-[24px] tracking-[-0.24px] whitespace-nowrap"
                 data-node-id="1980:8758"
                 style={{ fontVariationSettings: '"wdth" 100' }}
               >
                 Product design retainer
               </p>
               <p
-                className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-full relative shrink-0 text-[#6b6b69] text-[16px] tracking-[-0.16px] w-[min-content]"
+                className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-full relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] w-[min-content]"
                 data-node-id="1980:8759"
                 style={{ fontVariationSettings: '"wdth" 100' }}
               >
@@ -4043,13 +4043,13 @@ export default function App() {
               data-name="Price"
             >
               <p
-                className="font-['Instrument_Serif:Regular'] leading-[1.05] not-italic relative shrink-0 text-[#171819] text-[64px] tracking-[-1.92px]"
+                className="font-['Instrument_Serif:Regular'] leading-[1.05] not-italic relative shrink-0 text-[#fcfcfc] text-[64px] tracking-[-1.92px]"
                 data-node-id="1980:8761"
               >
                 $5,999
               </p>
               <p
-                className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#6b6b69] text-[14px]"
+                className="font-['Instrument_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fcfcfc] text-[14px]"
                 data-node-id="1980:8762"
                 style={{ fontVariationSettings: '"wdth" 100' }}
               >
@@ -4057,17 +4057,17 @@ export default function App() {
               </p>
             </div>
             <div
-              className="bg-[#d6d6d6] h-px relative shrink-0 w-full"
+              className="bg-[#fcfcfc] h-px relative shrink-0 w-full"
               data-node-id="1980:8763"
               data-name="Divider"
             />
             <div
-              className="bg-[#171819] content-stretch flex items-center justify-center px-[20px] py-[12px] relative rounded-[999px] shrink-0 w-full"
+              className="bg-[#fcfcfc] content-stretch flex items-center justify-center px-[20px] py-[12px] relative rounded-[999px] shrink-0 w-full"
               data-node-id="1980:8764"
               data-name="Button"
             >
               <p
-                className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#fcfcfc] text-[16px] tracking-[-0.16px] whitespace-nowrap"
+                className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.6] relative shrink-0 text-[#e11438] text-[16px] tracking-[-0.16px] whitespace-nowrap"
                 data-node-id="1980:8765"
                 style={{ fontVariationSettings: '"wdth" 100' }}
               >
@@ -4080,7 +4080,7 @@ export default function App() {
               data-name="Included"
             >
               <p
-                className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.33] relative shrink-0 text-[#6b6b69] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
+                className="[word-break:break-word] font-['Instrument_Sans:Medium'] font-medium leading-[1.33] relative shrink-0 text-[#fcfcfc] text-[12px] tracking-[0.48px] uppercase whitespace-nowrap"
                 data-node-id="1980:8767"
                 style={{ fontVariationSettings: '"wdth" 100' }}
               >
@@ -4103,7 +4103,7 @@ export default function App() {
                   />
                 </div>
                 <p
-                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#171819] text-[16px] tracking-[-0.16px]"
+                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
                   data-node-id="1980:8771"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -4127,7 +4127,7 @@ export default function App() {
                   />
                 </div>
                 <p
-                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#171819] text-[16px] tracking-[-0.16px]"
+                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
                   data-node-id="1980:8775"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -4151,7 +4151,7 @@ export default function App() {
                   />
                 </div>
                 <p
-                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#171819] text-[16px] tracking-[-0.16px]"
+                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
                   data-node-id="1980:8779"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -4175,7 +4175,7 @@ export default function App() {
                   />
                 </div>
                 <p
-                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#171819] text-[16px] tracking-[-0.16px]"
+                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
                   data-node-id="1980:8783"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -4199,7 +4199,7 @@ export default function App() {
                   />
                 </div>
                 <p
-                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#171819] text-[16px] tracking-[-0.16px]"
+                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
                   data-node-id="1980:8787"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -4223,7 +4223,7 @@ export default function App() {
                   />
                 </div>
                 <p
-                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#171819] text-[16px] tracking-[-0.16px]"
+                  className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[1.6] min-w-px relative text-[#fcfcfc] text-[16px] tracking-[-0.16px]"
                   data-node-id="1980:8791"
                   style={{ fontVariationSettings: '"wdth" 100' }}
                 >
@@ -5298,7 +5298,7 @@ export default function App() {
               </div>
             </div>
             <div
-              className="bg-black content-stretch flex h-[50px] items-center justify-center overflow-clip px-[20px] relative rounded-[999px] shrink-0 w-full"
+              className="bg-[#e11438] content-stretch flex h-[50px] items-center justify-center overflow-clip px-[20px] relative rounded-[999px] shrink-0 w-full"
               data-node-id="1942:4794"
               data-name="Button · Book a call"
             >

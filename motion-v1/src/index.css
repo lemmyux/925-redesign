@@ -133,7 +133,7 @@
 
 .hero-primary-button {
   background:
-    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(#e11438, #e11438) padding-box,
     conic-gradient(
         from var(--stroke-angle),
         #ffffcf 0%,
@@ -1093,4 +1093,9 @@
   .how-timeline [data-step="text"] {
     translate: -50% 0;
   }
+}
+
+/* Retainer card is Signal red: plus icons go white (Figma 1992:1805). */
+[data-node-id="1980:8756"] [data-name="Plus"] img {
+  filter: brightness(0) invert(1);
 }
