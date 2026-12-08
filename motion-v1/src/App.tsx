@@ -1052,26 +1052,9 @@ export default function App() {
           </p>
           <div className="flex flex-col gap-[16px] shrink-0 w-[283px] self-end mb-[8px]" data-node-id="2006:11019" data-name="Frame 20">
             <div className="pill-flip relative h-[120px] w-[283px] overflow-hidden rounded-[1000px]" data-node-id="2038:1332" data-name="Image · Product redesign">
-              <div className="pill-track flex w-max">
-                <img alt="" aria-hidden={false} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-pill.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-1.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-2.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-3.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-4.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-5.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-6.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-7.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-8.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-pill.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-1.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-2.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-3.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-4.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-5.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-6.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-7.jpg`} />
-                <img alt="" aria-hidden={true} className="block h-[120px] w-[283px] shrink-0 object-cover" src={`${assetPathPrefix}/case-8.jpg`} />
-              </div>
+              {Array.from({ length: 16 }, (_, i) => (
+                <img key={i} alt="" aria-hidden={i > 0} className={`pill-img absolute inset-0 block size-full object-cover${i === 0 ? " is-on" : ""}`} src={`${assetPathPrefix}/pill-${i + 1}.jpg`} />
+              ))}
             </div>
             <p
             className="font-['Instrument_Sans:Regular'] font-normal leading-[1.6] relative shrink-0 text-[#ababab] text-[16px] tracking-[-0.16px] w-[240px]"

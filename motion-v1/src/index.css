@@ -1178,10 +1178,9 @@
 .stack-btn { transition: transform 0.25s ease; }
 .stack-card:hover .stack-btn { transform: translateY(-2px); }
 
-/* "Our work" pill: case study pictures slide through it nonstop (two copies, so the loop is seamless).
-   Runs on its own timer, never paused by scroll, hover or reduced-motion. */
-.pill-track { animation: pill-slide 18s linear infinite; will-change: transform; }
-@keyframes pill-slide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+/* "Our work" pill: Haptic pictures swap in place, one after another, on a timer that never stops. */
+.pill-flip .pill-img { opacity: 0; transition: opacity 0.18s ease; }
+.pill-flip .pill-img.is-on { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .stack-card { transform: none !important; opacity: 1 !important; }

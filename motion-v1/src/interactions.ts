@@ -388,6 +388,18 @@ function setupAwardTiles(page: HTMLElement, signal: AbortSignal) {
 }
 
 /** Skarlo-style card stack: the next card grows in from 86% and covers the pinned one. */
+function setupPillCycle(page: HTMLElement, signal: AbortSignal) {
+  const imgs = Array.from(page.querySelectorAll<HTMLImageElement>(".pill-flip .pill-img"));
+  if (imgs.length < 2) return;
+  let i = 0;
+  const id = window.setInterval(() => {
+    imgs[i].classList.remove("is-on");
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add("is-on");
+  }, 700);
+  signal.addEventListener("abort", () => window.clearInterval(id));
+}
+
 function setupCaseStack(page: HTMLElement, signal: AbortSignal) {
   const stack = page.querySelector<HTMLElement>(".case-stack");
   if (!stack || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -454,6 +466,7 @@ export function setupInteractions(page: HTMLElement) {
   setupTimeline(page, signal);
   setupAwardTiles(page, signal);
   setupCaseStack(page, signal);
+  setupPillCycle(page, signal);
 
   return () => controller.abort();
 }
