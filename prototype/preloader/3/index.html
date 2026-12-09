@@ -5,7 +5,7 @@
 .word { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; font-weight:700; font-size:clamp(40px, 10.4vw, 150px); line-height:1; letter-spacing:-0.01em; white-space:pre; }
 .word span { display:block; transform-origin:50% 50%; will-change:transform; }
 .word .o { color:var(--signal); }
-.hole { position:absolute; left:50%; top:50%; border-radius:999px; border:solid var(--signal); box-shadow:0 0 0 300vmax #000; opacity:0; }
+.hole { position:absolute; border-radius:999px; border:solid var(--signal); box-shadow:0 0 0 300vmax #000; opacity:0; }
 .pl.open { background:transparent; }
 </style></head>
 <body>
@@ -25,31 +25,34 @@ const spans = [...TXT].map((ch, i) => { const s = document.createElement('span')
 document.fonts.ready.then(start);
 function start() {
   const W = innerWidth, H = innerHeight, o = spans[OI], ob = o.getBoundingClientRect();
-  const toX = W / 2 - (ob.left + ob.width / 2), toY = H / 2 - (ob.top + ob.height / 2);
-  const big = Math.max(W, H) / ob.height * 0.62; // how far the O grows before it opens
   const hole = $('hole');
+  const fs = parseFloat(getComputedStyle(word).fontSize);
+  const ring0 = fs * 0.135, w0 = ob.width * 0.86 - 2 * ring0, h0 = fs * 0.74 - 2 * ring0;
+  const ocx = ob.left + ob.width / 2, ocy = ob.top + ob.height / 2 + fs * 0.01;
+  const zoomMax = Math.min(W * 0.75, H * 0.6) / h0;
   const tracks = [
     [0, 2.1, 'lin', p => setCount(PL.E.out(p) * 100)],
     // flat bars stretch up into letters, left to right
     ...spans.map((s, i) => [0.15 + i * 0.05, 0.95 + i * 0.05, 'expo', p => { s.style.transform = `scale(${1.15 - 0.15 * p}, ${0.06 + 0.94 * p})`; }]),
     // the rest fall away, the O stays
     ...spans.map((s, i) => i === OI ? null : [1.55 + i * 0.025, 1.95 + i * 0.025, 'in', p => { s.style.transform = `translateY(${p * 80}px)`; s.style.opacity = 1 - p; }]).filter(Boolean),
-    [1.95, 2.25, 'inOut', p => { o.style.transform = `translate(${toX * p}px, ${toY * p}px)`; $('chrome').style.opacity = 1 - p; }],
-    [2.25, 2.75, 'in', p => { o.style.transform = `translate(${toX}px, ${toY}px) scale(${1 + (big - 1) * p})`; }],
-    // the O becomes a window: a ring with the site showing through, then a pill, then full screen
-    [2.75, 2.76, 'lin', p => { if (p >= 1) { o.style.opacity = 0; hole.style.opacity = 1; $('pl').classList.add('open'); } }],
-    [2.75, 3.35, 'expo', p => {
-      const s0 = ob.height * big * 0.5, ring0 = ob.height * big * 0.24;
-      const w = s0 + (Math.min(1040, W * 0.86) - s0) * p, h = s0 + (Math.min(560, H * 0.62) - s0) * p, ring = ring0 + (Math.min(56, W * .06) - ring0) * p;
-      Object.assign(hole.style, { width: w + 'px', height: h + 'px', borderWidth: ring + 'px', marginLeft: -(w / 2 + ring) + 'px', marginTop: -(h / 2 + ring) + 'px' });
-    }],
-    [3.6, 4.3, 'inOut', p => {
-      const w0 = Math.min(1040, W * 0.86), h0 = Math.min(560, H * 0.62), r0 = Math.min(56, W * .06);
-      const w = w0 + (W + 40 - w0) * p, h = h0 + (H + 40 - h0) * p, ring = r0 * (1 - p);
-      Object.assign(hole.style, { width: w + 'px', height: h + 'px', borderWidth: ring + 'px', borderRadius: (h0 / 2) * (1 - p) + 'px', marginLeft: -(w / 2 + ring) + 'px', marginTop: -(h / 2 + ring) + 'px' });
+    // one continuous zoom: the O itself becomes the window and keeps flying at the camera
+    [1.9, 1.91, 'lin', p => { if (p >= 1) { o.style.opacity = 0; hole.style.opacity = 1; $('pl').classList.add('open'); } }],
+    [1.9, 3.2, 'inOut', p => {
+      const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const k = Math.pow(zoomMax, p);                       // exponential = steady zoom feel
+      const m = sm(0.62, 1, p);                             // last stretch: pill -> full screen
+      const widen = 1 + 0.9 * sm(0.25, 0.6, p);             // round O -> wide pill window
+      const w = w0 * k * widen * (1 - m) + (W + 40) * m;
+      const h = h0 * k * (1 - m) + (H + 40) * m;
+      const ring = ring0 * k * (1 - sm(0.5, 1, p));
+      const cx = ocx + (W / 2 - ocx) * PL.E.out(Math.min(1, p / 0.4)), cy = ocy + (H / 2 - ocy) * PL.E.out(Math.min(1, p / 0.4));
+      Object.assign(hole.style, { width: w + 2 * ring + 'px', height: h + 2 * ring + 'px', borderWidth: ring + 'px', borderRadius: (Math.min(w, h) / 2 + ring) * (1 - sm(0.85, 1, p)) + 'px',
+        left: cx - w / 2 - ring + 'px', top: cy - h / 2 - ring + 'px', background: `rgba(0,0,0,${1 - sm(0.2, 0.5, p)})` });
+      $('chrome').style.opacity = 1 - sm(0, 0.2, p);
     }],
   ];
-  PL.run(tracks, 4.35, () => $('pl').classList.add('done'));
+  PL.run(tracks, 3.25, () => $('pl').classList.add('done'));
 }
 PL.nav(3);
 </script></body></html>

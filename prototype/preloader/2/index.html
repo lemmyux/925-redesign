@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader 2 · Fluted glass</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader 2 · Red wave</title>
 <link rel="stylesheet" href="/preloader/pl.css">
 <style>
 .pl { background:#000; }
@@ -25,24 +25,21 @@ const setCount = PL.counter($('cnt')); setCount(0);
 const W = innerWidth, H = innerHeight, cols = W < 700 ? 8 : 24, rows = 4, cw = W / cols, rh = H / rows;
 const grid = $('grid'); grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
 const tracks = [];
-const T0 = 0.6, SPAN = 1.0; // wave start + spread
+const T0 = 0.5, SPAN = 0.9;
 for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
   const cell = document.createElement('div'); cell.className = 'cell';
-  cell.innerHTML = '<div class="b"></div><div class="g"></div>'; grid.appendChild(cell);
-  const b = cell.firstChild, g = cell.lastChild;
-  // the hero texture covers the screen like the site's hero (object-cover)
-  g.style.backgroundSize = `${W}px ${H}px`;
-  const refr = cw * 0.6 * ((c % 3) - 1) + (r % 2 ? 14 : -14);
-  const d = T0 + ((1 - c / (cols - 1)) * 0.55 + (r % 2) * 0.18) * SPAN;
-  tracks.push([d, d + 0.3, 'out', p => { b.style.transform = `scaleX(${p})`; }]);
-  tracks.push([d + 0.3, d + 0.42, 'lin', p => { g.style.opacity = p; }]);
-  tracks.push([d + 0.3, 2.9, 'inOut', p => { g.style.backgroundPosition = `${-(c * cw + refr * (1 - p))}px ${-(r * rh)}px`; }]);
+  cell.innerHTML = '<div class="b"></div>'; grid.appendChild(cell);
+  const b = cell.firstChild;
+  const d = ((1 - c / (cols - 1)) * 0.55 + (r % 2) * 0.18) * SPAN;
+  // red wave fills from the right...
+  tracks.push([T0 + d, T0 + d + 0.32, 'out', p => { b.style.transformOrigin = '100% 50%'; b.style.transform = `scaleX(${p})`; }]);
+  // ...then the same wave opens each slat onto the hero
+  tracks.push([1.75 + d, 1.75 + d + 0.38, 'inOut', p => { if (p > 0) { b.style.transformOrigin = '0% 50%'; b.style.transform = `scaleX(${1 - p})`; } }]);
 }
-tracks.push([0.1, 2.3, 'lin', p => setCount(PL.E.out(p) * 100)]);
-tracks.push([0.9, 1.4, 'out', p => { $('mid').style.opacity = 1 - p; }]);
-tracks.push([2.3, 2.6, 'lin', p => { $('chrome').style.opacity = 1 - p; }]);
-// glass clears: slats fade out over the identical site hero
-tracks.push([2.9, 3.4, 'inOut', p => { $('pl').style.opacity = 1 - p; }]);
-PL.run(tracks, 3.45, () => $('pl').classList.add('done'));
+tracks.push([0.1, 1.6, 'lin', p => setCount(PL.E.out(p) * 100)]);
+tracks.push([0.8, 1.3, 'out', p => { $('mid').style.opacity = 1 - p; }]);
+tracks.push([1.4, 1.7, 'lin', p => { $('chrome').style.opacity = 1 - p; }]);
+tracks.push([1.7, 1.71, 'lin', p => { if (p >= 1) $('pl').style.background = 'transparent'; }]);
+PL.run(tracks, 3.0, () => $('pl').classList.add('done'));
 PL.nav(2);
 </script></body></html>
