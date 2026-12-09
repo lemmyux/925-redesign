@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader 2 · Fluted glass</title>
+<link rel="stylesheet" href="/preloader/pl.css">
+<style>
+.pl { background:#000; }
+.grid { position:absolute; inset:0; display:grid; }
+.cell { position:relative; overflow:hidden; }
+.cell .b { position:absolute; top:0; bottom:0; right:0; width:100%; background:var(--signal); transform-origin:100% 50%; transform:scaleX(0); }
+.cell .g { position:absolute; inset:0; opacity:0; background-image:url("/v1/assets/6a43c.png"); background-repeat:no-repeat; box-shadow:inset 1px 0 0 rgba(252,252,252,.16), inset -14px 0 18px rgba(0,0,0,.35), inset 10px 0 14px rgba(255,255,255,.06); }
+.center { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.center .logo { position:static; font-size:clamp(26px, 3vw, 43px); gap:clamp(6px,.8vw,12px); }
+.center .logo img { width:auto; height:1.8em; }
+</style></head>
+<body>
+<iframe class="site" src="/v1/" title="925 Studios V1"></iframe>
+<div class="pl" id="pl">
+  <div class="grid" id="grid"></div>
+  <div class="center" id="mid"></div>
+  <div id="chrome"><div class="label br">AI design agency</div><div class="counter" id="cnt"></div></div>
+</div>
+<script src="/preloader/pl.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('mid').innerHTML = PL.logo;
+const setCount = PL.counter($('cnt')); setCount(0);
+const W = innerWidth, H = innerHeight, cols = W < 700 ? 8 : 24, rows = 4, cw = W / cols, rh = H / rows;
+const grid = $('grid'); grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+const tracks = [];
+const T0 = 0.6, SPAN = 1.0; // wave start + spread
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+  const cell = document.createElement('div'); cell.className = 'cell';
+  cell.innerHTML = '<div class="b"></div><div class="g"></div>'; grid.appendChild(cell);
+  const b = cell.firstChild, g = cell.lastChild;
+  // the hero texture covers the screen like the site's hero (object-cover)
+  g.style.backgroundSize = `${W}px ${H}px`;
+  const refr = cw * 0.6 * ((c % 3) - 1) + (r % 2 ? 14 : -14);
+  const d = T0 + ((1 - c / (cols - 1)) * 0.55 + (r % 2) * 0.18) * SPAN;
+  tracks.push([d, d + 0.3, 'out', p => { b.style.transform = `scaleX(${p})`; }]);
+  tracks.push([d + 0.3, d + 0.42, 'lin', p => { g.style.opacity = p; }]);
+  tracks.push([d + 0.3, 2.9, 'inOut', p => { g.style.backgroundPosition = `${-(c * cw + refr * (1 - p))}px ${-(r * rh)}px`; }]);
+}
+tracks.push([0.1, 2.3, 'lin', p => setCount(PL.E.out(p) * 100)]);
+tracks.push([0.9, 1.4, 'out', p => { $('mid').style.opacity = 1 - p; }]);
+tracks.push([2.3, 2.6, 'lin', p => { $('chrome').style.opacity = 1 - p; }]);
+// glass clears: slats fade out over the identical site hero
+tracks.push([2.9, 3.4, 'inOut', p => { $('pl').style.opacity = 1 - p; }]);
+PL.run(tracks, 3.45, () => $('pl').classList.add('done'));
+PL.nav(2);
+</script></body></html>
