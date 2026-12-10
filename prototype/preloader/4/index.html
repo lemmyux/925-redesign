@@ -14,13 +14,14 @@ body.light { --bg:#FCFCFC; --ink:var(--signal); --lab:var(--signal); }
 body.light .logo { display:none; }
 body.dark .tl { display:none; }
 .pl-nav .theme { background:var(--graphite); }
+@media (max-width:700px){ .hint { display:none; } }
 </style></head>
 <body>
 <iframe class="site" src="/v1/" title="925 Studios V1"></iframe>
 <div class="pl" id="pl">
   <div id="logo"></div>
   <div class="label tl">925 Studios</div>
-  <div class="label hint">Move or click to add stickers</div>
+  <div class="label hint">Move your cursor</div>
   <div class="label bl" id="lab"></div>
   <div class="counter" id="cnt"></div>
 </div>
@@ -65,40 +66,56 @@ function stamp(name, x, y, rot, big) {
     ], { duration: 380, easing: 'cubic-bezier(.2,.8,.25,1)' });
   });
 }
-// row positions, scaled from the 1440x900 Figma frame
-const span = mobile ? (W - 48) : null;
-function rowPos(i) {
-  const n = S.names.length;
-  const x = mobile ? 24 + 40 * k + i * ((span - 80 * k) / (n - 1)) : (S.x0 + i * S.step) * (W / 1440);
-  const y = H * (440 + S.dy[i]) / 900;
-  return [x, y];
+// stickers follow the cursor: each move drops one, the oldest pop away
+const MAXLIVE = mobile ? 9 : 14, GAP = mobile ? 46 : 70;
+let done = false, lastX = null, lastY = null, pick = 0, moved = false, progress = 0;
+function drop(x, y) {
+  if (done) return;
+  const n = ALL[(pick++) % ALL.length];
+  stamp(n, x, y, (Math.random() - .5) * 36);
+  progress = Math.min(1, progress + .045);
+  while (live.length > MAXLIVE) pop(live.shift(), 0);
 }
-let done = false, extra = 0, lastX = -999, lastY = -999, pick = 0;
-function spawnAt(x, y) {
-  if (done || extra > 36) return;
-  extra++; const n = ALL[(pick++) % ALL.length];
-  stamp(n, x, y, (Math.random() - .5) * 40, .85);
+function pop(s, delay) {
+  s.el.animate([{ transform: s.base + ' scale(1)', opacity: 1 }, { transform: s.base + ' scale(.2) rotate(30deg)', opacity: 0 }],
+    { duration: 240, delay, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' }).onfinish = () => s.el.remove();
 }
-pl.addEventListener('pointermove', e => {
-  if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 90) return;
-  lastX = e.clientX; lastY = e.clientY; spawnAt(lastX, lastY);
-});
-pl.addEventListener('pointerdown', e => { lastX = e.clientX; lastY = e.clientY; spawnAt(lastX, lastY); });
-
-// timeline
-const T0 = .25, STEP = .17, n = S.names.length, LOADED = T0 + STEP * (n - 1) + .35;
-const tracks = [[0, LOADED, 'lin', p => setCount(100 * (1 - Math.pow(1 - p, 1.8)))]];
-S.names.forEach((name, i) => { const t = T0 + i * STEP; tracks.push([t, t + .01, 'lin', p => { if (p >= 1 && !tracks['s' + i]) { tracks['s' + i] = 1; const [x, y] = rowPos(i); stamp(name, x, y, S.rot[i]); } }]); });
-const PEEL = LOADED + .25;
-tracks.push([PEEL, PEEL + .01, 'lin', p => {
-  if (p < 1 || done) return; done = true; setCount(100);
-  live.slice().reverse().forEach((s, j) => {
-    s.el.animate([{ transform: s.base + ' scale(1)', opacity: 1 }, { transform: s.base + ' translateY(-30px) scale(.2) rotate(40deg)', opacity: 0 }],
-      { duration: 260, delay: j * 28, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' });
-  });
-  setTimeout(() => pl.classList.add('lift'), Math.min(live.length, 30) * 28 + 120);
-}]);
-PL.run(tracks, PEEL + .2, () => {});
-pl.addEventListener('transitionend', () => pl.classList.add('done'));
+function trail(x, y) {
+  if (lastX === null) { lastX = x; lastY = y; drop(x, y); return; }
+  const d = Math.hypot(x - lastX, y - lastY);
+  if (d < GAP) return;
+  const steps = Math.min(4, Math.floor(d / GAP));
+  for (let i = 1; i <= steps; i++) drop(lastX + (x - lastX) * i / steps, lastY + (y - lastY) * i / steps);
+  lastX = x; lastY = y;
+}
+pl.addEventListener('pointermove', e => { moved = true; trail(e.clientX, e.clientY); });
+pl.addEventListener('pointerdown', e => { moved = true; lastX = null; trail(e.clientX, e.clientY); });
+// no mouse yet (touch, or a still cursor): a ghost cursor draws the trail
+let t0 = performance.now();
+function ghost(now) {
+  if (done || moved) return;
+  const t = (now - t0) / 1000;
+  const x = W * (.18 + .64 * ((t * .42) % 1)), y = H * (.5 + Math.sin(t * 3.1) * .12);
+  trail(x, y); requestAnimationFrame(ghost);
+}
+setTimeout(() => { if (!moved) { lastX = null; requestAnimationFrame(ghost); } }, 450);
+// loading: time keeps it moving, cursor stickers speed it up
+const MIN = 1.6, MAX = 3.4; let tl = performance.now();
+function tick(now) {
+  const s = (now - tl) / 1000;
+  const timeP = Math.min(1, s / MAX);
+  const p = Math.max(timeP, Math.min(progress, s / MIN));
+  setCount(100 * (1 - Math.pow(1 - Math.min(1, p), 1.6)));
+  if (p >= 1) return finish();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function finish() {
+  done = true; setCount(100);
+  const list = live.slice().reverse();
+  list.forEach((s, j) => pop(s, j * 35));
+  setTimeout(() => pl.classList.add('lift'), list.length * 35 + 220);
+}
+pl.addEventListener('transitionend', e => { if (e.target === pl) pl.classList.add('done'); });
 </script>
 </body></html>

@@ -28,7 +28,7 @@ window.PL = (() => {
   }
   function nav(n) {
     const v = document.createElement('nav'); v.className = 'pl-nav';
-    v.innerHTML = [1, 2, 3, 4, 5].map(i => `<a href="../${i}/" class="${i === n ? 'on' : ''}">Preloader ${i}</a>`).join('') + '<button type="button">Replay</button>';
+    v.innerHTML = [4, 5].map(i => `<a href="../${i}/" class="${i === n ? 'on' : ''}">Preloader ${i}</a>`).join('') + '<button type="button">Replay</button>';
     v.querySelector('button').onclick = () => location.reload();
     document.body.appendChild(v);
   }
