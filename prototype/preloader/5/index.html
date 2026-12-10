@@ -14,7 +14,7 @@
 .pl .label { left:var(--m); top:calc(var(--m) + 38px); }
 .pl .label.ready { color:var(--signal); }
 .word { position:absolute; left:var(--m); bottom:var(--m); font-weight:700; font-style:italic; letter-spacing:-.03em; line-height:.8; white-space:nowrap; color:var(--paper); display:flex; z-index:2; }
-.word b { display:block; overflow:hidden; padding:0 .04em .06em 0; margin-right:-.04em; font-weight:inherit; }
+.word b { display:block; clip-path:inset(-.5em -.5em 0 -.5em); padding:0 .04em .06em 0; margin-right:-.04em; font-weight:inherit; }
 .word b span { display:block; transform:translateY(110%); will-change:transform; }
 </style></head>
 <body>
@@ -47,7 +47,7 @@ function paint(n) {
 const word = $('word');
 word.innerHTML = '925studios'.split('').map(c => '<b><span>' + c + '</span></b>').join('');
 const letters = [...word.querySelectorAll('span')];
-function fit() { word.style.fontSize = '100px'; word.style.fontSize = (100 * (W - 2 * M) / word.scrollWidth) + 'px'; }
+function fit() { word.style.fontSize = '100px'; word.style.fontSize = (97 * (W - 2 * M) / word.scrollWidth) + 'px'; }
 fit(); document.fonts && document.fonts.ready.then(fit);
 let progress = 0, done = false;
 // uneven loading curve (time s -> progress 0..1)
