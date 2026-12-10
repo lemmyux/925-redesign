@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader 4 · Sticker trail</title>
+<link rel="stylesheet" href="/preloader/pl.css">
+<style>
+body.dark { --bg:#000; --ink:var(--paper); --lab:var(--fog); }
+body.light { --bg:#FCFCFC; --ink:var(--signal); --lab:var(--signal); }
+.pl { background:var(--bg); cursor:crosshair; transition:transform .9s cubic-bezier(.76,0,.24,1); }
+.pl.lift { transform:translateY(-100%); }
+.stk { position:absolute; left:0; top:0; pointer-events:none; will-change:transform; user-select:none; }
+.pl .counter { left:auto; right:var(--pad); color:var(--ink); }
+.pl .label { color:var(--lab); }
+.bl { left:var(--pad); bottom:calc(var(--bottom) + 8px); }
+.tl { left:var(--pad); top:calc(var(--top) + 12px); }
+.hint { position:absolute; left:50%; top:calc(var(--top) + 12px); transform:translateX(-50%); }
+body.light .logo { display:none; }
+body.dark .tl { display:none; }
+.pl-nav .theme { background:var(--graphite); }
+@media (max-width:700px){ .hint { display:none; } }
+</style></head>
+<body>
+<iframe class="site" src="/v1/" title="925 Studios V1"></iframe>
+<div class="pl" id="pl">
+  <div id="logo"></div>
+  <div class="label tl">925 Studios</div>
+  <div class="label hint">Move your cursor</div>
+  <div class="label bl" id="lab"></div>
+  <div class="counter" id="cnt"></div>
+</div>
+<script src="/preloader/pl.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const light = new URLSearchParams(location.search).get('t') === 'white';
+document.body.className = light ? 'light' : 'dark';
+$('logo').innerHTML = PL.logo;
+$('lab').textContent = light ? 'Making something fun' : 'Loading the good stuff';
+PL.nav(4);
+{ const b = document.createElement('a'); b.className = 'theme'; b.href = light ? './' : './?t=white'; b.textContent = light ? 'Black' : 'White'; document.querySelector('.pl-nav').insertBefore(b, document.querySelector('.pl-nav button')); }
+const setCount = PL.counter($('cnt')); setCount(0);
+
+const A = { names:['eye','pixel-perfect','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'],
+  rot:[-8,-14,6,-10,4,-6,8,-12,5,-4,10], dy:[22,30,14,4,-6,-2,6,0,-8,-4,-12], x0:230, step:78 };
+const B = { names:['ship-it','bolt','hello','checker','cursor','design-build-ship','sparkle','kern-it','ctrl-z','loading'],
+  rot:[12,-6,8,-14,10,-4,14,-10,6,-8], dy:[-20,-12,-4,6,10,8,2,-4,-10,-16], x0:300, step:86 };
+const S = light ? B : A, OTHER = light ? A : B;
+const ALL = [...S.names, ...OTHER.names];
+const pl = $('pl'), W = innerWidth, H = innerHeight;
+const k = Math.max(.5, Math.min(1, W / 1440));
+const mobile = W < 700;
+const imgs = {};
+const load = n => imgs[n] || (imgs[n] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = '/preloader/assets/stickers/' + n + '.svg'; }));
+ALL.forEach(load);
+
+// the snake (like the reference): an emitter eases fast toward the cursor and stamps a small sticker
+// every few px; stickers stay put, newest on top, the oldest shrink away, so the tight trail reads as one snake
+const MAXN = mobile ? 9 : 11, GAP = (mobile ? 40 : 58) * k, EASE = .16;
+const SIZE = (mobile ? 92 : 128) * k;
+const live = [];
+let done = false, moved = false, boost = 0, pick = 0, z = 1, lastStamp = 0;
+let tx = W * .32, ty = H * .48, ex = tx, ey = ty, dist = GAP;
+function stamp(x, y) {
+  const name = ALL[(pick++) % ALL.length];
+  load(name).then(src => {
+    if (done) return;
+    const el = src.cloneNode(); el.className = 'stk'; el.alt = '';
+    const nw = src.naturalWidth || 200, nh = src.naturalHeight || 200;
+    const sc = Math.min(SIZE / (nh - 40), SIZE * 1.25 / (nw - 40));
+    const w = nw * sc, h = nh * sc, rot = (Math.random() - .5) * 22;
+    el.style.width = w + 'px'; el.style.zIndex = z++;
+    const base = `translate(${x - w / 2}px,${y - h / 2}px) rotate(${rot}deg)`;
+    el.style.transform = base;
+    pl.appendChild(el);
+    const s = { el, base }; live.push(s);
+    el.animate([{ transform: base + ' scale(.2)' }, { transform: base + ' scale(1.08)', offset: .7 }, { transform: base + ' scale(1)' }],
+      { duration: 180, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    while (live.length > MAXN) shrink(live.shift(), 0);
+  });
+}
+function shrink(s, delay) {
+  s.el.animate([{ transform: s.base + ' scale(1)' }, { transform: s.base + ' scale(0)' }],
+    { duration: 200, delay, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).onfinish = () => s.el.remove();
+}
+pl.addEventListener('pointermove', e => { moved = true; tx = e.clientX; ty = e.clientY; });
+pl.addEventListener('pointerdown', e => { moved = true; tx = e.clientX; ty = e.clientY; });
+// nobody moving (touch, or a still cursor): a ghost cursor darts around quickly
+const t0 = performance.now();
+let last = t0, gone = false;
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000;
+  if (!moved && t > .3) { const g = t - .3; tx = W * (.5 + .34 * Math.sin(g * 2.1) * Math.cos(g * .7)); ty = H * (.5 + .26 * Math.sin(g * 3.3 + 1)); }
+  const f = 1 - Math.pow(1 - EASE, dt * 60);
+  const px = ex, py = ey, nx = ex + (tx - ex) * f, ny = ey + (ty - ey) * f;
+  const step = Math.hypot(nx - px, ny - py);
+  ex = nx; ey = ny;
+  if (!done && t > .25) {
+    if (moved) boost += step / 12000;
+    // stamp every GAP px along this frame's move (at most 3 per frame)
+    let along = GAP - dist, n = 0;
+    while (along <= step && n < 3) { const u = step ? along / step : 1; stamp(px + (nx - px) * u, py + (ny - py) * u); along += GAP; n++; lastStamp = now; }
+    dist = n ? Math.min(GAP, step - (along - GAP)) : dist + step;
+    // still cursor: the snake slowly retracts down to its head
+    if (now - lastStamp > 260 && live.length > 1 && now - (loop.cut || 0) > 70) { loop.cut = now; shrink(live.shift(), 0); }
+  }
+  if (!gone) requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+// loading: about 3.8s on its own, moving the cursor speeds it up
+const MAX = 3.8, MIN = 2.6; let tl = performance.now();
+function tick(now) {
+  const s = (now - tl) / 1000;
+  const p = Math.max(s / MAX, Math.min(boost + s / MAX, s / MIN));
+  setCount(100 * (1 - Math.pow(1 - Math.min(1, p), 1.6)));
+  if (p >= 1) return finish();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function finish() {
+  done = true; setCount(100);
+  const list = live.splice(0);   // oldest first: the snake shrinks from its tail into its head
+  list.forEach((s, j) => shrink(s, j * 40));
+  setTimeout(() => { gone = true; pl.classList.add('lift'); }, list.length * 40 + 220);
+}
+pl.addEventListener('transitionend', e => { if (e.target === pl) pl.classList.add('done'); });
+</script>
+</body></html>
