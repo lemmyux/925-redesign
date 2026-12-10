@@ -51,7 +51,7 @@ ALL.forEach(load);
 
 // the snake (like the reference): an emitter eases fast toward the cursor and stamps a small sticker
 // every few px; stickers stay put, newest on top, the oldest shrink away, so the tight trail reads as one snake
-const MAXN = mobile ? 10 : 13, GAP = (mobile ? 22 : 30) * k, EASE = .16;
+const MAXN = mobile ? 9 : 11, GAP = (mobile ? 40 : 58) * k, EASE = .16;
 const SIZE = (mobile ? 92 : 128) * k;
 const live = [];
 let done = false, moved = false, boost = 0, pick = 0, z = 1, lastStamp = 0;
