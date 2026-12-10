@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader 4 · Sticker trail</title>
+<link rel="stylesheet" href="/preloader/pl.css">
+<style>
+body.dark { --bg:#000; --ink:var(--paper); --lab:var(--fog); }
+body.light { --bg:#FCFCFC; --ink:var(--signal); --lab:var(--signal); }
+.pl { background:var(--bg); cursor:crosshair; transition:transform .9s cubic-bezier(.76,0,.24,1); }
+.pl.lift { transform:translateY(-100%); }
+.stk { position:absolute; left:0; top:0; pointer-events:none; will-change:transform; user-select:none; }
+.pl .counter { left:auto; right:var(--pad); color:var(--ink); }
+.pl .label { color:var(--lab); }
+.bl { left:var(--pad); bottom:calc(var(--bottom) + 8px); }
+.tl { left:var(--pad); top:calc(var(--top) + 12px); }
+.hint { position:absolute; left:50%; top:calc(var(--top) + 12px); transform:translateX(-50%); }
+body.light .logo { display:none; }
+body.dark .tl { display:none; }
+.pl-nav .theme { background:var(--graphite); }
+</style></head>
+<body>
+<iframe class="site" src="/v1/" title="925 Studios V1"></iframe>
+<div class="pl" id="pl">
+  <div id="logo"></div>
+  <div class="label tl">925 Studios</div>
+  <div class="label hint">Move or click to add stickers</div>
+  <div class="label bl" id="lab"></div>
+  <div class="counter" id="cnt"></div>
+</div>
+<script src="/preloader/pl.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const light = new URLSearchParams(location.search).get('t') === 'white';
+document.body.className = light ? 'light' : 'dark';
+$('logo').innerHTML = PL.logo;
+$('lab').textContent = light ? 'Making something fun' : 'Loading the good stuff';
+PL.nav(4);
+{ const b = document.createElement('a'); b.className = 'theme'; b.href = light ? './' : './?t=white'; b.textContent = light ? 'Black' : 'White'; document.querySelector('.pl-nav').insertBefore(b, document.querySelector('.pl-nav button')); }
+const setCount = PL.counter($('cnt')); setCount(0);
+
+const A = { names:['eye','pixel-perfect','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'],
+  rot:[-8,-14,6,-10,4,-6,8,-12,5,-4,10], dy:[22,30,14,4,-6,-2,6,0,-8,-4,-12], x0:230, step:78 };
+const B = { names:['ship-it','bolt','hello','checker','cursor','design-build-ship','sparkle','kern-it','ctrl-z','loading'],
+  rot:[12,-6,8,-14,10,-4,14,-10,6,-8], dy:[-20,-12,-4,6,10,8,2,-4,-10,-16], x0:300, step:86 };
+const S = light ? B : A, OTHER = light ? A : B;
+const ALL = [...S.names, ...OTHER.names];
+const pl = $('pl'), W = innerWidth, H = innerHeight;
+const k = Math.max(.5, Math.min(1, W / 1440));
+const mobile = W < 700;
+const imgs = {};
+const load = n => imgs[n] || (imgs[n] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = '/preloader/assets/stickers/' + n + '.svg'; }));
+ALL.forEach(load);
+
+const live = [];
+function stamp(name, x, y, rot, big) {
+  return load(name).then(src => {
+    const el = src.cloneNode(); el.className = 'stk'; el.alt = '';
+    const nw = src.naturalWidth || 200, nh = src.naturalHeight || 200;
+    const s = Math.min(176 / (nh - 40), 220 / (nw - 40)) * k * (big || 1) * (mobile ? 1.25 : 1);
+    el.style.width = nw * s + 'px';
+    const base = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${rot}deg)`;
+    el.style.transform = base;
+    pl.appendChild(el); live.push({ el, base });
+    el.animate([
+      { transform: base + ` scale(1.7) rotate(${-rot * 1.5 - 12}deg)`, opacity: 0, filter: 'blur(4px)' },
+      { transform: base + ' scale(.9)', opacity: 1, filter: 'blur(0)', offset: .62 },
+      { transform: base + ' scale(1)' }
+    ], { duration: 380, easing: 'cubic-bezier(.2,.8,.25,1)' });
+  });
+}
+// row positions, scaled from the 1440x900 Figma frame
+const span = mobile ? (W - 48) : null;
+function rowPos(i) {
+  const n = S.names.length;
+  const x = mobile ? 24 + 40 * k + i * ((span - 80 * k) / (n - 1)) : (S.x0 + i * S.step) * (W / 1440);
+  const y = H * (440 + S.dy[i]) / 900;
+  return [x, y];
+}
+let done = false, extra = 0, lastX = -999, lastY = -999, pick = 0;
+function spawnAt(x, y) {
+  if (done || extra > 36) return;
+  extra++; const n = ALL[(pick++) % ALL.length];
+  stamp(n, x, y, (Math.random() - .5) * 40, .85);
+}
+pl.addEventListener('pointermove', e => {
+  if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 90) return;
+  lastX = e.clientX; lastY = e.clientY; spawnAt(lastX, lastY);
+});
+pl.addEventListener('pointerdown', e => { lastX = e.clientX; lastY = e.clientY; spawnAt(lastX, lastY); });
+
+// timeline
+const T0 = .25, STEP = .17, n = S.names.length, LOADED = T0 + STEP * (n - 1) + .35;
+const tracks = [[0, LOADED, 'lin', p => setCount(100 * (1 - Math.pow(1 - p, 1.8)))]];
+S.names.forEach((name, i) => { const t = T0 + i * STEP; tracks.push([t, t + .01, 'lin', p => { if (p >= 1 && !tracks['s' + i]) { tracks['s' + i] = 1; const [x, y] = rowPos(i); stamp(name, x, y, S.rot[i]); } }]); });
+const PEEL = LOADED + .25;
+tracks.push([PEEL, PEEL + .01, 'lin', p => {
+  if (p < 1 || done) return; done = true; setCount(100);
+  live.slice().reverse().forEach((s, j) => {
+    s.el.animate([{ transform: s.base + ' scale(1)', opacity: 1 }, { transform: s.base + ' translateY(-30px) scale(.2) rotate(40deg)', opacity: 0 }],
+      { duration: 260, delay: j * 28, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' });
+  });
+  setTimeout(() => pl.classList.add('lift'), Math.min(live.length, 30) * 28 + 120);
+}]);
+PL.run(tracks, PEEL + .2, () => {});
+pl.addEventListener('transitionend', () => pl.classList.add('done'));
+</script>
+</body></html>
