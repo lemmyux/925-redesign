@@ -16,8 +16,6 @@
 .word { position:absolute; left:var(--m); bottom:var(--m); font-weight:700; font-style:italic; letter-spacing:-.03em; line-height:.8; white-space:nowrap; color:var(--paper); display:flex; z-index:2; }
 .word b { display:block; overflow:hidden; padding:0 .04em .06em 0; margin-right:-.04em; font-weight:inherit; }
 .word b span { display:block; transform:translateY(110%); will-change:transform; }
-.streak { position:absolute; bottom:0; width:3px; margin-left:-1.5px; background:linear-gradient(to top, var(--signal), rgba(225,20,56,0)); box-shadow:0 0 14px rgba(225,20,56,.55); transform-origin:50% 100%; pointer-events:none; z-index:1; }
-.streak.front { z-index:3; }
 </style></head>
 <body>
 <iframe class="site" src="/v1/" title="925 Studios V1"></iframe>
@@ -51,18 +49,7 @@ word.innerHTML = '925studios'.split('').map(c => '<b><span>' + c + '</span></b>'
 const letters = [...word.querySelectorAll('span')];
 function fit() { word.style.fontSize = '100px'; word.style.fontSize = (100 * (W - 2 * M) / word.scrollWidth) + 'px'; }
 fit(); document.fonts && document.fonts.ready.then(fit);
-// streaks
-function streak(x, h, front) {
-  const s = document.createElement('div'); s.className = 'streak' + (front ? ' front' : ''); s.style.left = x + 'px'; s.style.height = h + 'px';
-  pl.appendChild(s);
-  s.animate([{ transform: 'scaleY(0)', opacity: 1 }, { transform: 'scaleY(1)', opacity: 1, offset: .35 }, { transform: 'scaleY(1) translateY(-18%)', opacity: 0 }],
-    { duration: 700 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => s.remove();
-}
-let progress = 0, done = false, lastT = 0;
-pl.addEventListener('pointermove', e => {
-  if (done) return; const now = performance.now(); if (now - lastT < 35) return; lastT = now;
-  streak(e.clientX, Math.max(60, H - e.clientY), true);
-});
+let progress = 0, done = false;
 // uneven loading curve (time s -> progress 0..1)
 const K = [[0, 0], [.35, .12], [.75, .27], [1.05, .41], [1.4, .65], [1.75, .86], [2.05, .98], [2.25, 1]];
 function curve(s) { for (let i = 1; i < K.length; i++) if (s <= K[i][0]) { const a = K[i - 1], b = K[i], p = (s - a[0]) / (b[0] - a[0]); const e = p * p * (3 - 2 * p); return a[1] + (b[1] - a[1]) * e; } return 1; }
@@ -71,14 +58,11 @@ const tracks = [
   [0, END, 'lin', p => { progress = curve(p * END); paint(Math.round(N * progress)); setCount(progress * 100); }],
 ];
 letters.forEach((l, i) => tracks.push([.05 + i * .045, .75 + i * .045, 'expo', p => { l.style.transform = `translateY(${110 * (1 - p)}%)`; }]));
-let lastSpawn = 0;
-tracks.push([.4, END, 'lin', p => { const s = .4 + p * (END - .4); if (s - lastSpawn > .11 - progress * .05) { lastSpawn = s; streak(Math.random() * W, (80 + Math.random() * 300) * (.4 + progress), Math.random() < .3); } }]);
 PL.run(tracks, END + .05, () => {
   done = true; setCount(100);
   // power down from right to left
   ticks.forEach((t, i) => setTimeout(() => { t.className = ''; t.style.opacity = '.16'; }, (N - i) * 1.6));
   const lab = $('lab'); lab.textContent = 'Ready'; lab.classList.add('ready');
-  for (let j = 0; j < 7; j++) setTimeout(() => streak(Math.random() * W, 250 + Math.random() * 420, j % 2), j * 40);
   setTimeout(() => pl.classList.add('lift'), N * 1.6 + 200);
 });
 pl.addEventListener('transitionend', e => { if (e.target === pl) pl.classList.add('done'); });
