@@ -49,70 +49,73 @@ const imgs = {};
 const load = n => imgs[n] || (imgs[n] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = '/preloader/assets/stickers/' + n + '.svg'; }));
 ALL.forEach(load);
 
-// the snake, as in the David Denni folio: an emitter flies fast in tight curves and stamps a sticker
-// every GAP px. Stickers stay where they land (newest on top) and the oldest pop away, so the trail reads
-// as a fast snake. It never stops: it chases the cursor while you move, and loops around it on its own otherwise.
-const SIZE = (mobile ? 84 : 128) * k, GAP = SIZE * .4, KEEP = mobile ? 11 : 14;
-const SPEED = (mobile ? 700 : 1250) * k, TURN = mobile ? 7 : 8;
-const sizes = {}, ready = {};
-ALL.forEach(n => load(n).then(i => { const nw = i.naturalWidth || 200, nh = i.naturalHeight || 200, sc = Math.min(SIZE / (nh - 40), SIZE * 1.25 / (nw - 40)); sizes[n] = { w: nw * sc, h: nh * sc }; ready[n] = i; }));
-const trail = [];
-let done = false, gone = false, boost = 0, lastMove = -1e9, everMoved = false, z = 1, idx = 0, acc = 0;
-let ex = W * (mobile ? .3 : .34), ey = H * .5, head = -.3;   // the emitter
-let tx = W * .6, ty = H * .45, wpT = 0, tx0 = W / 2, ty0 = H / 2;  // where it is heading, and the last cursor point
-const rnd = (a, b) => a + Math.random() * (b - a);
-function waypoint(now) {
-  // a new point to swing toward: around the cursor if there is one, else around the middle
-  const ax = everMoved ? tx0 : W / 2, ay = everMoved ? ty0 : H / 2, R = Math.min(W, H) * (mobile ? .32 : .3);
-  const a = rnd(0, Math.PI * 2), r = rnd(.35, 1) * R;
-  const mx = SIZE * .8, my = SIZE * .9;
-  tx = Math.max(mx, Math.min(W - mx, ax + Math.cos(a) * r * 1.4));
-  ty = Math.max(my, Math.min(H - my, ay + Math.sin(a) * r));
-  wpT = now + rnd(380, 700);
+// the snake: a chain of stickers riding the head's path, with a fast wave travelling down the body.
+// The head always moves: it chases the cursor while you move, and slithers around on its own otherwise.
+const COUNT = mobile ? 9 : 12, SP = (mobile ? 46 : 62) * k, SIZE = (mobile ? 92 : 128) * k;
+const AMP = (mobile ? 14 : 22) * k, WAVE = 9, LAG = .75, SPEED = (mobile ? 380 : 560) * k;
+const segs = [];
+let done = false, gone = false, boost = 0, lastMove = -1e9;
+let tx = W * .5, ty = H * .5, hx = W * .3, hy = H * .5, head = 0;
+const path = [];
+for (let i = 60; i >= 0; i--) path.push({ x: hx - i * 12 * k, y: hy });   // a straight tail to start from
+function add(i) {
+  const name = ALL[i % ALL.length];
+  load(name).then(src => {
+    if (gone) return;
+    const box = document.createElement('div'); box.className = 'stk';
+    const el = src.cloneNode(); el.alt = ''; el.style.display = 'block';
+    const nw = src.naturalWidth || 200, nh = src.naturalHeight || 200;
+    const sc = Math.min(SIZE / (nh - 40), SIZE * 1.25 / (nw - 40));
+    el.style.width = nw * sc + 'px'; box.style.zIndex = 100 - i;
+    box.appendChild(el); pl.appendChild(box);
+    segs[i] = { box, el, w: nw * sc, h: nh * sc, rot: (i % 2 ? 1 : -1) * (3 + (i * 7) % 7) };
+    el.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .7 }, { transform: 'scale(1)' }],
+      { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  });
 }
-function stamp(x, y) {
-  let name, sz, tries = 0;
-  do { name = ALL[idx++ % ALL.length]; sz = sizes[name]; } while (!sz && ++tries < ALL.length);
-  if (!sz) return;
-  const box = document.createElement('div'); box.className = 'stk';
-  const el = ready[name].cloneNode();
-  el.alt = ''; el.style.display = 'block'; el.style.width = sz.w + 'px';
-  box.style.zIndex = z++;
-  box.style.transform = `translate(${x - sz.w / 2}px,${y - sz.h / 2}px) rotate(${rnd(-24, 24)}deg)`;
-  box.appendChild(el); pl.appendChild(box);
-  el.animate([{ transform: 'scale(.15)' }, { transform: 'scale(1.08)', offset: .65 }, { transform: 'scale(1)' }],
-    { duration: 170, easing: 'cubic-bezier(.2,.8,.3,1)' });
-  trail.push({ box, el });
-  while (trail.length > KEEP) pop(trail.shift(), 0);
+for (let i = 0; i < COUNT; i++) setTimeout(() => add(i), 80 + i * 90);   // head first, the body joins behind it
+// point on the path `dist` px behind the head, with the path's direction there
+function at(dist) {
+  let acc = 0;
+  for (let j = path.length - 1; j > 0; j--) {
+    const a = path[j], b = path[j - 1], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (acc + d >= dist) { const f = d ? (dist - acc) / d : 0; return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, ang: Math.atan2(a.y - b.y, a.x - b.x) }; }
+    acc += d;
+  }
+  const z = path[0]; return { x: z.x, y: z.y, ang: 0 };
 }
-function pop(s, delay) {
-  const a = s.el.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0)', opacity: 0 }],
-    { duration: 170, delay, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
-  a.onfinish = () => s.box.remove();
-}
-function aim(e) { tx0 = tx = e.clientX; ty0 = ty = e.clientY; lastMove = performance.now(); everMoved = true; }
-pl.addEventListener('pointermove', aim);
-pl.addEventListener('pointerdown', aim);
+pl.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); });
+pl.addEventListener('pointerdown', e => { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); });
 const t0 = performance.now(); let last = t0;
 function loop(now) {
-  const dt = Math.min(.04, (now - last) / 1000); last = now;
-  const chasing = now - lastMove < 350;
-  if (!chasing && (now > wpT || Math.hypot(tx - ex, ty - ey) < SIZE * .9)) waypoint(now);
-  // steer toward the target with a capped turn rate, so it swings in tight curves instead of snapping
-  const want = Math.atan2(ty - ey, tx - ex);
-  const diff = Math.atan2(Math.sin(want - head), Math.cos(want - head));
-  const t = (now - t0) / 1000, wob = Math.sin(t * 11) * 1.6;
-  head = Math.atan2(Math.sin(head), Math.cos(head)) + Math.max(-TURN * dt, Math.min(TURN * dt, diff)) + wob * dt;
-  const v = chasing ? SPEED * 1.15 : SPEED;
-  const step = v * dt, nx = ex + Math.cos(head) * step, ny = ey + Math.sin(head) * step;
-  if (chasing) boost += step / 16000;
-  // stamp along the way, evenly spaced
-  if (!done && t > .12) {
-    let at = GAP - acc;
-    while (at <= step) { const f = at / step; stamp(ex + (nx - ex) * f, ey + (ny - ey) * f); at += GAP; }
-    acc = step - (at - GAP);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000;
+  const px = hx, py = hy;
+  if (now - lastMove < 500) {
+    // chase the cursor, but never slower than a slither so it keeps moving
+    const dx = tx - hx, dy = ty - hy, d = Math.hypot(dx, dy);
+    const want = Math.atan2(dy, dx);
+    let turn = ((want - head + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    head += turn * Math.min(1, dt * 10);
+    const v = Math.max(SPEED * .55, Math.min(SPEED * 2.2, d * 6));
+    hx += Math.cos(head) * v * dt; hy += Math.sin(head) * v * dt;
+    boost += v * dt / 14000;
+  } else {
+    // on its own: swerve in smooth curves and steer back toward the middle near the edges
+    head += (Math.sin(t * 1.7) * 1.7 + Math.sin(t * .63 + 1) * 1.1) * dt;
+    const cx = W / 2 - hx, cy = H / 2 - hy, r = Math.hypot(cx / (W * .36), cy / (H * .32));
+    if (r > 1) { const want = Math.atan2(cy, cx); let turn = ((want - head + Math.PI * 3) % (Math.PI * 2)) - Math.PI; head += turn * Math.min(1, dt * 3.5 * (r - .8)); }
+    hx += Math.cos(head) * SPEED * dt; hy += Math.sin(head) * SPEED * dt;
   }
-  ex = nx; ey = ny;
+  if (Math.hypot(hx - path[path.length - 1].x, hy - path[path.length - 1].y) > 1) { path.push({ x: hx, y: hy }); if (path.length > 600) path.shift(); }
+  // place each sticker on the path, pushed sideways by the travelling wave
+  segs.forEach((s, i) => {
+    if (!s) return;
+    const q = at(i * SP), ph = t * WAVE - i * LAG, off = AMP * Math.sin(ph) * Math.min(1, .35 + i * .25);
+    const x = q.x - Math.sin(q.ang) * off, y = q.y + Math.cos(q.ang) * off;
+    let deg = q.ang * 180 / Math.PI; if (deg > 90) deg -= 180; if (deg < -90) deg += 180;
+    s.box.style.transform = `translate(${x - s.w / 2}px,${y - s.h / 2}px) rotate(${deg * .3 + s.rot + Math.cos(ph) * 9}deg)`;
+  });
   if (!gone) requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -128,9 +131,10 @@ function tick(now) {
 requestAnimationFrame(tick);
 function finish() {
   done = true; setCount(100);
-  const list = trail.splice(0);   // oldest first, so the tail shrinks away and the head goes last
-  list.forEach((s, j) => pop(s, j * 32));
-  setTimeout(() => { gone = true; pl.classList.add('lift'); }, list.length * 32 + 220);
+  const list = segs.filter(Boolean).reverse();   // the tail shrinks away first, the head last
+  list.forEach((s, j) => s.el.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0) rotate(30deg)', opacity: 0 }],
+    { duration: 220, delay: j * 45, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }));
+  setTimeout(() => { gone = true; pl.classList.add('lift'); }, list.length * 45 + 200);
 }
 pl.addEventListener('transitionend', e => { if (e.target === pl) pl.classList.add('done'); });
 </script>
