@@ -50,16 +50,15 @@ const imgs = {};
 const load = n => imgs[n] || (imgs[n] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = '/preloader/assets/stickers/' + n + '.svg'; }));
 ALL.forEach(load);
 
-// the snake, as in the David Denni folio clip: the head eases fast after the cursor. Each sticker appears ONCE,
-// one after the other, landing at the head and staying put until the whole set is in. From then on the set
-// moves as one snake: every sticker follows the head's path a fixed time behind the one in front, so when the
-// head races the snake stretches out and when it stops the tail catches up into a pile.
+// the snake, as in the David Denni folio clip: the head eases fast after the cursor and drops a new sticker
+// on top every frame-tick (24 a second). Stickers stay where they land and each sticker is only on screen once, so
+// when the head races the trail stretches into a snake, and when it stops the tail catches up into a pile.
 // With no cursor, a ghost cursor darts between points so it never sits still.
-const SIZE = (mobile ? 84 : 118) * k, TICK = 50, VMAX = (mobile ? 800 : 1150) * k, N = ALL.length;
+const SIZE = (mobile ? 84 : 118) * k, KEEP = ALL.length, TICK = 42, VMAX = (mobile ? 800 : 1150) * k;
 const sizes = {}, ready = {};
 ALL.forEach(n => load(n).then(i => { const nw = i.naturalWidth || 200, nh = i.naturalHeight || 200, sc = Math.min(SIZE / (nh - 40), SIZE * 1.25 / (nw - 40)); sizes[n] = { w: nw * sc, h: nh * sc }; ready[n] = i; }));
-const snake = [], hist = [];   // the stickers in the order they appeared, and the head's path (t, x, y)
-let done = false, gone = false, boost = 0, lastMove = -1e9;
+const trail = [];
+let done = false, gone = false, boost = 0, lastMove = -1e9, z = 1, idx = 0, nextStamp = 0;
 let hx = W * (mobile ? .3 : .26), hy = H * .48;   // the head
 let gx = hx, gy = hy, tx = hx, ty = hy, wpT = 0;   // cursor (real or ghost) and the ghost's goal
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -72,24 +71,23 @@ function goal(now) {
   }
   wpT = now + rnd(380, 700);
 }
-function at(t) {   // where the head was at time t
-  let i = hist.length - 1;
-  while (i > 0 && hist[i - 1].t > t) i--;
-  const b = hist[i], a = hist[i - 1] || b;
-  if (t >= b.t || a === b) return b;
-  const f = (t - a.t) / (b.t - a.t);
-  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
-}
-function appear(now) {
-  const j = snake.length, name = ALL[j], sz = sizes[name];
+function stamp(x, y) {
+  let name, sz, tries = 0;
+  do { name = ALL[idx++ % ALL.length]; sz = sizes[name]; } while (!sz && ++tries < ALL.length);
+  if (!sz) return;
   const box = document.createElement('div'); box.className = 'stk';
   const el = ready[name].cloneNode();
   el.alt = ''; el.style.display = 'block'; el.style.width = sz.w + 'px';
-  box.style.zIndex = j + 1;   // the newest sits on top, so the head is always the top sticker
+  box.style.zIndex = z++;
+  box.style.transform = `translate(${x - sz.w / 2}px,${y - sz.h / 2}px) rotate(${rnd(-18, 18)}deg)`;
   box.appendChild(el); pl.appendChild(box);
   el.animate([{ transform: 'scale(.2)' }, { transform: 'scale(1.06)', offset: .6 }, { transform: 'scale(1)' }],
-    { duration: 160, easing: 'cubic-bezier(.2,.8,.3,1)' });
-  snake.push({ box, el, sz, born: now, lag: (N - 1 - j) * TICK, rot: rnd(-18, 18) });
+    { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  // each sticker is on screen only once: when it lands again at the head, its older copy in the tail pops away
+  const prev = trail.findIndex(s => s.name === name);
+  if (prev >= 0) pop(trail.splice(prev, 1)[0], 0, 90);
+  trail.push({ box, el, name });
+  while (trail.length > KEEP) pop(trail.shift(), 0, 90);
 }
 function pop(s, delay, dur) {
   const a = s.el.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.4)', opacity: 0 }],
@@ -99,7 +97,7 @@ function pop(s, delay, dur) {
 function aim(e) { gx = e.clientX; gy = e.clientY; lastMove = performance.now(); }
 pl.addEventListener('pointermove', aim);
 pl.addEventListener('pointerdown', aim);
-const t0 = performance.now(); let last = t0, nextIn = t0 + 120;
+const t0 = performance.now(); let last = t0;
 let vx = 0, vy = 0;
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -109,16 +107,8 @@ function loop(now) {
   const f = 1 - Math.exp(-dt * 6);
   vx += (dx / d * sp - vx) * f; vy += (dy / d * sp - vy) * f;
   hx += vx * dt; hy += vy * dt;
-  hist.push({ t: now, x: hx, y: hy });
-  while (hist.length > 2 && hist[1].t < now - N * TICK - 400) hist.shift();
   if (now - lastMove < 400) boost += Math.hypot(vx, vy) * dt / 16000;   // moving the cursor speeds loading up
-  // one sticker at a time, each only once
-  if (!done && snake.length < N && now >= nextIn && sizes[ALL[snake.length]]) { appear(now); nextIn = now + TICK; }
-  // a sticker stays where it landed until its place in the snake comes round, then trails the head by its lag
-  for (const s of snake) {
-    const p = at(now - Math.min(now - s.born, s.lag));
-    s.box.style.transform = `translate(${p.x - s.sz.w / 2}px,${p.y - s.sz.h / 2}px) rotate(${s.rot}deg)`;
-  }
+  if (!done && now - t0 > 120 && now >= nextStamp) { stamp(hx, hy); nextStamp = now + TICK; }
   if (!gone) requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -134,7 +124,7 @@ function tick(now) {
 requestAnimationFrame(tick);
 function finish() {
   done = true; setCount(100);
-  const list = snake.slice();   // the tail pops first, the head last
+  const list = trail.splice(0);   // the tail fades out first, the head last
   list.forEach((s, j) => pop(s, j * 30, 200));
   setTimeout(() => { gone = true; pl.classList.add('lift'); }, list.length * 30 + 220);
 }
