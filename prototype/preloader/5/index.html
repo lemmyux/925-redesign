@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader 5 · Tick bar + wordmark</title>
+<link rel="stylesheet" href="/preloader/pl.css">
+<style>
+:root { --m:40px; }
+@media (max-width:700px){ :root { --m:20px; } }
+.pl { background:#000; transition:transform .95s cubic-bezier(.76,0,.24,1); }
+.pl.lift { transform:translateY(-100%); }
+.bar { position:absolute; left:var(--m); top:var(--m); height:22px; display:flex; gap:4px; }
+.bar i { flex:0 0 2px; height:100%; background:#fff; opacity:.1; transition:opacity .35s ease, background-color .2s; }
+.bar i.on { background:var(--signal); transition:none; }
+.bar i.hot { box-shadow:0 0 8px 1px rgba(225,20,56,.9); }
+.pl .counter { left:auto; right:var(--m); top:calc(var(--m) - 9px); bottom:auto; font-size:40px; }
+@media (max-width:700px){ .pl .counter { font-size:28px; top:calc(var(--m) - 4px); } }
+.pl .label { left:var(--m); top:calc(var(--m) + 38px); }
+.pl .label.ready { color:var(--signal); }
+.word { position:absolute; left:var(--m); bottom:var(--m); font-weight:700; font-style:italic; letter-spacing:-.03em; line-height:.8; white-space:nowrap; color:var(--paper); display:flex; z-index:2; }
+.word b { display:block; clip-path:inset(-.5em -.5em 0 -.5em); padding:0 .04em .06em 0; margin-right:-.04em; font-weight:inherit; }
+.word b span { display:block; transform:translateY(110%); will-change:transform; }
+</style></head>
+<body>
+<iframe class="site" src="/v1/" title="925 Studios V1"></iframe>
+<div class="pl" id="pl">
+  <div class="bar" id="bar"></div>
+  <div class="counter" id="cnt"></div>
+  <div class="label" id="lab">925 Studios · Loading</div>
+  <div class="word" id="word"></div>
+</div>
+<script src="/preloader/pl.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+PL.nav(5);
+const pl = $('pl'), W = innerWidth, H = innerHeight, M = W < 700 ? 20 : 40;
+const setCount = PL.counter($('cnt')); setCount(0);
+// tick bar
+const bar = $('bar'), barW = W - 2 * M - (W < 700 ? 90 : 150), N = Math.floor(barW / 6);
+bar.innerHTML = '<i></i>'.repeat(N); const ticks = [...bar.children];
+let lit = -1;
+function paint(n) {
+  if (n === lit) return; lit = n;
+  for (let i = 0; i < N; i++) {
+    const t = ticks[i];
+    if (i < n) { t.className = n - i <= 14 ? 'on hot' : 'on'; t.style.opacity = (.4 + .6 * Math.pow(i / n, 1.6)).toFixed(3); }
+    else if (t.className) { t.className = ''; t.style.opacity = ''; }
+  }
+}
+// wordmark, fitted to the width
+const word = $('word');
+word.innerHTML = '925studios'.split('').map(c => '<b><span>' + c + '</span></b>').join('');
+const letters = [...word.querySelectorAll('span')];
+function fit() { word.style.fontSize = '100px'; word.style.fontSize = (97 * (W - 2 * M) / word.scrollWidth) + 'px'; }
+fit(); document.fonts && document.fonts.ready.then(fit);
+let progress = 0, done = false;
+// uneven loading curve (time s -> progress 0..1)
+const K = [[0, 0], [.35, .12], [.75, .27], [1.05, .41], [1.4, .65], [1.75, .86], [2.05, .98], [2.25, 1]];
+function curve(s) { for (let i = 1; i < K.length; i++) if (s <= K[i][0]) { const a = K[i - 1], b = K[i], p = (s - a[0]) / (b[0] - a[0]); const e = p * p * (3 - 2 * p); return a[1] + (b[1] - a[1]) * e; } return 1; }
+const END = 2.25;
+const tracks = [
+  [0, END, 'lin', p => { progress = curve(p * END); paint(Math.round(N * progress)); setCount(progress * 100); }],
+];
+letters.forEach((l, i) => tracks.push([.05 + i * .045, .75 + i * .045, 'expo', p => { l.style.transform = `translateY(${110 * (1 - p)}%)`; }]));
+PL.run(tracks, END + .05, () => {
+  done = true; setCount(100);
+  // power down from right to left
+  ticks.forEach((t, i) => setTimeout(() => { t.className = ''; t.style.opacity = '.16'; }, (N - i) * 1.6));
+  const lab = $('lab'); lab.textContent = 'Ready'; lab.classList.add('ready');
+  setTimeout(() => pl.classList.add('lift'), N * 1.6 + 200);
+});
+pl.addEventListener('transitionend', e => { if (e.target === pl) pl.classList.add('done'); });
+</script>
+</body></html>

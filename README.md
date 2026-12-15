@@ -5,6 +5,7 @@ Design explorations for the 925 Studios website redesign. The source of truth is
 - Figma: [925 redesign](https://www.figma.com/design/884cEkVPfrzAQchRLGYbXC/925-redesign), page "landing page"
 - Exports: [`exports/`](exports/)
 - Log: [`CHANGELOG.md`](CHANGELOG.md)
+- Live prototypes of V1 and V2: [`prototype/`](prototype/)
 
 | Export | Figma frame |
 |---|---|
