@@ -36,12 +36,13 @@ PL.nav(4);
 { const b = document.createElement('a'); b.className = 'theme'; b.href = light ? './' : './?t=white'; b.textContent = light ? 'Black' : 'White'; document.querySelector('.pl-nav').insertBefore(b, document.querySelector('.pl-nav button')); }
 const setCount = PL.counter($('cnt')); setCount(0);
 
-const A = { names:['eye','pixel-perfect','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'],
+const A = { names:['eye','design-build-ship','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'],
   rot:[-8,-14,6,-10,4,-6,8,-12,5,-4,10], dy:[22,30,14,4,-6,-2,6,0,-8,-4,-12], x0:230, step:78 };
 const B = { names:['ship-it','bolt','hello','checker','cursor','design-build-ship','sparkle','kern-it','ctrl-z','loading'],
   rot:[12,-6,8,-14,10,-4,14,-10,6,-8], dy:[-20,-12,-4,6,10,8,2,-4,-10,-16], x0:300, step:86 };
 const S = light ? B : A, OTHER = light ? A : B;
-const ALL = [...S.names, ...OTHER.names];
+// Only the stickers in Figma Screen A (2115:563), in its order, for both themes
+const ALL = ['eye','design-build-ship','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'];
 const pl = $('pl'), W = innerWidth, H = innerHeight;
 const k = Math.max(.5, Math.min(1, W / 1440));
 const mobile = W < 700;
