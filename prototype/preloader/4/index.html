@@ -5,7 +5,7 @@ body.dark { --bg:#000; --ink:var(--paper); --lab:var(--fog); }
 body.light { --bg:#FCFCFC; --ink:var(--signal); --lab:var(--signal); }
 .pl { background:var(--bg); cursor:crosshair; transition:transform .9s cubic-bezier(.76,0,.24,1); }
 .pl.lift { transform:translateY(-100%); }
-.stk { position:absolute; left:0; top:0; pointer-events:none; will-change:transform; user-select:none; }
+.stk-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
 .pl .counter { left:auto; right:var(--pad); color:var(--ink); }
 .pl .label { color:var(--lab); }
 .bl { left:var(--pad); bottom:calc(var(--bottom) + 8px); }
@@ -54,11 +54,23 @@ ALL.forEach(load);
 // on top every frame-tick (24 a second). Stickers stay where they land and each sticker is only on screen once, so
 // when the head races the trail stretches into a snake, and when it stops the tail catches up into a pile.
 // With no cursor, a ghost cursor darts between points so it never sits still.
-const SIZE = (mobile ? 84 : 118) * k, KEEP = ALL.length, TICK = 42, VMAX = (mobile ? 800 : 1150) * k;
-const sizes = {}, ready = {};
-ALL.forEach(n => load(n).then(i => { const nw = i.naturalWidth || 200, nh = i.naturalHeight || 200, sc = Math.min(SIZE / (nh - 40), SIZE * 1.25 / (nw - 40)); sizes[n] = { w: nw * sc, h: nh * sc }; ready[n] = i; }));
-const trail = [];
-let done = false, gone = false, boost = 0, lastMove = -1e9, z = 1, idx = 0, nextStamp = 0;
+const SIZE = (mobile ? 84 : 118) * k, KEEP = ALL.length, TICK = 34, VMAX = (mobile ? 1000 : 1500) * k;
+// everything is drawn on one canvas from pre-rendered bitmaps, so a new sticker every tick costs nothing
+// (no new DOM nodes, no SVG re-rasterising) and the motion stays smooth at full frame rate
+const DPR = Math.min(2, devicePixelRatio || 1);
+const cv = document.createElement('canvas'); cv.className = 'stk-canvas';
+cv.width = W * DPR; cv.height = H * DPR; pl.appendChild(cv);
+const ctx = cv.getContext('2d');
+const sizes = {};
+ALL.forEach(n => load(n).then(i => {
+  const nw = i.naturalWidth || 200, nh = i.naturalHeight || 200, sc = Math.min(SIZE / (nh - 40), SIZE * 1.25 / (nw - 40));
+  const w = nw * sc, h = nh * sc, c = document.createElement('canvas');
+  c.width = Math.ceil(w * DPR); c.height = Math.ceil(h * DPR);
+  c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+  sizes[n] = { w, h, bmp: c };
+}));
+const trail = [], dying = [];
+let done = false, gone = false, boost = 0, lastMove = -1e9, idx = 0, nextStamp = 0;
 let hx = W * (mobile ? .3 : .26), hy = H * .48;   // the head
 let gx = hx, gy = hy, tx = hx, ty = hy, wpT = 0;   // cursor (real or ghost) and the ghost's goal
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -69,30 +81,29 @@ function goal(now) {
     tx = rnd(mx, W - mx); ty = rnd(my, H - my);
     if (Math.hypot(tx - hx, ty - hy) > Math.min(W, H) * .45) break;
   }
-  wpT = now + rnd(380, 700);
+  wpT = now + rnd(300, 550);
 }
-function stamp(x, y) {
-  let name, sz, tries = 0;
-  do { name = ALL[idx++ % ALL.length]; sz = sizes[name]; } while (!sz && ++tries < ALL.length);
-  if (!sz) return;
-  const box = document.createElement('div'); box.className = 'stk';
-  const el = ready[name].cloneNode();
-  el.alt = ''; el.style.display = 'block'; el.style.width = sz.w + 'px';
-  box.style.zIndex = z++;
-  box.style.transform = `translate(${x - sz.w / 2}px,${y - sz.h / 2}px) rotate(${rnd(-18, 18)}deg)`;
-  box.appendChild(el); pl.appendChild(box);
-  el.animate([{ transform: 'scale(.2)' }, { transform: 'scale(1.06)', offset: .6 }, { transform: 'scale(1)' }],
-    { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)' });
+function kill(s, now, delay = 0, dur = 90) { s.dieAt = now + delay; s.dieDur = dur; dying.push(s); }
+function stamp(x, y, now) {
+  let name, tries = 0;
+  do { name = ALL[idx++ % ALL.length]; } while (!sizes[name] && ++tries < ALL.length);
+  if (!sizes[name]) return;
   // each sticker is on screen only once: when it lands again at the head, its older copy in the tail pops away
   const prev = trail.findIndex(s => s.name === name);
-  if (prev >= 0) pop(trail.splice(prev, 1)[0], 0, 90);
-  trail.push({ box, el, name });
-  while (trail.length > KEEP) pop(trail.shift(), 0, 90);
+  if (prev >= 0) kill(trail.splice(prev, 1)[0], now);
+  trail.push({ name, x, y, rot: rnd(-18, 18) * Math.PI / 180, born: now });
+  while (trail.length > KEEP) kill(trail.shift(), now);
 }
-function pop(s, delay, dur) {
-  const a = s.el.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.4)', opacity: 0 }],
-    { duration: dur, delay, easing: 'ease-in', fill: 'forwards' });
-  a.onfinish = () => s.box.remove();
+const backOut = t => { const c = 1.9; t -= 1; return 1 + (c + 1) * t * t * t + c * t * t; };
+function draw(s, now) {
+  const z = sizes[s.name];
+  let sc = Math.min(1, (now - s.born) / 140); sc = .2 + .8 * backOut(sc);
+  let a = 1;
+  if (s.dieAt !== undefined && now > s.dieAt) { const t = Math.min(1, (now - s.dieAt) / s.dieDur); sc *= 1 - .6 * t; a = 1 - t; }
+  if (a <= 0) return;
+  ctx.setTransform(DPR * sc * Math.cos(s.rot), DPR * sc * Math.sin(s.rot), -DPR * sc * Math.sin(s.rot), DPR * sc * Math.cos(s.rot), s.x * DPR, s.y * DPR);
+  ctx.globalAlpha = a;
+  ctx.drawImage(z.bmp, -z.w / 2, -z.h / 2, z.w, z.h);
 }
 function aim(e) { gx = e.clientX; gy = e.clientY; lastMove = performance.now(); }
 pl.addEventListener('pointermove', aim);
@@ -101,14 +112,19 @@ const t0 = performance.now(); let last = t0;
 let vx = 0, vy = 0;
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (now - lastMove > 900) { if (now > wpT) goal(now); gx = tx; gy = ty; }   // ghost cursor darts between goals
+  if (now - lastMove > 700) { if (now > wpT) goal(now); gx = tx; gy = ty; }   // ghost cursor darts between goals
   // the head flies after the (real or ghost) cursor at a capped speed and swings into curves when it turns
-  const dx = gx - hx, dy = gy - hy, d = Math.hypot(dx, dy) || 1, sp = Math.min(VMAX, d * 9);
-  const f = 1 - Math.exp(-dt * 6);
+  const dx = gx - hx, dy = gy - hy, d = Math.hypot(dx, dy) || 1, sp = Math.min(VMAX, d * 12);
+  const f = 1 - Math.exp(-dt * 9);
   vx += (dx / d * sp - vx) * f; vy += (dy / d * sp - vy) * f;
   hx += vx * dt; hy += vy * dt;
   if (now - lastMove < 400) boost += Math.hypot(vx, vy) * dt / 16000;   // moving the cursor speeds loading up
-  if (!done && now - t0 > 120 && now >= nextStamp) { stamp(hx, hy); nextStamp = now + TICK; }
+  if (!done && now - t0 > 120 && now >= nextStamp) { stamp(hx, hy, now); nextStamp = now + TICK; }
+  // draw: dying copies underneath, then the trail oldest to newest so the head is on top
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height);
+  for (let i = dying.length - 1; i >= 0; i--) if (now > dying[i].dieAt + dying[i].dieDur) dying.splice(i, 1);
+  dying.forEach(s => draw(s, now));
+  trail.forEach(s => draw(s, now));
   if (!gone) requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -124,8 +140,8 @@ function tick(now) {
 requestAnimationFrame(tick);
 function finish() {
   done = true; setCount(100);
-  const list = trail.splice(0);   // the tail fades out first, the head last
-  list.forEach((s, j) => pop(s, j * 30, 200));
+  const now = performance.now(), list = trail.splice(0);   // the tail pops first, the head last
+  list.forEach((s, j) => kill(s, now, j * 30, 200));
   setTimeout(() => { gone = true; pl.classList.add('lift'); }, list.length * 30 + 220);
 }
 pl.addEventListener('transitionend', e => { if (e.target === pl) pl.classList.add('done'); });
