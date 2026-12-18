@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader 4 · Sticker trail</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>925 · Preloader</title>
 <link rel="stylesheet" href="/preloader/pl.css">
 <style>
 body.dark { --bg:#000; --ink:var(--paper); --lab:var(--fog); }
@@ -28,12 +28,11 @@ body.dark .tl { display:none; }
 <script src="/preloader/pl.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const light = new URLSearchParams(location.search).get('t') === 'white';
+const light = false;
 document.body.className = light ? 'light' : 'dark';
 $('logo').innerHTML = PL.logo;
 $('lab').textContent = light ? 'Making something fun' : 'Loading the good stuff';
 PL.nav(4);
-{ const b = document.createElement('a'); b.className = 'theme'; b.href = light ? './' : './?t=white'; b.textContent = light ? 'Black' : 'White'; document.querySelector('.pl-nav').insertBefore(b, document.querySelector('.pl-nav button')); }
 const setCount = PL.counter($('cnt')); setCount(0);
 
 const A = { names:['eye','design-build-ship','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'],
