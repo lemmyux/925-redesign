@@ -2,16 +2,15 @@ import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import LiquidCanvas from "./components/LiquidCanvas";
 import { setupInteractions } from "./interactions";
-import { prepPage } from "./prep";
-import landing from "./figma/landing.html?raw";
+import { prepPage, prepSubpage } from "./prep";
 
 // The page is the Figma frame "V1 · Red accent · 2 buttons" (2444:202), exported as HTML
 // (src/figma/landing.html). prep.ts adds the motion hooks; interactions.ts and index.css run them.
-export default function App() {
+export default function App({ html, nodeId, kind }: { html: string; nodeId: string; kind: string }) {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const prepared = pageRef.current ? prepPage(pageRef.current) : null;
+    const prepared = pageRef.current ? (kind === "landing" ? prepPage(pageRef.current) : prepSubpage(pageRef.current, kind)) : null;
     if (prepared?.heroCanvas) {
       const root = createRoot(prepared.heroCanvas.mount);
       root.render(<LiquidCanvas src={prepared.heroCanvas.src} />);
@@ -89,8 +88,9 @@ export default function App() {
     <div
       ref={pageRef}
       className="prototype-page"
-      data-node-id="2444:202"
-      dangerouslySetInnerHTML={{ __html: landing }}
+      data-node-id={nodeId}
+      data-page={kind}
+      dangerouslySetInnerHTML={{ __html: html }}
     />
   );
 }

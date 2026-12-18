@@ -1,3 +1,4 @@
+import { lucide } from "./icons";
 // Click behaviour for the static design markup, wired with event delegation so the
 // generated JSX stays untouched. Visual hover/press states live in index.css.
 
@@ -63,6 +64,10 @@ const SCROLL_TARGETS: Record<string, string> = {
   blogs: "Blog",
   "about us": "About",
   "book a call": "Let's Talk",
+  "start a project": "Let's Talk",
+  "start a conversation": "Let's Talk",
+  "let's talk": "Let's Talk",
+  "let’s talk": "Let's Talk",
 };
 
 function spawnRipple(target: HTMLElement, event: PointerEvent) {
@@ -81,7 +86,9 @@ function spawnRipple(target: HTMLElement, event: PointerEvent) {
 function scrollToSection(page: HTMLElement, label: string) {
   const prefix = SCROLL_TARGETS[label.trim().toLowerCase()];
   if (!prefix) return false;
-  const section = page.querySelector<HTMLElement>(`:scope > [data-name^="${prefix}"]`);
+  const section =
+    page.querySelector<HTMLElement>(`:scope > [data-name^="${prefix}"]`) ??
+    page.querySelector<HTMLElement>(`:scope > [data-name*="${prefix}"]`);
   section?.scrollIntoView({ behavior: "smooth", block: "start" });
   return Boolean(section);
 }
@@ -276,8 +283,20 @@ function setupChips(page: HTMLElement, signal: AbortSignal) {
     const single = group.dataset.name === "How did you find us";
     const chips = [...group.querySelectorAll<HTMLElement>('[data-name^="Chip"]')];
 
+    // Figma draws the selected chip without a stroke (8px padding) and the others with a
+    // 1px stroke counted in the layout (9px), so each state keeps its own padding.
+    const isOn = (c: HTMLElement) => c.className.includes("bg-black");
+    const onPad = chips.find(isOn)?.style.padding;
+    const offPad = chips.find((c) => !isOn(c))?.style.padding;
     const render = (chip: HTMLElement, on: boolean) => {
       chip.dataset.chip = on ? "on" : "off";
+      const pad = on ? onPad : offPad;
+      if (pad && chip.querySelector('[data-name^="Lucide /"]')) chip.style.padding = pad;
+      const icon = chip.querySelector<HTMLElement>('[data-name^="Lucide /"]');
+      if (icon) {
+        icon.innerHTML = lucide(on ? "check" : "plus", 14, on ? "#fcfcfc" : "#171819", 2);
+        icon.style.display = "flex";
+      }
       const label = chip.querySelector("p");
       if (label?.firstChild) {
         label.firstChild.nodeValue = (label.textContent ?? "").replace(
@@ -449,7 +468,7 @@ export function setupInteractions(page: HTMLElement) {
 
   const onClick = (event: MouseEvent) => {
     const target = event.target as HTMLElement;
-    if (target.closest("input, textarea")) return;
+    if (target.closest("input, textarea, a[href], [data-href]")) return;
     const control = target.closest<HTMLElement>(`${BUTTON_SELECTOR}, ${LINK_SELECTOR}`);
     if (control && page.contains(control)) scrollToSection(page, control.textContent ?? "");
   };

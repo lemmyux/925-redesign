@@ -1,0 +1,88 @@
+{
+ "agentic-websites": {
+  "What is an agentic website?": "An agentic website is built so AI agents and answer engines can read, quote and act on its content, and so your team can update it with AI help. It combines clean structure, schema markup, clear copy and an easy-to-edit CMS.",
+  "How is it different from a normal website?": "A normal site is designed mainly for human visitors. An agentic website is also designed for machines: plain readable text under any motion, structured data, question-led pages and llms.txt, so it can be indexed by Google and cited by ChatGPT, Perplexity and Gemini.",
+  "How much does an agentic website cost?": "Website projects start from $3,000. The final price depends on the number of pages, content migration, integrations and how much copy we write. We confirm a fixed scope after a short discovery call.",
+  "How long does it take?": "Most sites launch in 3 to 6 weeks [TBC]. We set the timeline after discovery, once page count and content are clear.",
+  "Will it help us rank in Google and AI search?": "It gives you the structure that ranking and citation depend on. Results also depend on your content, authority and competition, so we track rankings and AI mentions after launch and improve from there.",
+  "Can we edit the site ourselves?": "Yes. We build on Framer, Webflow or a headless CMS and hand over a CMS your team can use without a developer."
+ },
+ "branding": {
+  "What does a branding agency for AI startups do?": "It defines how an AI company is positioned, what it says and how it looks. That covers strategy, messaging, logo, visual identity and guidelines, applied to the website, product and pitch deck.",
+  "How much does branding cost?": "Branding projects start from $3,000. The final price depends on scope, for example strategy depth, naming and the number of applications.",
+  "How long does a brand identity take?": "Most identity projects take 3 to 6 weeks [TBC]. We confirm the timeline after a short discovery call.",
+  "Can you rebrand an existing company?": "Yes. We audit what to keep, what to change and plan the rollout so customers aren't confused.",
+  "Do you design the website too?": "Yes. Many clients pair branding with an agentic website, so the brand launches straight onto a site built for search and AI.",
+  "What do we receive at the end?": "Positioning and messaging, the logo and identity system, applications, brand guidelines and all source files in Figma."
+ },
+ "ai-product-design": {
+  "What is AI UX design?": "AI UX design is designing how people interact with AI features: how they ask, how results are shown, how they check sources and how they correct or approve output. Its goal is trust, control and real productivity.",
+  "How is designing for AI different from normal UX?": "AI output is uncertain and changes each time. The design must show confidence, sources and next steps, handle errors gracefully and keep a human in control of important actions.",
+  "How much does AI product design cost?": "It depends on the number of flows, research depth and whether we build a design system. We share a fixed estimate after discovery [price range TBC].",
+  "How long does it take?": "A focused feature can take 3 to 4 weeks; a full product 8 to 12 weeks [TBC]. We set the timeline after discovery.",
+  "Can you redesign our existing product?": "Yes. We audit the current UX, find where users drop off and redesign the flows that matter most.",
+  "Do you work with our developers?": "Yes. We hand over specs and components and stay involved during build, or our own engineers can build it."
+ },
+ "founder-videos": {
+  "What is a founder video?": "A founder video is a short film where a company's founder explains the problem, the product and the vision. It's used on the homepage, at launch, in fundraising and on social to build trust.",
+  "How long should a founder video be?": "A hero film is usually 60 to 120 seconds. Social cut-downs are 15 to 45 seconds.",
+  "How much does a founder video cost?": "It depends on filming days, location, crew and the number of cut-downs [price TBC]. We confirm a fixed quote after a short call.",
+  "How long does production take?": "Usually 2 to 4 weeks from brief to final files [TBC], including one filming day.",
+  "I'm not comfortable on camera. Can you help?": "Yes. We script around how you naturally talk, interview you rather than have you read lines and coach you on set.",
+  "Can you film remotely?": "Yes. We can ship a remote kit and direct the shoot live, or film with a local crew."
+ },
+ "engineering": {
+  "What are product engineering services?": "Product engineering services cover building software products end to end: front end, back end, infrastructure, testing and launch. The goal is a product that works for users, matches the design and can grow without a rebuild.",
+  "Why use the same team for design and engineering?": "One team means fewer handoff gaps. Designers and engineers solve problems together, so the live product matches the design and decisions are made faster.",
+  "Can you work with our existing codebase?": "Yes. We review the code and architecture first, then extend it or recommend what to refactor.",
+  "How much does product engineering cost?": "It depends on scope, platforms and integrations. We work on fixed-scope projects or monthly engineering retainers [prices TBC].",
+  "How long does it take to build?": "A focused web product often takes 6 to 12 weeks [TBC]. We set milestones after a short technical discovery.",
+  "Do we own the code?": "Yes. You own the code, repositories and accounts from day one."
+ },
+ "mvp-design": {
+  "What is MVP design?": "MVP design is designing the smallest version of a product that proves its core value. It covers scope, user flows, UI and a clickable prototype, so you can test the idea with users and investors before investing in full development.",
+  "How long does MVP design take?": "Most MVP designs take 2 to 6 weeks [TBC], depending on the number of core flows.",
+  "How much does MVP design cost?": "It depends on the number of flows and screens and whether we run user tests [price TBC]. We confirm a fixed quote after a short call.",
+  "Can I raise money with a prototype?": "Many founders use a designed prototype in early fundraising to show the product clearly. It doesn't replace traction, but it makes the vision concrete.",
+  "Do you build the MVP too?": "Yes. Our engineering team can build it straight from the design, or we hand off to your developers.",
+  "I'm a non-technical founder. Can you help?": "Yes. We guide you through scope and decisions in plain language and give you a design your developers can build from."
+ },
+ "_placeholder": {
+  "Should we hire in-house, freelancers or an AI design agency?": "An agency gives you a full senior team from week one: strategy, UX, UI and engineering, without hiring. Many founders start with us and hire in-house once the product has traction.",
+  "How long does an AI product design project take?": "Most projects run 3 to 8 weeks depending on scope. We confirm the timeline after a short discovery call.",
+  "What results can an AI product expect?": "Clearer onboarding, more people reaching the moment the AI is useful and more trust in its answers. We agree the success measures before design starts.",
+  "How do you design for trust in AI output?": "We show sources, confidence and edit controls, and design clear states for loading, errors and uncertain answers, so people can check before they act.",
+  "Can you work with our design system and developers?": "Yes. We extend your existing design system, hand over Figma files developers can build from and stay available during the build.",
+  "How much does fintech app design cost?": "Product design projects start from $3,000. The final price depends on the number of flows, platforms and compliance requirements.",
+  "Should we hire in-house, freelancers or a fintech design agency?": "An agency gives you a senior team that already knows fintech patterns, without the hiring time. Many teams use us to ship the first versions, then hire in-house.",
+  "How long does a fintech design project take?": "Most projects run 3 to 8 weeks depending on scope. We confirm the timeline after a short discovery call.",
+  "What results can a fintech product expect?": "Faster onboarding, fewer drop-offs in KYC and payments, and an interface users trust with their money. We agree the measures up front.",
+  "How do you design for trust and compliance?": "We make fees, risks and states visible, design clear confirmations and errors, and work with your compliance team on required copy and flows.",
+  "How much does real estate website or app design cost?": "Websites start from $3,000 and product design is scoped per project. The final price depends on pages, flows and integrations.",
+  "Should we hire in-house, freelancers or a PropTech design agency?": "An agency gives you a senior team that knows property search, listings and booking flows, without hiring. Many teams start with us, then build in-house.",
+  "How long does a real estate design project take?": "Most projects run 3 to 8 weeks depending on scope. We confirm the timeline after a short discovery call.",
+  "What results can a property platform expect?": "More enquiries and viewings from the same traffic, faster search and listings people trust. We agree the measures before design starts.",
+  "How do you design listings and search that convert?": "We lead with the photos, price and location buyers scan for, keep filters simple and make the next step, a viewing or enquiry, obvious on every listing.",
+  "How much does a Web3 design project cost?": "Website projects start from $3,000 and product design is scoped per project. The final price depends on flows, platforms and integrations.",
+  "Should we hire in-house, freelancers or an agency?": "An agency gives you a senior team that knows wallets, DeFi and on-chain flows, without hiring. Many teams start with us, then hire in-house.",
+  "How long does a Web3 design project take?": "Most projects run 3 to 8 weeks depending on scope. We confirm the timeline after a short discovery call.",
+  "What results can we expect?": "Clearer onboarding, fewer failed transactions and a product new users understand. We agree the success measures before design starts.",
+  "How do you design for security and transparency?": "We show fees, network and transaction states clearly, confirm every signature in plain language and design for errors before they happen.",
+  "Is an agentic website the same as an AI-generated website?": "No. An AI-generated site is made by a tool. An agentic website is designed and built by our team so AI assistants and search engines can read, quote and act on it.",
+  "How long does it take to design and build a startup website?": "Most sites launch in 3 to 6 weeks. We set the timeline after discovery, once page count and content are clear.",
+  "Do you build websites in Framer or Webflow?": "Both, and headless CMS builds too. We pick the platform your team can edit without a developer.",
+  "Can you guarantee ChatGPT will recommend us?": "No one can guarantee that. We build the structure and content that AI assistants rely on, then track mentions after launch and improve from there.",
+  "What happens to our search rankings when you rebuild the site?": "We map every page with search traffic and redirect it at launch, so rankings carry over, then track them after launch.",
+  "How is AI UX different from normal UX?": "AI output is uncertain, so the design has to show sources, confidence and ways to correct the AI, not just screens and flows.",
+  "I’m not comfortable on camera. Can you help?": "Yes. We script with you, coach you on the day and shoot in short takes, so the final film sounds like you on a good day.",
+  "How long does it take to design an MVP?": "Most MVP designs take 3 to 6 weeks, depending on the number of core flows.",
+  "Is a prototype the same as an MVP?": "No. A prototype is a clickable design used to test the idea. An MVP is the first working product real users can sign up to.",
+  "How do you use AI in MVP design?": "We use AI to research faster and test more ideas, while every design decision is made and checked by our designers.",
+  "What happens after launch? Do you design the website too?": "Yes. We can design the launch website and keep improving the product on a monthly retainer.",
+  "How do you make sure my MVP appeals to investors?": "We focus the MVP on the one problem that proves the business and design a clear story around it, ready for your pitch deck and demo.",
+  "Do you design logos for MVPs?": "Yes. We can add a starter brand, logo, colour and type, so the MVP looks credible from day one.",
+  "Do we need a fully defined idea?": "No. Many projects start with a discovery phase where we shape the idea, the users and the first version with you.",
+  "Do you work with existing products?": "Yes. We redesign and extend live products, working with your team and design system.",
+  "Do you build custom foundation models?": "No. We build products on top of existing models and tune them with your data, tools and prompts."
+ }
+}

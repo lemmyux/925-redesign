@@ -7,6 +7,10 @@ const PATHS: Record<string, string[]> = {
   "arrow-left": ["m12 19-7-7 7-7", "M19 12H5"],
   "arrow-right": ["M5 12h14", "m12 5 7 7-7 7"],
   "chevron-down": ["m6 9 6 6 6-6"],
+  check: ["M20 6 9 17l-5-5"],
+  plus: ["M5 12h14", "M12 5v14"],
+  "arrow-down": ["M12 5v14", "m19 12-7 7-7-7"],
+  "arrow-up": ["m5 12 7-7 7 7", "M12 19V5"],
   "chevron-left": ["m15 18-6-6 6-6"],
   "chevron-right": ["m9 18 6-6-6-6"],
 };
@@ -22,7 +26,26 @@ const colorOf = (el: Element, fallback = "currentColor") =>
   el.querySelector("[stroke]")?.getAttribute("stroke") ?? fallback;
 
 /** Replace a Figma vector box with a centred Lucide icon of the given size. */
+const GLYPHS: Record<string, string> = { "←": "arrow-left", "→": "arrow-right", "↓": "arrow-down", "↑": "arrow-up", "↗": "arrow-up-right" };
+
 function swap(box: HTMLElement, name: string, size: number, stroke = 2) {
+  // A round button (circle, outline or fill) keeps its size; only the glyph inside changes.
+  const glyph = [...box.querySelectorAll("p")].map((p) => p.textContent?.trim() ?? "").find((t) => GLYPHS[t]);
+  const isButton = box.offsetWidth > 24 || /\d/.test(box.style.borderRadius) || box.style.boxShadow || (box.style.background && !box.style.background.includes("url("));
+  if (isButton) {
+    const p = box.querySelector("p");
+    const color = p ? getComputedStyle(p).color : colorOf(box, getComputedStyle(box).color);
+    const inner = box.querySelector(":scope > p, :scope > .v, :scope > div");
+    const icon = document.createElement("span");
+    icon.className = "lucide-box";
+    icon.style.cssText = `display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;flex-shrink:0;`;
+    icon.innerHTML = lucide(glyph ? GLYPHS[glyph] : name, size, color, stroke);
+    if (inner) {
+      [...box.children].forEach((c) => c !== inner && c.remove());
+      inner.replaceWith(icon);
+    } else box.append(icon);
+    return;
+  }
   const color = colorOf(box, getComputedStyle(box).color);
   box.innerHTML = lucide(name, size, color, stroke);
   box.classList.add("lucide-box");
@@ -57,12 +80,13 @@ export function lucideIcons(root: ParentNode) {
   });
 
   // Round "↗" icon chips (Outcomes stats).
-  all('p[data-name="↗"]').forEach((p) => {
+  all("p").filter((p) => !p.children.length && GLYPHS[(p.textContent ?? "").trim()]).forEach((p) => {
     const color = getComputedStyle(p).color;
+    const name = GLYPHS[(p.textContent ?? "").trim()];
     const span = document.createElement("span");
     span.className = "lucide-box";
     span.style.cssText = "display:flex;align-items:center;justify-content:center;width:16px;height:16px;";
-    span.innerHTML = lucide("arrow-up-right", 16, color);
+    span.innerHTML = lucide(name, 16, color);
     p.replaceWith(span);
   });
 

@@ -28,6 +28,9 @@ html.pl-lock,html.pl-lock body{overflow:hidden}
 </style>
 <div class="pl" id="pl"><div id="logo"></div><div class="label hint">Move your cursor</div><div class="label bl" id="lab"></div><div class="counter" id="cnt"></div></div>
 <script>
+// The preloader plays once per browser session (on whichever page is opened first).
+var plSeen = false; try { plSeen = sessionStorage.getItem('925-pl') === '1'; sessionStorage.setItem('925-pl', '1'); } catch (e) {}
+if (plSeen) { document.getElementById('pl').remove(); } else {
 document.documentElement.classList.add('pl-lock');
 (function(){
 // Tiny timeline: tracks run fn(progress 0..1) between t0 and t1 seconds.
@@ -199,6 +202,7 @@ function finish() {
 pl.addEventListener('transitionend', e => { if (e.target === pl) { pl.remove(); document.documentElement.classList.remove('pl-lock'); } });
 
 })();
+}
 </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

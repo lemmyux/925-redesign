@@ -7,6 +7,9 @@ import navWork from "./figma/dd-work.html?raw";
 import navAbout from "./figma/dd-about.html?raw";
 
 import { lucideIcons } from "./icons";
+import navHtml from "./figma/nav.html?raw";
+import FAQ_ANSWERS from "./faq-answers.json";
+
 
 const A = `${import.meta.env.BASE_URL}assets`;
 const q = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
@@ -450,5 +453,294 @@ export function prepPage(page: HTMLElement) {
   lucideIcons(page);
   const bar = document.querySelector<HTMLElement>("header.site-nav");
   if (bar) lucideIcons(bar);
+  wireNav("landing");
   return { heroCanvas };
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Other pages (About, Outcomes, Services, the service pages and the industry pages).
+ * Each is a Figma frame exported to src/figma/pages/<slug>.html; main.tsx picks it by URL.
+ * ------------------------------------------------------------------------------------------ */
+
+const BASE = import.meta.env.BASE_URL; // "/v1/"
+const SERVICE_ROUTES: [RegExp, string][] = [
+  [/^agentic websites?$/i, "services/agentic-websites/"],
+  [/^mvp design$/i, "services/mvp-design/"],
+  [/^(ai ux\/ui (&|and) product design|ai product design)$/i, "services/ai-product-design/"],
+  [/^founder videos?$/i, "services/founder-videos/"],
+  [/^branding$/i, "services/branding/"],
+  [/^engineering$/i, "services/engineering/"],
+  // No page yet: these open the services overview.
+  [/^(ai product strategy.*|ai agent development|integration (&|and) deployment|ai application and agent development)$/i, "services/"],
+];
+const routeFor = (label: string) => {
+  const t = label.replace(/\s+/g, " ").trim();
+  const hit = SERVICE_ROUTES.find(([re]) => re.test(t));
+  return hit ? BASE + hit[1] : undefined;
+};
+
+/** Makes a Figma frame act as a link (wrapping it in <a> would change the layout). */
+function link(el: HTMLElement | null | undefined, href: string | undefined) {
+  if (!el || !href) return;
+  el.dataset.href = href;
+  el.setAttribute("role", "link");
+  el.tabIndex = 0;
+  el.style.cursor = "pointer";
+}
+let linksBound = false;
+function bindLinks() {
+  if (linksBound) return;
+  linksBound = true;
+  const go = (e: Event) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-href]");
+    if (!el) return;
+    if (e instanceof KeyboardEvent && e.key !== "Enter") return;
+    e.preventDefault();
+    e.stopPropagation();
+    const href = el.dataset.href!;
+    if (href.startsWith("#")) {
+      const page = document.querySelector<HTMLElement>(".prototype-page");
+      const target = page && (q(page, `:scope > [data-name^="${href.slice(1)}"]`) ?? q(page, `:scope > [data-name*="${href.slice(1)}"]`));
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    location.href = href;
+  };
+  document.addEventListener("click", go, true);
+  document.addEventListener("keydown", go, true);
+}
+
+/** Nav links and dropdown items open the real pages. Used on the landing page too. */
+export function wireNav(current: string) {
+  const bar = document.querySelector<HTMLElement>("header.site-nav");
+  if (!bar) return;
+  bindLinks();
+  const navEl = q(bar, '[data-name="Navigation / Desktop"]');
+  link(navEl && q(navEl, '[data-name="Logo"]'), BASE);
+  const top: Record<string, string> = {
+    Home: BASE,
+    Services: BASE + "services/",
+    Outcomes: BASE + "outcomes/",
+    Pricing: current === "landing" ? "#Pricing" : BASE + "#pricing",
+    "About us": BASE + "about/",
+  };
+  qa(bar, '[data-name="Links"] > *').forEach((l) => {
+    const name = l.dataset.name ?? "";
+    link(l, top[name]);
+    const active =
+      (name === "Services" && current.startsWith("services")) ||
+      (name === "Outcomes" && current === "outcomes") ||
+      (name === "About us" && current === "about");
+    l.classList.toggle("is-current", active);
+  });
+  // Dropdown panels: items are instances named after their title.
+  qa(bar, ".nav-panel [data-name]").forEach((el) => {
+    const name = el.dataset.name ?? "";
+    if (el.closest("[data-href]")) return;
+    const service = el.closest('.nav-panel[data-for="Services"]') ? routeFor(name) : undefined;
+    const href =
+      service ??
+      ({
+        "View all services": BASE + "services/",
+        "About us": BASE + "about/",
+        "See outcomes": BASE + "outcomes/",
+        "View all case studies": BASE + "#Case study",
+      } as Record<string, string>)[name];
+    if (href && el.children.length) link(el, href);
+  });
+}
+
+/** FAQ: a real accordion. Closed items get their answer from the service copy PDFs. */
+function faqAccordion(page: HTMLElement, kind: string) {
+  const answers = { ...Object.values(FAQ_ANSWERS as Record<string, Record<string, string>>).reduce((a, b) => ({ ...a, ...b }), {}), ...(FAQ_ANSWERS as Record<string, Record<string, string>>)[kind.replace(/^services-/, "")] };
+  const faqSection = qa(page, ":scope > div[data-name]").find((s) => /FAQ/.test(s.dataset.name ?? ""));
+  const items = [
+    ...qa(page, '[data-name="Item / open"], [data-name="Item / closed"]'),
+    ...(faqSection ? qa(faqSection, '[data-name^="Item "]').filter((i) => /^Item \d+$/.test(i.dataset.name ?? "")) : []),
+  ];
+  if (!items.length) return;
+  const openItem = items.find((i) => i.dataset.name === "Item / open");
+  const template = openItem ? q(openItem, ':scope > [data-name="Answer"]') : null;
+  const makeIcon = (old: HTMLElement | null) => {
+    if (!old) return;
+    const icon = document.createElement("span");
+    icon.className = "faq-icon";
+    icon.dataset.name = "Lucide / plus-minus";
+    old.replaceWith(icon);
+  };
+  items.forEach((item) => {
+    let open = item.dataset.name === "Item / open";
+    item.dataset.name = "Item / faq";
+    item.classList.add("faq-item");
+    const oldIcon = q(item, '[data-name="Icon / plus"], [data-name="Icon / minus"], [data-name="Lucide / plus"]');
+    const iconSize = oldIcon?.offsetWidth || 16;
+    makeIcon(oldIcon);
+    q(item, ".faq-icon")?.style.setProperty("--faq-icon", `${iconSize}px`);
+    let ans = q(item, ':scope > [data-name="Answer"]');
+    // Industry FAQs: the open item holds its answer as a plain sibling of the question row.
+    const extra = [...item.children].filter((c) => (c as HTMLElement).dataset.name !== "Question" && !c.contains(q(item, ".faq-icon"))) as HTMLElement[];
+    if (!ans && extra.length && q(item, ':scope > [data-name="Question"]')) {
+      ans = extra[0];
+      open = true;
+    }
+    if (!ans) {
+      const question = (q(item, '[data-name="Question"]')?.textContent ?? "").trim();
+      const text = answers[question];
+      if (!text) return; // no copy for this one: it stays a closed row, as in Figma
+      if (template) {
+        ans = template.cloneNode(true) as HTMLElement;
+      } else {
+        ans = document.createElement("div");
+        ans.className = "f";
+        ans.dataset.name = "Answer";
+        ans.style.cssText = "flex-shrink:0;align-self:stretch;display:flex;padding:0 40px 0 0;";
+        ans.innerHTML = `<p style="flex:1 1 0;min-width:0;font-family:'Instrument Sans';font-size:16px;font-weight:400;line-height:1.6;letter-spacing:-0.01em;color:#ababab;"></p>`;
+      }
+      const p = q(ans, "p");
+      if (p) p.textContent = text;
+      item.append(ans);
+    }
+    if (!ans) return;
+    ans.classList.add("faq-answer");
+    item.style.setProperty("--faq-gap", item.style.rowGap || "0px");
+    item.classList.toggle("is-open", open);
+    if (!open) ans.style.height = "0px";
+    item.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      items.forEach((other) => other !== item && other.classList.contains("is-open") && toggle(other, false));
+      toggle(item, willOpen);
+    });
+  });
+  function toggle(item: HTMLElement, on: boolean) {
+    const ans = q(item, ".faq-answer");
+    if (!ans) return;
+    const h = ans.scrollHeight;
+    item.classList.toggle("is-open", on);
+    if (on) {
+      ans.style.height = "0px";
+      void ans.offsetHeight;
+      ans.style.height = `${h}px`;
+      ans.addEventListener("transitionend", () => item.classList.contains("is-open") && (ans.style.height = ""), { once: true });
+    } else {
+      ans.style.height = `${h}px`;
+      void ans.offsetHeight;
+      ans.style.height = "0px";
+    }
+  }
+}
+
+/** Groups of cards/cells slide up one after another; large pictures ease in. Replays on re-entry. */
+function entrances(page: HTMLElement) {
+  const groups = new Set<HTMLElement>();
+  const sections = qa(page, ":scope > div[data-name]");
+  sections.forEach((s, si) => {
+    if (si === 0) return; // hero has its own intro
+    qa(s, "div.f").forEach((el) => {
+      if (el.closest(".marquee, .st-group, .faq-item")) return;
+      const kids = [...el.children].filter((k) => k instanceof HTMLElement && k.classList.contains("f")) as HTMLElement[];
+      if (kids.length < 2 || kids.length > 12 || kids.length !== el.children.length) return;
+      const ok = kids.every((k) => k.offsetWidth >= 120 && k.offsetHeight >= 64);
+      if (!ok) return;
+      const flowing = getComputedStyle(el).display.includes("flex") || getComputedStyle(el).display.includes("grid");
+      const looksLikeCards = kids.some((k) => getComputedStyle(k).backgroundColor !== "rgba(0, 0, 0, 0)" || k.style.borderRadius || k.style.backgroundImage || k.style.border);
+      if (!flowing || (!looksLikeCards && kids.length < 3)) return;
+      el.classList.add("st-group");
+      kids.forEach((k, i) => {
+        k.classList.add("st-item");
+        k.style.setProperty("--st-i", String(i));
+      });
+      groups.add(el);
+    });
+    // Large pictures not already in a group
+    qa(s, "div.f").forEach((el) => {
+      if (!el.style.backgroundImage.includes("url(") || el.closest(".st-item, .marquee")) return;
+      if (el.offsetWidth < 240 || el.offsetHeight < 160) return;
+      if (q(el, ".st-group")) return;
+      el.classList.add("img-reveal");
+      groups.add(el);
+    });
+  });
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.remove("st-pending");
+        else if (e.boundingClientRect.top > 0) e.target.classList.add("st-pending");
+      }),
+    { root: document, threshold: 0, rootMargin: "0px 0px -12% 0px" },
+  );
+  groups.forEach((g) => {
+    const r = g.getBoundingClientRect();
+    if (r.top > window.innerHeight) g.classList.add("st-pending");
+    io.observe(g);
+  });
+}
+
+/** Hero of each page: slow drift on its artwork. */
+function subHero(page: HTMLElement) {
+  const s = q(page, ":scope > div[data-name]");
+  if (!s) return;
+  s.classList.add("sub-hero");
+  const art = qa(s, "div.f")
+    .filter((el) => el.style.backgroundImage.includes("url(") && el.offsetWidth > 500)
+    .sort((a, b) => b.offsetWidth * b.offsetHeight - a.offsetWidth * a.offsetHeight)[0];
+  art?.classList.add("hero-drift");
+}
+
+/** Other services list: hover lights a row, click opens that service page. */
+function otherServices(page: HTMLElement) {
+  const s = q(page, ':scope > [data-name="Other services"]');
+  if (!s) return;
+  s.classList.add("services-interactive");
+  const numbers = qa(s, '[data-name="Numbers"] > *');
+  const names = qa(s, '[data-name="Service names"] > *');
+  const detail = q(s, '[data-name="Active service detail"]');
+  const initial = names.findIndex((n) => /252, 252, 252|fcfcfc/i.test(n.querySelector("p")?.style.color ?? ""));
+  const set = (i: number) => {
+    [numbers, names].forEach((list) => list.forEach((r, j) => r.classList.toggle("is-active", j === i)));
+    if (detail) {
+      detail.classList.remove("is-switching");
+      void detail.offsetWidth;
+      detail.classList.add("is-switching");
+    }
+  };
+  names.forEach((row, i) => {
+    row.addEventListener("pointerenter", () => set(i));
+    link(row, routeFor(row.dataset.name ?? row.textContent ?? ""));
+    if (numbers[i]) numbers[i].addEventListener("pointerenter", () => set(i));
+  });
+  set(Math.max(0, initial));
+}
+
+/** Services overview: every card opens its service page. */
+function serviceCards(page: HTMLElement) {
+  const grid = q(page, ':scope > [data-name^="Services list"] [data-name="Grid"]');
+  if (!grid) return;
+  [...grid.children].forEach((card) => {
+    const el = card as HTMLElement;
+    const title = qa(el, "p").map((p) => p.textContent ?? "").find((t) => routeFor(t));
+    link(el, title ? routeFor(title) : undefined);
+  });
+}
+
+export function prepSubpage(page: HTMLElement, kind: string) {
+  // The site nav replaces the nav drawn inside each page's hero (its space stays).
+  qa(page, '[data-name="Nav"], [data-name^="Nav ("]').forEach((n) => (n.style.visibility = "hidden"));
+  const holder = document.createElement("div");
+  holder.innerHTML = navHtml;
+  const navEl = holder.firstElementChild as HTMLElement;
+  page.prepend(navEl);
+  nav(page);
+  wireNav(kind);
+  subHero(page);
+  faqAccordion(page, kind);
+  otherServices(page);
+  serviceCards(page);
+  qa(page, '[data-name="Gallery strip (scrolls)"]').forEach((strip) => marquee(strip, 24, 40));
+  chips(page);
+  affordances(page);
+  lucideIcons(page);
+  const bar = document.querySelector<HTMLElement>("header.site-nav");
+  if (bar) lucideIcons(bar);
+  entrances(page);
+  return { heroCanvas: null as null | { mount: HTMLElement; src: string } };
 }
