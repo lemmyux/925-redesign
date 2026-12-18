@@ -19,14 +19,20 @@ function hero(page: HTMLElement) {
   s.classList.add("liquid-hero");
   const tex = q(s, '[data-name="Texture · image 27"]');
   const src = bgUrl(tex);
-  const mount = document.createElement("div");
-  mount.className = "liquid-mount";
-  mount.style.cssText = "position:absolute;inset:0;";
-  tex?.append(mount);
+  // The canvas mounts straight into the texture layer, so its pointer host is the hero itself
+  // (LiquidCanvas listens on canvas.parentElement.parentElement), as in the earlier V1.
+  const mount = tex;
+  // Primary button: animated gradient ring, and the two warm glows orbit it.
+  const primary = q(s, '[data-name="Primary"]');
+  if (primary) {
+    primary.classList.add("hero-primary-button");
+    primary.style.border = "5px solid transparent";
+    primary.style.background = "";
+  }
   // the readability shade must cover the whole hero
   const shade = q(s, '[data-name="Readability shade"]');
   if (shade) shade.dataset.nodeId = "1942:4024";
-  return src ? { mount, src } : null;
+  return src && mount ? { mount, src } : null;
 }
 
 /** Nav: pinned to the top, with the three Figma dropdown panels (2573:246 / 324 / 373). */
@@ -150,26 +156,7 @@ function caseStudy(page: HTMLElement) {
   if (!s) return;
   const cards = qa(s, '[data-name^="Stack card /"]');
   const group = q(s, ':scope > [data-name="Group 5"]');
-  if (cards.length && group) {
-    // back to front, as drawn in Figma: the full-size card is the one on top
-    const ordered = [...cards].sort((a, b) => a.offsetWidth - b.offsetWidth);
-    const stack = document.createElement("div");
-    stack.className = "case-stack";
-    stack.dataset.name = "Stack";
-    stack.style.cssText = "position:relative;width:1140px;flex-shrink:0;";
-    ordered.forEach((card) => {
-      const slot = document.createElement("div");
-      slot.className = "stack-slot";
-      const w = card.offsetWidth;
-      card.classList.add("stack-card");
-      card.style.position = "relative";
-      card.style.left = card.style.top = "0px";
-      card.style.zoom = String(1140 / w);
-      slot.append(card);
-      stack.append(slot);
-    });
-    group.replaceWith(stack);
-  }
+  if (cards.length === 3 && group) buildDeck(s, group, cards);
   const pill = q(s, '[data-name="Image · Product redesign"]');
   if (pill) {
     pill.classList.add("pill-flip");
@@ -250,11 +237,136 @@ function affordances(page: HTMLElement) {
   );
 }
 
+/*
+ * Case study deck. At rest it is exactly the Figma pose (2444:328): the front card, a smaller card
+ * peeking out above it and a smaller one peeking out below. The deck pins while you scroll; each
+ * step the card underneath rises to the front and covers it, the front card steps back behind,
+ * and the old back card drops underneath, so all three case studies come to the front in turn.
+ */
+type Pose = { y: number; s: number; dim: number; z: number };
+const POSES: Pose[] = [
+  { y: 24, s: 1, dim: 0, z: 3 }, // front (Ayurveda in Figma: 1140 wide, 24 below the group top)
+  { y: 0, s: 1072 / 1140, dim: 0.55, z: 2 }, // behind, peeking above (Hoppin: 1072 wide)
+  { y: 146, s: 980 / 1140, dim: 0.45, z: 1 }, // underneath, peeking below (Flux: 980 wide)
+];
+const STEP_PX = 640; // scroll distance per card change
+
+function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
+  // Figma draws the front card last: order the cards front, behind, under.
+  const byWidth = [...cards].sort((a, b) => b.offsetWidth - a.offsetWidth);
+  const extra = STEP_PX * (byWidth.length - 1);
+  const height = group.offsetHeight || 664;
+  // The group is a flex item of the section: the pin takes its place and is taller by the
+  // scroll length, so the "Our work" headline below simply moves down.
+  const pin = document.createElement("div");
+  pin.className = "case-pin";
+  pin.style.cssText = `position:relative;flex-shrink:0;width:1140px;height:${height + extra}px;`;
+  const deck = document.createElement("div");
+  deck.className = "case-deck";
+  deck.dataset.name = "Stack";
+  deck.style.cssText = `position:sticky;top:max(96px, calc(50vh - ${height / 2}px));width:1140px;height:${height}px;`;
+  byWidth.forEach((card) => {
+    const w = card.offsetWidth;
+    card.classList.add("deck-card");
+    card.style.left = card.style.top = "0px";
+    card.style.opacity = "1";
+    card.style.zoom = String(1140 / w);
+    card.dataset.zoom = String(1140 / w);
+    deck.append(card);
+  });
+  pin.append(deck);
+  group.replaceWith(pin);
+  s.style.overflow = "clip";
+
+  const n = byWidth.length;
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const stickTop = Math.max(96, window.innerHeight / 2 - height / 2);
+    const scrolled = stickTop - pin.getBoundingClientRect().top;
+    const p = Math.min(n - 1, Math.max(0, scrolled / STEP_PX));
+    const step = Math.floor(p);
+    const t = ease(p - step);
+    byWidth.forEach((card, i) => {
+      // slot this card is in at the start of the step, and where it goes next
+      const from = (i - step + n * 3) % n;
+      const fromPose = POSES[from];
+      const toIdx = from === 2 ? 0 : from === 0 ? 1 : 2; // under -> front, front -> behind, behind -> under
+      const toPose = POSES[toIdx];
+      const y = lerp(fromPose.y, toPose.y, t);
+      const sc = lerp(fromPose.s, toPose.s, t);
+      // the rising card passes in front of the old front card halfway through
+      let z = fromPose.z;
+      if (from === 2) z = t > 0.35 ? 4 : 1;
+      card.style.transform = `translate3d(0, ${(y / Number(card.dataset.zoom || 1)).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      card.style.setProperty("--dim", lerp(fromPose.dim, toPose.dim, t).toFixed(3));
+      card.style.zIndex = String(z);
+    });
+  };
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+}
+
+/** Infinite horizontal loop: the row is duplicated and slides left forever (pauses on hover). */
+function marquee(row: HTMLElement, gap: number, duration: number) {
+  const kids = [...row.children] as HTMLElement[];
+  if (!kids.length) return;
+  const left = Math.min(...kids.map((k) => (k.style.position === "absolute" ? parseFloat(k.style.left) || 0 : k.offsetLeft)));
+  const right = Math.max(...kids.map((k) => (k.style.position === "absolute" ? (parseFloat(k.style.left) || 0) : k.offsetLeft) + k.offsetWidth));
+  const width = right - left + gap;
+  const makeGroup = () => {
+    const g = document.createElement("div");
+    g.className = "marquee-group";
+    g.style.cssText = `position:relative;flex-shrink:0;width:${width}px;height:${h}px;`;
+    return g;
+  };
+  const spots0 = kids.map((k) => (k.style.position === "absolute" ? parseFloat(k.style.top) || 0 : k.offsetTop) + k.offsetHeight);
+  const h = Math.max(row.offsetHeight, ...spots0);
+  const g1 = makeGroup();
+  // Measure every item before moving any: moving one out of a flex row shifts the rest.
+  const spots = kids.map((k) => ({
+    x: (k.style.position === "absolute" ? parseFloat(k.style.left) || 0 : k.offsetLeft) - left,
+    y: k.style.position === "absolute" ? parseFloat(k.style.top) || 0 : k.offsetTop,
+  }));
+  kids.forEach((k, i) => {
+    const { x, y } = spots[i];
+    k.style.position = "absolute";
+    k.style.left = `${x}px`;
+    k.style.top = `${y}px`;
+    g1.append(k);
+  });
+  const g2 = g1.cloneNode(true) as HTMLElement;
+  g2.setAttribute("aria-hidden", "true");
+  const track = document.createElement("div");
+  track.className = "marquee-track";
+  track.style.cssText = `display:flex;width:max-content;--marquee-duration:${duration}s;`;
+  track.append(g1, g2);
+  row.classList.add("marquee", "loop-row");
+  row.style.display = "block";
+  row.style.overflow = "hidden";
+  row.style.height = `${h}px`;
+  row.append(track);
+}
+
+function loops(page: HTMLElement) {
+  const logos = q(page, ':scope > [data-name="Clients"] [data-name="Logo row"]');
+  if (logos) marquee(logos, 120, 30);
+  const circles = q(page, ':scope > [data-name^="Gallery"] [data-name="Circles"]');
+  if (circles) marquee(circles, 12, 34);
+}
+
 export function prepPage(page: HTMLElement) {
   const heroCanvas = hero(page);
   nav(page);
   showreel(page);
   caseStudy(page);
+  loops(page);
   services(page);
   howWeWork(page);
   awards(page);

@@ -66,9 +66,9 @@ export default function App() {
     );
 
     sections.forEach((section) => {
-      section.querySelectorAll<HTMLElement>("p").forEach((text, index) => {
+      section.querySelectorAll<HTMLElement>("p, h1, h2, h3").forEach((text, index) => {
         // Marquee captions stay visible; timeline text has its own step sequence.
-        if (text.closest('.marquee, .case-stack, [data-name="Timeline"]')) return;
+        if (text.closest('.marquee, .case-deck, .marquee-track, [data-name="Timeline"], [data-name="Gradient bar"]')) return;
         text.classList.add("reveal-text");
         text.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 25}ms`);
         textObserver.observe(text);

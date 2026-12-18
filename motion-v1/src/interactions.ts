@@ -89,7 +89,7 @@ function scrollToSection(page: HTMLElement, label: string) {
 // Service rows in design order: Websites, Application, Product redesign,
 // Founder Videos, Branding, Animation Videos (imagery from the Haptic reference page).
 const A = `${import.meta.env.BASE_URL}assets`;
-const SERVICE_IMAGES = [
+const SERVICE_IMAGES: string[] = [
   `${A}/services/websites.jpg`,
   `${A}/services/application.jpg`,
   `${A}/46734.png`,
@@ -102,6 +102,8 @@ const SERVICE_IMAGES = [
 function createImageSwapper(frame: HTMLElement | null) {
   const base = frame?.querySelector<HTMLImageElement>("img");
   if (!frame || !base) return () => {};
+  // The active row's picture is the one in the Figma design.
+  SERVICE_IMAGES[2] = base.getAttribute("src") ?? SERVICE_IMAGES[2];
   SERVICE_IMAGES.forEach((src) => {
     new Image().src = src; // preload so switching never flashes
   });
@@ -202,7 +204,7 @@ function setupCounters(page: HTMLElement, signal: AbortSignal) {
     [];
   page
     .querySelectorAll<HTMLElement>(
-      '[data-name="Proof points"] [data-name="Text"] > p:first-child, [data-name^="Stat /"] > p:first-child',
+      '[data-name="Proof points"] [data-name="Text"] > :is(p, h3):first-child, [data-name^="Stat /"] > :is(p, h2, h3):first-child',
     )
     .forEach((p) => {
       const holder = p.querySelector("span") ?? p;

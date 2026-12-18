@@ -1107,25 +1107,25 @@
 [data-name="Timeline"] .hop-ball{display:block;width:24px;height:40px;transform-origin:50% 100%;filter:drop-shadow(0 0 10px rgba(225,20,56,.55));animation:hopSquash 6s infinite}
 @keyframes hopX{0%,8%{transform:translateX(78px)}22%,28%{transform:translateX(318px)}42%,48%{transform:translateX(558px)}62%,68%{transform:translateX(798px)}82%,93%{transform:translateX(1038px)}93.1%,100%{transform:translateX(78px)}}
 @keyframes hopY{
- 0%{transform:translateY(220px)}
- 8%{transform:translateY(220px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
- 15%{transform:translateY(100px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
- 22%{transform:translateY(150px)}
- 28%{transform:translateY(150px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
- 35%{transform:translateY(30px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
- 42%{transform:translateY(80px)}
- 48%{transform:translateY(80px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
- 55%{transform:translateY(-40px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
- 62%{transform:translateY(10px)}
- 68%{transform:translateY(10px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
- 75%{transform:translateY(-110px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
- 82%,93%{transform:translateY(-60px)}
- 93.1%{transform:translateY(100px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
- 100%{transform:translateY(220px)}}
+ 0%{transform:translateY(226px)}
+ 8%{transform:translateY(226px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 15%{transform:translateY(106px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 22%{transform:translateY(156px)}
+ 28%{transform:translateY(156px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 35%{transform:translateY(36px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 42%{transform:translateY(86px)}
+ 48%{transform:translateY(86px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 55%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 62%{transform:translateY(16px)}
+ 68%{transform:translateY(16px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 75%{transform:translateY(-104px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 82%,93%{transform:translateY(-54px)}
+ 93.1%{transform:translateY(106px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 100%{transform:translateY(226px)}}
 @keyframes hopSquash{
  0%,22%,42%,62%,82%{transform:scale(1.15,.85)} 3%,25%,45%,65%,85%{transform:scale(1)}
  88%{opacity:1;transform:scale(1)} 92%,93.1%{opacity:0;transform:scale(.4)} 95%{opacity:1;transform:scale(1)} 99%{transform:scale(1)} 100%{transform:scale(1.15,.85)}}
-@media (prefers-reduced-motion: reduce){[data-name="Timeline"] .hop-x,[data-name="Timeline"] .hop-y,[data-name="Timeline"] .hop-ball{animation:none}[data-name="Timeline"] .hop-x{transform:translateX(78px)}[data-name="Timeline"] .hop-y{transform:translateY(220px)}}
+@media (prefers-reduced-motion: reduce){[data-name="Timeline"] .hop-x,[data-name="Timeline"] .hop-y,[data-name="Timeline"] .hop-ball{animation:none}[data-name="Timeline"] .hop-x{transform:translateX(78px)}[data-name="Timeline"] .hop-y{transform:translateY(226px)}}
 
 /* Case study grid: hover arrow + image zoom */
 .work-card .work-cover img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -1228,3 +1228,34 @@ body { overflow-x: hidden; }
 [data-name^="Mindset"] [data-name^="Segment"]:nth-child(2) { transition-delay: .12s; }
 [data-name^="Mindset"] [data-name^="Segment"]:nth-child(3) { transition-delay: .24s; }
 [data-name^="Mindset"] [data-name^="Segment"]:nth-child(4) { transition-delay: .36s; }
+
+/* ---- 2026-12-18 fix pass ---- */
+/* How we work: Figma step texts are already placed on their stems (absolute left), so no -50%. */
+.how-timeline [data-step="text"]{translate:0 8px}
+.how-timeline.is-playing [data-step="text"]{translate:0 0}
+
+/* Hero CTA (Figma 2444:264): gradient ring + orbiting warm glows, as in the old V1. */
+.prototype-page .hero-primary-button{
+  background:linear-gradient(#fcfcfc,#fcfcfc) padding-box,
+    conic-gradient(from var(--stroke-angle),#ffffcf 0%,#a98d7e 25%,#e2a98e 50%,#ffc684 75%,#ffffcf 100%) border-box !important;
+  animation:stroke-spin 3.2s linear infinite;
+}
+[data-node-id="2444:262"]{animation:glow-orbit-left 4s linear infinite;transition:scale .25s cubic-bezier(.22,1,.36,1)}
+[data-node-id="2444:263"]{animation:glow-orbit-right 4s linear infinite;transition:scale .25s cubic-bezier(.22,1,.36,1)}
+[data-node-id="2444:261"]:hover :is([data-node-id="2444:262"],[data-node-id="2444:263"]){scale:1.3}
+
+/* Case study deck (Figma 2444:328): three cards stacked, rotating to the front on scroll. */
+.deck-card{position:absolute!important;left:0;top:0;transform-origin:50% 0;will-change:transform}
+.deck-card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit;z-index:5}
+
+/* Text micro animations on headings too (line rises out of a mask, like the old V1). */
+.prototype-page :is(h1,h2,h3).reveal-text{will-change:transform,opacity}
+
+@media (prefers-reduced-motion: reduce){
+  [data-node-id="2444:262"],[data-node-id="2444:263"],.prototype-page .hero-primary-button{animation:none}
+}
+/* Client logos and gallery circles never stop. */
+.marquee:hover .marquee-track{animation-play-state:running}
+/* The old V1 drift (process-flow) pulled the step labels off their stems. */
+.how-timeline [data-name^="Step"],.how-timeline [data-name^="Chip"]{animation:none!important}
+.marquee.loop-row{margin-block:0;padding-block:0}
