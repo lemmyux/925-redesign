@@ -6,6 +6,8 @@ import navServices from "./figma/dd-services.html?raw";
 import navWork from "./figma/dd-work.html?raw";
 import navAbout from "./figma/dd-about.html?raw";
 
+import { lucideIcons } from "./icons";
+
 const A = `${import.meta.env.BASE_URL}assets`;
 const q = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
 const qa = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) => [...root.querySelectorAll<T>(sel)];
@@ -354,6 +356,78 @@ function marquee(row: HTMLElement, gap: number, duration: number) {
   row.append(track);
 }
 
+/* Testimonials from the live 925studios.co site (2026-12-18). The first three are the Figma cards. */
+const MORE_TESTIMONIALS = [
+  { name: "Ken G Barton", role: "CEO, Audioh", photo: "ken", quote: "Honestly Yusuf could not have done a better job, and I would love to rehire him. Attentive, has access to other team mates to solve problems... really killer hire." },
+  { name: "Marti Gisbert", role: "Product Manager, Ayurveda Sofia", photo: "marti", quote: "925Studios were exceptional from the start in generating the site architecture, wireframing and generating beautiful final designs." },
+  { name: "Koii Benvenutto", role: "Product Manager, Audioh", photo: "koii", quote: "925Studios were really easy to work with. Yusuf is an amazing designer and strategist. I would highly recommend anyone to work with him and his team." },
+  { name: "Jay Reid", role: "Founder, Fluffy Couch", photo: "jay", quote: "925studios was great! The scope of their work was very clear and detailed. They received and executed their directives very efficiently. Very happy with the work they did." },
+  { name: "Tahir", role: "Founder, Coachcode", photo: "tahir", quote: "Working with 925studios was an absolute delight! Their designs surpassed all expectations. I wholeheartedly recommend Mr. Yusuf for anyone seeking top-tier design services." },
+  { name: "Jack", role: "Founder, BetterFast", photo: "jack", quote: "925studios are a very hard working agency and they respond fast. They also have really good design skills." },
+  { name: "Jason Moore", role: "Founder, Cerebria Tech", photo: "jason-moore", quote: "A smooth, collaborative experience end-to-end. They turned around updates quickly, handled complexity gracefully, and delivered exceptional results. I’d definitely work with them again." },
+  { name: "Saurabh", role: "Founder, Certifications.fyi", photo: "saurabh", quote: "925Studios are an excellent design team. They ask the right questions and collaborate very well to deliver projects on time. I totally recommend anyone to work with him and his team." },
+  { name: "Jason", role: "Founder, Neonify", photo: "jason", quote: "Absolutely top stuff and easy to work with!" },
+];
+
+/** Testimonials: every card from the live site, looping right to left forever; arrows nudge it. */
+function testimonials(page: HTMLElement) {
+  const s = section(page, "Testimonials");
+  const row = s && q(s, '[data-name="Cards"]');
+  const template = row && (row.firstElementChild as HTMLElement | null);
+  if (!s || !row || !template) return;
+  MORE_TESTIMONIALS.forEach((t) => {
+    const card = template.cloneNode(true) as HTMLElement;
+    card.dataset.name = `Card / ${t.name}`;
+    card.removeAttribute("data-node-id");
+    card.querySelectorAll("[data-node-id]").forEach((el) => el.removeAttribute("data-node-id"));
+    const quote = q(card, 'p[data-name="Quote"]');
+    if (quote) quote.textContent = `\u201c${t.quote}\u201d`;
+    const [name, role] = qa(card, '[data-name="Name"] > p');
+    name.textContent = t.name;
+    role.textContent = t.role;
+    const photo = q(card, '[data-name^="Photo"]');
+    if (photo) photo.style.backgroundImage = `url(${A}/testimonials/${t.photo}.jpg)`;
+    row.append(card);
+  });
+  const cards = [...row.children] as HTMLElement[];
+  cards.forEach((card, i) => {
+    const n = q(card, '[data-name="Number"]');
+    if (n) n.textContent = String(i + 1).padStart(2, "0");
+    card.classList.add("t-card");
+  });
+  // Full bleed: the loop runs from edge to edge of the 1440 page.
+  row.style.width = "1440px";
+  row.style.marginLeft = "-150px";
+  row.style.paddingLeft = "150px";
+  marquee(row, 24, cards.length * 7);
+  const track = q(row, ".marquee-track");
+  if (!track) return;
+  // Arrows nudge the loop by one card; the nudge wraps so it never runs out.
+  const nudge = document.createElement("div");
+  nudge.className = "t-nudge";
+  track.replaceWith(nudge);
+  nudge.append(track);
+  const step = 548 + 24;
+  const span = cards.length * step;
+  let offset = 0;
+  const move = (dir: number) => {
+    offset -= dir * step;
+    nudge.style.transform = `translate3d(${offset}px,0,0)`;
+    if (Math.abs(offset) >= span) {
+      // jump back by a whole set once the move is done, invisible because both sets match
+      window.setTimeout(() => {
+        nudge.style.transition = "none";
+        offset += offset < 0 ? span : -span;
+        nudge.style.transform = `translate3d(${offset}px,0,0)`;
+        void nudge.offsetWidth;
+        nudge.style.transition = "";
+      }, 650);
+    }
+  };
+  q(s, '[data-name="Previous"]')?.addEventListener("click", () => move(-1));
+  q(s, '[data-name="Next"]')?.addEventListener("click", () => move(1));
+}
+
 function loops(page: HTMLElement) {
   const logos = q(page, ':scope > [data-name="Clients"] [data-name="Logo row"]');
   if (logos) marquee(logos, 120, 30);
@@ -367,10 +441,14 @@ export function prepPage(page: HTMLElement) {
   showreel(page);
   caseStudy(page);
   loops(page);
+  testimonials(page);
   services(page);
   howWeWork(page);
   awards(page);
   chips(page);
   affordances(page);
+  lucideIcons(page);
+  const bar = document.querySelector<HTMLElement>("header.site-nav");
+  if (bar) lucideIcons(bar);
   return { heroCanvas };
 }

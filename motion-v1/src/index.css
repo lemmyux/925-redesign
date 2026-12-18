@@ -1259,3 +1259,12 @@ body { overflow-x: hidden; }
 /* The old V1 drift (process-flow) pulled the step labels off their stems. */
 .how-timeline [data-name^="Step"],.how-timeline [data-name^="Chip"]{animation:none!important}
 .marquee.loop-row{margin-block:0;padding-block:0}
+/* Lucide icons */
+.lucide-inline{display:inline-flex;vertical-align:-0.125em;margin-left:.1em}
+.lucide-inline svg{display:block}
+.lucide-box svg{display:block;flex-shrink:0}
+/* Testimonials loop */
+.t-nudge{transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform}
+.t-card [data-name="Accent bar"]{opacity:.55!important;transition:opacity .3s ease}
+.t-card:hover [data-name="Accent bar"]{opacity:1!important}
+[data-name^="Testimonials"] .marquee:hover .marquee-track{animation-play-state:paused}
