@@ -325,11 +325,61 @@ const POSES: Pose[] = [
 ];
 const STEP_PX = 640; // scroll distance per card change
 
+/** The other case studies, cloned from the front Figma card so every project is in the deck. */
+const MORE_CASES = [
+  { name: "VitaShield", title: "How we helped VitaShield explain blockchain trust in one scroll, with a website, pitch deck and illustrations", year: "2026", services: "Web design  ·  Pitch deck  ·  Illustration", cover: `${A}/fig/3872cf32968a252320e10be0f6e3691e8782d9f2.jpg` },
+  { name: "Scope", title: "How we helped Jack Duval redesign Scope, his terminal for trading Pump.fun launches, in one month and 60+ commits", year: "2026", services: "Product design  ·  Brand  ·  Prototype", cover: `${A}/fig/cover-scope.jpg` },
+  { name: "Clona", title: "How we helped Clona design perps and copy trading on Hyperliquid, across web and mobile in 60+ screens", year: "", services: "Product design  ·  Web & mobile", cover: `${A}/fig/cover-clona.jpg` },
+  { name: "MARA", title: "How we helped MARA design the AI products behind 85,000+ hotel review replies a month, for a $2M ARR platform", year: "2026", services: "AI product design  ·  Website  ·  Films", cover: `${A}/fig/cover-mara.jpg` },
+  { name: "Offa", title: "How we helped Offa design a real estate marketplace for 114,000 wholesalers and buyers, on 500,000+ properties", year: "", services: "Product design  ·  Web & mobile  ·  MVP", cover: `${A}/fig/cover-offa.jpg` },
+  { name: "Tenset", title: "How we helped Tenset present its merger with Redacted and keep 70+ social posts on brand", year: "2025", services: "Pitch decks  ·  Social media", cover: `${A}/fig/cover-tenset.jpg` },
+];
+const CARD_CASE: Record<string, string> = { "SOIN Global": "SOIN", "Ayurveda Sofia Clinic": "Ayurveda Sofia", Arentha: "Arentha" };
+
 function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   // Figma draws the front card last: order the cards front, behind, under.
   const byWidth = [...cards].sort((a, b) => b.offsetWidth - a.offsetWidth);
-  const extra = STEP_PX * (byWidth.length - 1);
   const height = group.offsetHeight || 664;
+  byWidth.forEach((card) => {
+    const w = card.offsetWidth;
+    card.dataset.zoom = String(1140 / w);
+  });
+  const [front, behind, under] = byWidth;
+  // Every other case study is a copy of the front card with its own copy and cover.
+  const clones = MORE_CASES.map((c) => {
+    const card = front.cloneNode(true) as HTMLElement;
+    card.dataset.name = `Stack card / ${c.name}`;
+    card.dataset.case = c.name;
+    const set = (sel: string, v: string) => {
+      const el = q(card, sel);
+      if (el) el.textContent = v;
+    };
+    set('[data-name="Name"]', c.title);
+    set('[data-name="Year"]', c.year);
+    set('[data-name="Services"]', c.services);
+    const cover = q(card, '[data-name="Cover"]');
+    if (cover) {
+      cover.style.backgroundImage = `url(${c.cover})`;
+      cover.style.backgroundSize = "cover";
+      cover.style.backgroundPosition = "center";
+      delete cover.dataset.bg;
+    }
+    return card;
+  });
+  // Deck order: the card peeking above is the one before the front card.
+  const seq = [behind, front, under, ...clones];
+  const n = seq.length;
+  seq.forEach((card, i) => {
+    const name = card.dataset.case ?? CARD_CASE[(card.dataset.name ?? "").replace("Stack card / ", "")];
+    const counter = q(card, '[data-name="Counter"]');
+    if (counter) counter.textContent = `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+    const btn = q(card, '[data-name^="Button"]');
+    if (btn && name) {
+      delete btn.dataset.href;
+      link(btn, CASE_ROUTES[name]);
+    }
+  });
+  const extra = STEP_PX * (n - 2);
   // The group is a flex item of the section: the pin takes its place and is taller by the
   // scroll length, so the "Our work" headline below simply moves down.
   const pin = document.createElement("div");
@@ -339,44 +389,60 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   deck.className = "case-deck";
   deck.dataset.name = "Stack";
   deck.style.cssText = `position:sticky;top:max(96px, calc(50vh - ${height / 2}px));width:1140px;height:${height}px;`;
-  byWidth.forEach((card) => {
-    const w = card.offsetWidth;
+  seq.forEach((card) => {
     card.classList.add("deck-card");
     card.style.left = card.style.top = "0px";
-    card.style.opacity = "1";
-    card.style.zoom = String(1140 / w);
-    card.dataset.zoom = String(1140 / w);
+    card.style.zoom = card.dataset.zoom ?? "1";
     deck.append(card);
   });
   pin.append(deck);
   group.replaceWith(pin);
   s.style.overflow = "clip";
 
-  const n = byWidth.length;
+  const [FRONT, BEHIND, UNDER] = POSES;
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
   let frame = 0;
   const update = () => {
     frame = 0;
     const stickTop = Math.max(96, window.innerHeight / 2 - height / 2);
     const scrolled = stickTop - pin.getBoundingClientRect().top;
-    const p = Math.min(n - 1, Math.max(0, scrolled / STEP_PX));
-    const step = Math.floor(p);
-    const t = ease(p - step);
-    byWidth.forEach((card, i) => {
-      // slot this card is in at the start of the step, and where it goes next
-      const from = (i - step + n * 3) % n;
-      const fromPose = POSES[from];
-      const toIdx = from === 2 ? 0 : from === 0 ? 1 : 2; // under -> front, front -> behind, behind -> under
-      const toPose = POSES[toIdx];
-      const y = lerp(fromPose.y, toPose.y, t);
-      const sc = lerp(fromPose.s, toPose.s, t);
-      // the rising card passes in front of the old front card halfway through
-      let z = fromPose.z;
-      if (from === 2) z = t > 0.35 ? 4 : 1;
+    const raw = Math.min(n - 2, Math.max(0, scrolled / STEP_PX));
+    const step = Math.floor(raw);
+    const p = 1 + step + ease(raw - step); // index of the card at the front
+    seq.forEach((card, i) => {
+      const d = i - p;
+      let y: number, sc: number, dim: number, z: number, op = 1;
+      if (d >= 1) {
+        // waiting underneath; only the next card shows
+        ({ y, s: sc, dim } = UNDER);
+        z = 1;
+        op = clamp(2 - d);
+      } else if (d >= 0) {
+        // rising to the front; it passes in front of the old front card part way
+        const t = 1 - d;
+        y = lerp(UNDER.y, FRONT.y, t);
+        sc = lerp(UNDER.s, FRONT.s, t);
+        dim = lerp(UNDER.dim, FRONT.dim, t);
+        z = t > 0.35 ? 4 : 1;
+      } else if (d >= -1) {
+        // stepping back behind the new front card
+        const t = -d;
+        y = lerp(FRONT.y, BEHIND.y, t);
+        sc = lerp(FRONT.s, BEHIND.s, t);
+        dim = lerp(FRONT.dim, BEHIND.dim, t);
+        z = 3 - t;
+      } else {
+        ({ y, s: sc, dim } = BEHIND);
+        z = 0;
+        op = clamp(2 + d);
+      }
       card.style.transform = `translate3d(0, ${(y / Number(card.dataset.zoom || 1)).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
-      card.style.setProperty("--dim", lerp(fromPose.dim, toPose.dim, t).toFixed(3));
-      card.style.zIndex = String(z);
+      card.style.setProperty("--dim", dim.toFixed(3));
+      card.style.zIndex = String(Math.round(z * 10));
+      card.style.opacity = op.toFixed(3);
+      card.style.visibility = op > 0 ? "visible" : "hidden";
     });
   };
   const request = () => {
@@ -609,8 +675,10 @@ export function wireNav(current: string) {
     const name = el.dataset.name ?? "";
     if (el.closest("[data-href]")) return;
     const service = el.closest('.nav-panel[data-for="Services"]') ? routeFor(name) : undefined;
+    const work = el.closest('.nav-panel[data-for="Our work"]') ? CASE_ROUTES[name === "Featured" ? "Arentha" : name] : undefined;
     const href =
       service ??
+      work ??
       ({
         "View all services": BASE + "services/",
         "About us": BASE + "about/",
@@ -620,6 +688,19 @@ export function wireNav(current: string) {
     if (href && el.children.length) link(el, href);
   });
 }
+
+/** Case study detail pages, keyed by project name as it appears in Figma. */
+export const CASE_ROUTES: Record<string, string> = {
+  Arentha: BASE + "case-studies/arentha/",
+  Scope: BASE + "case-studies/scope/",
+  VitaShield: BASE + "case-studies/vitashield/",
+  SOIN: BASE + "case-studies/soin/",
+  Clona: BASE + "case-studies/clona/",
+  MARA: BASE + "case-studies/mara/",
+  "Ayurveda Sofia": BASE + "case-studies/ayurveda-sofia/",
+  Offa: BASE + "case-studies/offa/",
+  Tenset: BASE + "case-studies/tenset/",
+};
 
 /** FAQ: a real accordion. Closed items get their answer from the service copy PDFs. */
 function faqAccordion(page: HTMLElement, kind: string) {

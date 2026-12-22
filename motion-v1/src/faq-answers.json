@@ -118,5 +118,59 @@
   "What results can we expect from a redesign?": "More enquiries, bookings and listings viewed. Offa's marketplace grew to 114,000 active wholesalers and buyers, and Ayurveda Sofia Clinic lifted bookings by 66% after our redesign.",
   "Do you work with MLS, IDX and our CRM?": "Yes. We design around your listing feeds and CRM, including search, filters, saved homes and lead forms, and spec the data each screen needs so your developers can connect it cleanly.",
   "Are your designs mobile-first and accessible?": "Yes. Most property searches start on a phone, so we design mobile first and check contrast, type size, focus states and tap targets against WCAG 2.1 AA."
+ },
+ "case-studies-arentha": {
+  "How do you show an AI product that has no screens?": "With a custom illustration system. We drew ArenthaOS in one visual language, fine line work on a dark ground with a single warm glow, across 12 illustrations, instead of stock AI imagery.",
+  "How long did the Arentha website take?": "Two weeks. The site launched under Arentha's new name in August 2026, on schedule for the press deadline.",
+  "How do you design one site for two very different audiences?": "One platform story up front, then a page per product. Caerwen speaks to people managing their health, Athyn to filmmakers, and both lead back to ArenthaOS.",
+  "Can 925 build a website for our AI product?": "Yes. We design and build AI product websites in Webflow, with illustration and motion that explain the idea when there are no screens to show yet."
+ },
+ "case-studies-scope": {
+  "Why build a prototype instead of handing over Figma files?": "Jack wanted a working terminal to click through and show people. Static frames could not show speed, so we built each feature as a hosted prototype with its own live link.",
+  "Did the redesign change Scope’s tech stack?": "No. Both prototypes run on Scope’s existing code with no new framework, so the team can carry the work straight into production.",
+  "How did you keep Jack’s feedback consistent?": "We turned it into one written system: rules from the Figma file, the client’s code and Jack’s notes, with the brand green bound to a single token.",
+  "Can 925 design a trading or crypto product for us?": "Yes. We design dense trading tools that stay fast and readable, from terminals and buy panels to launch boards, and we can ship them as working prototypes."
+ },
+ "case-studies-vitashield": {
+  "How do you explain blockchain verification to buyers?": "As one flow: fingerprint the file, store the fingerprint on-chain, then compare any later upload against it. A match means authentic; no match means modified.",
+  "Does VitaShield put private data on the blockchain?": "No. Only the cryptographic hash goes on-chain. The original data stays off-chain, and anyone with permission can still verify it.",
+  "Who is VitaShield built for?": "Universities, governments, healthcare, finance, compliance and security teams, certification bodies, HR, supply chains and Web3 companies.",
+  "Can 925 design a website for a deep-tech product?": "Yes. We turn complex technology into pages, illustrations and decks that buyers can follow, then build them as clickable prototypes."
+ },
+ "case-studies-soin": {
+  "Why tell two products as one case study?": "Both phases share one goal and one visual language: helping people decide with better information, using trust signals and context instead of vanity metrics.",
+  "What did 925 Studios deliver?": "Product discovery, UX research, pitch deck design, and product and web design for both the Talent Marketplace and the Attention Market.",
+  "How did blockchain shape the design?": "Parts of the platform run on smart contracts, so we worked closely with developers to keep payment and dispute flows realistic while staying simple to use.",
+  "How does the platform stay scalable?": "Reusable components, a modular card layout and consistent spacing let new AI models, metrics and datasets slot in without a redesign."
+ },
+ "case-studies-clona": {
+  "What did 925 Studios design?": "The perps trading experience for web and mobile, and the copy trading features for mobile.",
+  "Which markets can users trade?": "The designs cover crypto, stocks, AI, ETF and commodity markets, grouped into tabs so users can scan one category at a time.",
+  "How does the design handle risk?": "Leverage, TP/SL and market close each have a focused confirmation, copying starts with a summary and a risk disclosure, and green and red are kept for gains, losses, long and short.",
+  "Why design copy trading for the phone?": "People check traders and copies often and quickly, so discovering, checking, copying and managing a trader were designed for a few taps on mobile."
+ },
+ "case-studies-mara": {
+  "What did 925 Studios design?": "New AI features inside MARA’s product, including the AI Research Assistant, survey builder, Guest Highlights pages, AI visibility, analytics and the review inbox, plus mara-solutions.com and a film for every product.",
+  "How does 925 work with MARA’s team?": "As an embedded partner since May 2026, inside MARA’s six-week cycles and in the same Slack and Linear. Each feature goes from research to Figma to a coded prototype on MARA’s Storybook components.",
+  "How do you keep the product simple?": "Every new capability has to earn its place. We ask whether each button is really needed, and fold new AI features into screens hoteliers already know.",
+  "What changed for hotels?": "Hotels on MARA answer 85% of their reviews, and about 40% of completed guest surveys now lead to a Google or TripAdvisor review click."
+ },
+ "case-studies-ayurveda-sofia": {
+  "What did 925 Studios design?": "The site architecture, the new website and a three-step booking flow, built around one action: getting a consultation booked.",
+  "How long did the redesign take?": "Eight weeks, from mapping every screen on the old site to the final designs.",
+  "What changed after the redesign?": "Booking conversion rose 66% in the three months after launch, from 1.8% to 3%, and the clinic met every goal it set for the redesign.",
+  "Why remove screens instead of redesigning them?": "Many screens never earned a click and only added detours. Cutting them shortened the path from the home page to a booked consultation."
+ },
+ "case-studies-offa": {
+  "What did 925 Studios design?": "The Offa platform from scratch on web and mobile: the BuyBox, the swipe deck, the map and list views, saved deals, chat and the subscription.",
+  "How long did the project run?": "A year. 925 Studios was Offa’s product design partner from the first MVP onward.",
+  "What is a BuyBox?": "A buyer’s saved description of the deals they want. Buyers set it once, and matching off-market deals come to them on web and mobile.",
+  "How many people use Offa?": "Offa now has 114,000 active wholesalers and buyers on the platform we designed."
+ },
+ "case-studies-tenset": {
+  "What did 925 Studios design?": "The merger web deck, two pitch decks for AlphaBlockZ Ventures, and 70+ social posts for Tenset and Alphalauncher.",
+  "Who is Redacted?": "A Web3 group with a 19 million-strong ecosystem. In October 2025 it announced a merger with Tenset to build real-world asset products together.",
+  "What is AlphaBlockZ Ventures?": "The company behind the Tenset brand. Its decks show founders everything it does for a launch: influencers, community, fundraising, paid ads and blockchain development.",
+  "How do the posts stay consistent across launches?": "The layout stays fixed while each project’s accent colour and 3D object change, and speakers, dates and times sit in the same place on every post."
  }
 }

@@ -110,6 +110,7 @@ for (let i=0;i<4;i++) p[i]=r2(p[i]); return p.some(v=>v) ? `padding:${p.map(v=>v
 function textTag(n, depth){ const fs = typeof n.fontSize === 'number' ? n.fontSize : 16; if (fs >= 56) return 'h2'; if (fs >= 32) return 'h3'; return 'p'; }
 function textHtml(n, parent, ctxAbs){
 const segs = n.getStyledTextSegments(['fontName','fontSize','fills','letterSpacing','lineHeight','textCase','textDecoration','fontWeight']);
+if (!segs.length) return '';
 let base = posCss(n, parent, ctxAbs);
 base += `text-align:${({LEFT:'left',CENTER:'center',RIGHT:'right',JUSTIFIED:'justify'})[n.textAlignHorizontal]};`;
 if (n.textAutoResize === 'WIDTH_AND_HEIGHT') base += 'white-space:pre;'; else base += 'white-space:pre-wrap;';
