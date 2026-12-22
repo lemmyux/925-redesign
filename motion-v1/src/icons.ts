@@ -28,6 +28,9 @@ const colorOf = (el: Element, fallback = "currentColor") =>
 /** Replace a Figma vector box with a centred Lucide icon of the given size. */
 const GLYPHS: Record<string, string> = { "←": "arrow-left", "→": "arrow-right", "↓": "arrow-down", "↑": "arrow-up", "↗": "arrow-up-right" };
 
+/** Width of each glyph inside its 24px Lucide box. */
+const SPAN: Record<string, number> = { "arrow-up-right": 10, "arrow-right": 14, "arrow-left": 14, "chevron-down": 12 };
+
 function swap(box: HTMLElement, name: string, size: number, stroke = 2) {
   // A round button (circle, outline or fill) keeps its size; only the glyph inside changes.
   const glyph = [...box.querySelectorAll("p")].map((p) => p.textContent?.trim() ?? "").find((t) => GLYPHS[t]);
@@ -47,6 +50,18 @@ function swap(box: HTMLElement, name: string, size: number, stroke = 2) {
     return;
   }
   const color = colorOf(box, getComputedStyle(box).color);
+  // A small Figma vector (e.g. the 10px arrow in "View all articles") keeps its box, so the
+  // button keeps its Figma width; the icon is drawn larger so its glyph fills that box.
+  const w = box.offsetWidth;
+  if (w > 0 && w <= 14 && SPAN[name]) {
+    const art = Math.round((w * 24) / SPAN[name]);
+    box.innerHTML = lucide(name, art, color, (1.6 * 24) / art);
+    box.classList.add("lucide-box");
+    box.style.cssText += `;width:${w}px;height:${w}px;display:flex;align-items:center;justify-content:center;overflow:visible;position:${box.style.position === "absolute" ? "static" : box.style.position || "static"};`;
+    const svg = box.querySelector("svg");
+    if (svg) svg.style.cssText = `flex-shrink:0;margin:${-(art - w) / 2}px;`;
+    return;
+  }
   box.innerHTML = lucide(name, size, color, stroke);
   box.classList.add("lucide-box");
   box.style.width = box.style.height = `${size}px`;
@@ -98,7 +113,7 @@ export function lucideIcons(root: ParentNode) {
     el.textContent = text.replace(/\s*↗$/, " ");
     el.insertAdjacentHTML(
       "beforeend",
-      `<span class="lucide-inline">${lucide("arrow-up-right", "1em", "currentColor", 2)}</span>`,
+      `<span class="lucide-inline">${lucide("arrow-up-right", "1.5em", "currentColor", 1.6)}</span>`,
     );
   });
 }

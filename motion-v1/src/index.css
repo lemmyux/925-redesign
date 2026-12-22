@@ -703,14 +703,14 @@
   translate: 16px 0;
 }
 
-[data-name="Active service detail"].is-switching > * {
-  animation: detail-switch 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+[data-name="Active service detail"].is-switching > :not([data-name^="Image"]) {
+  animation: detail-switch 0.18s ease-out both;
 }
 
 @keyframes detail-switch {
   from {
-    opacity: 0.4;
-    translate: 0 10px;
+    opacity: 0.6;
+    translate: 0 4px;
   }
 }
 
@@ -1262,7 +1262,7 @@ body { overflow-x: hidden; }
 .how-timeline [data-name^="Step"],.how-timeline [data-name^="Chip"]{animation:none!important}
 .marquee.loop-row{margin-block:0;padding-block:0}
 /* Lucide icons */
-.lucide-inline{display:inline-flex;vertical-align:-0.125em;margin-left:.1em}
+.lucide-inline{display:inline-flex;vertical-align:-0.3em;margin:0 -.3em 0 -.32em}
 .lucide-inline svg{display:block}
 .lucide-box svg{display:block;flex-shrink:0}
 /* Testimonials loop */
@@ -1307,3 +1307,17 @@ body { overflow-x: hidden; }
   .st-pending > .st-item, .img-reveal.st-pending { opacity: 1; transform: none; }
   .hero-drift, .sub-hero > * { animation: none; }
 }
+
+/* Services overview: round arrow that follows the cursor over a card image */
+.card-arrow{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#fcfcfc;pointer-events:none;scale:0;opacity:0;transition:scale .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+[data-name="Image"].is-hover .card-arrow{scale:1;opacity:1}
+@media (prefers-reduced-motion: reduce){.card-arrow{transition:none}}
+
+/* Service pages: use case accordion */
+.use-case{transition:left .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1)}
+.use-case .use-case-body{transition:opacity .35s ease .15s,translate .45s cubic-bezier(.22,1,.36,1) .15s}
+.use-case:not(.is-open) .use-case-body{opacity:0;translate:0 12px;pointer-events:none;transition-delay:0s;transition-duration:.15s}
+.use-case .use-case-icon{transition:opacity .25s ease}
+.use-case.is-open .use-case-icon{opacity:0}
+.use-case:not(.is-open):hover{filter:brightness(1.15)}
+@media (prefers-reduced-motion: reduce){.use-case,.use-case .use-case-body{transition:none}}

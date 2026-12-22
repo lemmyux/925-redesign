@@ -6,11 +6,12 @@ import navServices from "./figma/dd-services.html?raw";
 import navWork from "./figma/dd-work.html?raw";
 import navAbout from "./figma/dd-about.html?raw";
 
-import { lucideIcons } from "./icons";
+import { lucide, lucideIcons } from "./icons";
 import { SERVICES, createImageSwapper } from "./interactions";
-import { reserveHeight, smoothTo } from "./scroll";
+import { lazyImages, reserveHeight, smoothTo } from "./scroll";
 import navHtml from "./figma/nav.html?raw";
 import FAQ_ANSWERS from "./faq-answers.json";
+import USE_CASES from "./use-cases.json";
 
 
 const A = `${import.meta.env.BASE_URL}assets`;
@@ -523,6 +524,7 @@ export function prepPage(page: HTMLElement) {
   if (bar) lucideIcons(bar);
   faqAccordion(page, "landing");
   wireNav("landing");
+  lazyImages(page);
   return { heroCanvas };
 }
 
@@ -806,10 +808,112 @@ function otherServices(page: HTMLElement) {
   set(Math.max(0, initial));
 }
 
-/** Services overview: every card opens its service page. */
+/** Use cases: the five tall cards work as a horizontal accordion; the clicked card opens. */
+function useCases(page: HTMLElement) {
+  const s = qa(page, ":scope > div[data-name]").find((x) => /^Use cases/.test(x.dataset.name ?? ""));
+  if (!s) return;
+  const cards = qa(s, ':scope > [data-name^="Use case ·"]');
+  const open = cards.find((c) => /\(open\)/.test(c.dataset.name ?? ""));
+  if (!open || cards.length < 2) return;
+  const closedW = cards.find((c) => c !== open)?.offsetWidth ?? 143;
+  const openW = open.offsetWidth;
+  const left0 = Math.min(...cards.map((c) => parseFloat(c.style.left) || 0));
+  const gap = (parseFloat(cards[1].style.left) || 0) - (parseFloat(cards[0].style.left) || 0) - cards[0].offsetWidth;
+  const body = [...open.children].filter((c) => !(c as HTMLElement).style.transform) as HTMLElement[];
+  const textTpl = body.find((c) => c.tagName === "P");
+  const linkTpl = body.find((c) => c.dataset.name === "Link");
+  const label = (c: HTMLElement) => (c.querySelector("p")?.textContent ?? "").trim();
+  cards.forEach((card) => {
+    card.classList.add("use-case");
+    if (card === open) {
+      body.forEach((b) => b.classList.add("use-case-body"));
+      return;
+    }
+    const text = (USE_CASES as Record<string, string>)[label(card)];
+    if (!text || !textTpl) return;
+    const t = textTpl.cloneNode(true) as HTMLElement;
+    t.textContent = text;
+    t.classList.add("use-case-body");
+    card.append(t);
+    // Longer copy grows upwards so it never runs into the link below it.
+    const bottom = (parseFloat(textTpl.style.top) || 0) + textTpl.offsetHeight;
+    if (t.offsetHeight > textTpl.offsetHeight) t.style.top = `${bottom - t.offsetHeight}px`;
+    if (linkTpl) {
+      const l = linkTpl.cloneNode(true) as HTMLElement;
+      l.classList.add("use-case-body");
+      const lp = l.querySelector("p");
+      if (lp && /^Explore /.test(lp.textContent ?? "")) lp.textContent = "See how it works";
+      card.append(l);
+    }
+    qa(card, ':scope > [data-name="Icon"]').forEach((i) => i.classList.add("use-case-icon"));
+  });
+  // The open card wears the open gradient; the card it replaces hands its strip gradient on.
+  const openBg = open.style.background;
+  const stripBg = new Map(cards.map((c) => [c, c.style.background]));
+  const set = (active: HTMLElement) => {
+    let x = left0;
+    cards.forEach((c) => {
+      const on = c === active;
+      c.style.background = on ? openBg : c === open ? stripBg.get(active) ?? "" : stripBg.get(c) ?? "";
+      c.classList.toggle("is-open", on);
+      c.style.left = `${x}px`;
+      c.style.width = `${on ? openW : closedW}px`;
+      x += (on ? openW : closedW) + gap;
+    });
+  };
+  cards.forEach((c) => {
+    c.style.cursor = "pointer";
+    c.addEventListener("click", () => set(c));
+  });
+  set(open);
+}
+
+/** Services overview: every card opens its service page, and the round arrow from the
+ * first card in Figma follows the cursor over whichever card image is hovered. */
 function serviceCards(page: HTMLElement) {
   const grid = q(page, ':scope > [data-name^="Services list"] [data-name="Grid"]');
   if (!grid) return;
+  const arrow = q(grid, '[data-name="Arrow · link"]');
+  if (arrow) {
+    const size = arrow.offsetWidth || 88;
+    arrow.remove();
+    qa(grid, ':scope > * > [data-name="Image"]').forEach((img) => {
+      img.style.position = "relative";
+      img.style.overflow = "hidden";
+      const dot = document.createElement("span");
+      dot.className = "card-arrow";
+      dot.style.cssText = `width:${size}px;height:${size}px;`;
+      dot.innerHTML = lucide("arrow-up-right", 40, "#171819", 1.8);
+      img.append(dot);
+      let x = img.offsetWidth / 2;
+      let y = img.offsetHeight / 2;
+      let tx = x;
+      let ty = y;
+      let raf = 0;
+      const place = () => {
+        x += (tx - x) * 0.18;
+        y += (ty - y) * 0.18;
+        dot.style.translate = `${x - size / 2}px ${y - size / 2}px`;
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(place) : 0;
+      };
+      img.addEventListener("pointerenter", (e) => {
+        const r = img.getBoundingClientRect();
+        const z = r.width / img.offsetWidth || 1;
+        x = tx = (e.clientX - r.left) / z;
+        y = ty = (e.clientY - r.top) / z;
+        place();
+        img.classList.add("is-hover");
+      });
+      img.addEventListener("pointermove", (e) => {
+        const r = img.getBoundingClientRect();
+        const z = r.width / img.offsetWidth || 1;
+        tx = (e.clientX - r.left) / z;
+        ty = (e.clientY - r.top) / z;
+        if (!raf) raf = requestAnimationFrame(place);
+      });
+      img.addEventListener("pointerleave", () => img.classList.remove("is-hover"));
+    });
+  }
   [...grid.children].forEach((card) => {
     const el = card as HTMLElement;
     const title = qa(el, "p").map((p) => p.textContent ?? "").find((t) => routeFor(t));
@@ -828,6 +932,7 @@ export function prepSubpage(page: HTMLElement, kind: string) {
   wireNav(kind);
   subHero(page);
   faqAccordion(page, kind);
+  useCases(page);
   otherServices(page);
   serviceCards(page);
   qa(page, '[data-name="Gallery strip (scrolls)"]').forEach((strip) => marquee(strip, 24, 40));
@@ -837,5 +942,6 @@ export function prepSubpage(page: HTMLElement, kind: string) {
   const bar = document.querySelector<HTMLElement>("header.site-nav");
   if (bar) lucideIcons(bar);
   entrances(page);
+  lazyImages(page);
   return { heroCanvas: null as null | { mount: HTMLElement; src: string } };
 }
