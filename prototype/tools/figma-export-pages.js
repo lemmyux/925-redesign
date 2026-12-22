@@ -25,7 +25,7 @@ const c = ap(m,0.5,0.5); const e1 = ap(m,1,0.5), e2 = ap(m,0.5,1);
 const rx = Math.hypot((e1[0]-c[0])*w,(e1[1]-c[1])*h), ry = Math.hypot((e2[0]-c[0])*w,(e2[1]-c[1])*h);
 return {layer:`radial-gradient(${r2(rx)}px ${r2(ry)}px at ${r2(c[0]*100)}% ${r2(c[1]*100)}%,${stops})`};
 }
-if (p.type === 'IMAGE' && p.imageHash) { images[p.imageHash] = (images[p.imageHash]||0)+1; const sz = p.scaleMode === 'FIT' ? 'contain' : p.scaleMode === 'TILE' ? 'auto' : 'cover'; return {layer:`url(img/${p.imageHash}.jpg) center/${sz} ${p.scaleMode==='TILE'?'repeat':'no-repeat'}`, image:true, op:o}; }
+if (p.type === 'IMAGE' && p.imageHash) { images[p.imageHash] = (images[p.imageHash]||0)+1; if (p.scaleMode === 'CROP' && p.imageTransform) { const [[a,,tx],[,d,ty]] = p.imageTransform; const bw = n.width/a, bh = n.height/d; return {layer:`url(img/${p.imageHash}.jpg) ${r2(-tx*bw)}px ${r2(-ty*bh)}px/${r2(bw)}px ${r2(bh)}px no-repeat`, image:true, op:o}; } const sz = p.scaleMode === 'FIT' ? 'contain' : p.scaleMode === 'TILE' ? 'auto' : 'cover'; return {layer:`url(img/${p.imageHash}.jpg) center/${sz} ${p.scaleMode==='TILE'?'repeat':'no-repeat'}`, image:true, op:o}; }
 return null;
 }
 function fillsCss(n){

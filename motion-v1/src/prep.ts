@@ -327,10 +327,10 @@ const STEP_PX = 640; // scroll distance per card change
 
 /** The other case studies, cloned from the front Figma card so every project is in the deck. */
 const MORE_CASES = [
-  { name: "VitaShield", title: "How we helped VitaShield explain blockchain trust in one scroll, with a website, pitch deck and illustrations", year: "2026", services: "Web design  ·  Pitch deck  ·  Illustration", cover: `${A}/fig/3872cf32968a252320e10be0f6e3691e8782d9f2.jpg` },
+  { name: "VitaShield", title: "How we helped VitaShield explain blockchain trust in one scroll, with a website, pitch deck and illustrations", year: "2026", services: "Web design  ·  Pitch deck  ·  Illustration", cover: `${A}/fig/dk-vitashield.jpg` },
   { name: "Scope", title: "How we helped Jack Duval redesign Scope, his terminal for trading Pump.fun launches, in one month and 60+ commits", year: "2026", services: "Product design  ·  Brand  ·  Prototype", cover: `${A}/fig/cover-scope.jpg` },
   { name: "Clona", title: "How we helped Clona design perps and copy trading on Hyperliquid, across web and mobile in 60+ screens", year: "", services: "Product design  ·  Web & mobile", cover: `${A}/fig/cover-clona.jpg` },
-  { name: "MARA", title: "How we helped MARA design the AI products behind 85,000+ hotel review replies a month, for a $2M ARR platform", year: "2026", services: "AI product design  ·  Website  ·  Films", cover: `${A}/fig/cover-mara.jpg` },
+  { name: "MARA", title: "How we helped MARA design the AI products behind 85,000+ hotel review replies a month, for a $2M ARR platform", year: "2026", services: "AI product design  ·  Website  ·  Films", cover: `${A}/fig/dk-mara.jpg` },
   { name: "Offa", title: "How we helped Offa design a real estate marketplace for 114,000 wholesalers and buyers, on 500,000+ properties", year: "", services: "Product design  ·  Web & mobile  ·  MVP", cover: `${A}/fig/cover-offa.jpg` },
   { name: "Tenset", title: "How we helped Tenset present its merger with Redacted and keep 70+ social posts on brand", year: "2025", services: "Pitch decks  ·  Social media", cover: `${A}/fig/cover-tenset.jpg` },
 ];
@@ -670,6 +670,32 @@ export function wireNav(current: string) {
       (name === "About us" && current === "about");
     l.classList.toggle("is-current", active);
   });
+  // Our work: list every case study, not only the four drawn in Figma (two columns).
+  const list = q(bar, '.nav-panel[data-for="Our work"] [data-name="Case study list"]');
+  if (list && !list.dataset.full) {
+    list.dataset.full = "1";
+    const tpl = list.lastElementChild as HTMLElement;
+    [
+      ["Clona", "Perps and copy trading app"],
+      ["MARA", "AI reputation platform for hotels"],
+      ["Ayurveda Sofia", "Clinic website and booking flow"],
+      ["Offa", "Real estate deal marketplace"],
+      ["Tenset", "Web3 pitch decks and social"],
+    ].forEach(([title, desc], i) => {
+      const row = tpl.cloneNode(true) as HTMLElement;
+      row.dataset.name = title;
+      row.removeAttribute("data-href");
+      const set = (sel: string, v: string) => { const el = q(row, sel); if (el) el.textContent = v; };
+      set('[data-name="Index"]', String(5 + i).padStart(2, "0"));
+      set('[data-name="Title"]', title);
+      set('[data-name="Description"]', desc);
+      list.append(row);
+    });
+    list.style.display = "grid";
+    list.style.gridTemplateColumns = "1fr 1fr";
+    list.style.columnGap = "4px";
+    list.style.alignContent = "start";
+  }
   // Dropdown panels: items are instances named after their title.
   qa(bar, ".nav-panel [data-name]").forEach((el) => {
     const name = el.dataset.name ?? "";
@@ -1002,6 +1028,104 @@ function serviceCards(page: HTMLElement) {
   });
 }
 
+/*
+ * Case study figures feel live, like the coded Scope screens: each picture wipes in, the
+ * layers inside it (background, then each screen) rise one after another, it tilts towards
+ * the cursor with a soft glare, and a click opens it full size.
+ */
+function caseFigures(page: HTMLElement) {
+  const sections = qa(page, ":scope > div[data-name]").slice(1);
+  const hasText = (el: HTMLElement) => !!q(el, "p, h1, h2, h3, h4, h5");
+  const isImg = (el: HTMLElement) => el.style.background.includes("url(") || el.style.backgroundImage.includes("url(");
+  const figs: HTMLElement[] = [];
+  sections.forEach((s) => {
+    if (/FAQ|Footer|Gallery|Relevant|Let/.test(s.dataset.name ?? "")) return;
+    qa(s, "div.f").forEach((el) => {
+      if (!isImg(el) || el.offsetWidth < 280 || el.offsetHeight < 200) return;
+      let fig = el;
+      for (let p = fig.parentElement; p && p !== s; p = p.parentElement) {
+        if (p.offsetWidth > 1160 || p.offsetHeight > Math.max(fig.offsetHeight, el.offsetHeight) * 1.08 + 4 || hasText(p)) break;
+        fig = p;
+      }
+      if (!figs.some((f) => f.contains(fig))) {
+        for (let i = figs.length - 1; i >= 0; i--) if (fig.contains(figs[i])) figs.splice(i, 1);
+        figs.push(fig);
+      }
+    });
+  });
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        const f = e.target as HTMLElement;
+        if (e.isIntersecting) f.classList.add("fig-in");
+        else if (e.boundingClientRect.top > 0) f.classList.remove("fig-in");
+      }),
+    { threshold: 0.12 },
+  );
+  figs.forEach((fig) => {
+    fig.classList.remove("img-reveal", "st-pending");
+    qa(fig, ".img-reveal").forEach((x) => x.classList.remove("img-reveal", "st-pending"));
+    fig.classList.add("case-fig");
+    if (getComputedStyle(fig).position === "static") fig.style.position = "relative";
+    // layers: every picture inside the figure, largest (the backdrop) first
+    const layers = [fig, ...qa(fig, "div.f")].filter((x) => isImg(x) && x.offsetWidth >= 60);
+    layers.sort((a, b) => b.offsetWidth * b.offsetHeight - a.offsetWidth * a.offsetHeight);
+    if (layers.length > 1) layers.slice(1).forEach((l, i) => { if (l !== fig) { l.classList.add("fig-layer"); l.style.setProperty("--fl", String(i)); } });
+    const glare = document.createElement("span");
+    glare.className = "fig-glare";
+    fig.append(glare);
+    io.observe(fig);
+    fig.addEventListener("pointermove", (e) => {
+      const r = fig.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      fig.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      fig.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      fig.style.setProperty("--rx", `${((0.5 - y) * 5).toFixed(2)}deg`);
+      fig.style.setProperty("--ry", `${((x - 0.5) * 6).toFixed(2)}deg`);
+      fig.classList.add("is-hover");
+    });
+    fig.addEventListener("pointerleave", () => {
+      fig.classList.remove("is-hover");
+      fig.style.setProperty("--rx", "0deg");
+      fig.style.setProperty("--ry", "0deg");
+    });
+    fig.addEventListener("click", () => openFigure(fig));
+  });
+}
+
+function openFigure(fig: HTMLElement) {
+  const box = document.createElement("div");
+  box.className = "fig-lightbox";
+  const w = fig.offsetWidth, h = fig.offsetHeight;
+  const k = Math.min((window.innerWidth * 0.9) / w, (window.innerHeight * 0.88) / h, 1.6);
+  const clone = fig.cloneNode(true) as HTMLElement;
+  clone.classList.remove("case-fig", "is-hover");
+  clone.classList.add("fig-in");
+  clone.style.cssText += `;position:relative;left:auto;top:auto;margin:0;width:${w}px;height:${h}px;flex-shrink:0;transform:scale(${k});`;
+  qa(clone, "[data-bg]").forEach((el) => {
+    el.style.backgroundImage = el.dataset.bg ?? "";
+  });
+  q(clone, ".fig-glare")?.remove();
+  const frame = document.createElement("div");
+  frame.className = "fig-lightbox-frame";
+  frame.style.cssText = `width:${w * k}px;height:${h * k}px;`;
+  clone.style.transformOrigin = "0 0";
+  frame.append(clone);
+  box.append(frame);
+  const close = () => {
+    box.classList.remove("is-open");
+    (window as unknown as { __lenis?: { start(): void } }).__lenis?.start();
+    setTimeout(() => box.remove(), 350);
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+  box.addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+  document.body.append(box);
+  (window as unknown as { __lenis?: { stop(): void } }).__lenis?.stop();
+  requestAnimationFrame(() => box.classList.add("is-open"));
+}
+
 export function prepSubpage(page: HTMLElement, kind: string) {
   // The site nav replaces the nav drawn inside each page's hero (its space stays).
   qa(page, '[data-name="Nav"], [data-name^="Nav ("]').forEach((n) => (n.style.visibility = "hidden"));
@@ -1023,6 +1147,7 @@ export function prepSubpage(page: HTMLElement, kind: string) {
   const bar = document.querySelector<HTMLElement>("header.site-nav");
   if (bar) lucideIcons(bar);
   entrances(page);
+  if (kind.startsWith("case-studies-")) caseFigures(page);
   lazyImages(page);
   return { heroCanvas: null as null | { mount: HTMLElement; src: string } };
 }
