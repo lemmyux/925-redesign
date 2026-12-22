@@ -366,13 +366,24 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
     }
     return card;
   });
-  // Deck order: the card peeking above is the one before the front card.
-  const seq = [behind, front, under, ...clones];
+  // SOIN (drawn peeking above in Figma) joins the rotation after the under card; a copy of the
+  // last case study takes its place peeking above at rest, like the Figma pose.
+  const soinCover = q(behind, '[data-name="Cover"]');
+  if (soinCover) {
+    soinCover.style.backgroundImage = `url(${A}/fig/dk-soin.jpg)`;
+    soinCover.style.backgroundSize = "cover";
+    soinCover.style.backgroundPosition = "center";
+    delete soinCover.dataset.bg;
+  }
+  const peek = clones[clones.length - 1].cloneNode(true) as HTMLElement;
+  peek.setAttribute("aria-hidden", "true");
+  const real = [front, under, behind, ...clones];
+  const seq = [peek, ...real];
   const n = seq.length;
-  seq.forEach((card, i) => {
+  real.forEach((card, i) => {
     const name = card.dataset.case ?? CARD_CASE[(card.dataset.name ?? "").replace("Stack card / ", "")];
     const counter = q(card, '[data-name="Counter"]');
-    if (counter) counter.textContent = `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+    if (counter) counter.textContent = `${String(i + 1).padStart(2, "0")} / ${String(real.length).padStart(2, "0")}`;
     const btn = q(card, '[data-name^="Button"]');
     if (btn && name) {
       delete btn.dataset.href;
