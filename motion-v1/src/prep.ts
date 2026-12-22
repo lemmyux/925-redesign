@@ -7,6 +7,8 @@ import navWork from "./figma/dd-work.html?raw";
 import navAbout from "./figma/dd-about.html?raw";
 
 import { lucideIcons } from "./icons";
+import { SERVICES, createImageSwapper } from "./interactions";
+import { reserveHeight, smoothTo } from "./scroll";
 import navHtml from "./figma/nav.html?raw";
 import FAQ_ANSWERS from "./faq-answers.json";
 
@@ -191,7 +193,7 @@ function services(page: HTMLElement) {
   frame.append(img);
 }
 
-/** How we work: the owl logo hops across the five step titles. */
+/** How we work: the owl logo hops across the step titles. */
 function howWeWork(page: HTMLElement) {
   const timeline = q(page, '[data-name="Timeline"]');
   if (!timeline) return;
@@ -201,6 +203,72 @@ function howWeWork(page: HTMLElement) {
   hop.dataset.name = "Jumping O";
   hop.innerHTML = `<div class="hop-y"><img alt="" class="hop-ball" src="${A}/bc59f.svg"></div>`;
   timeline.append(hop);
+  // The hop path is measured from the step titles, so it follows however many steps Figma has.
+  requestAnimationFrame(() => hopPath(timeline, hop));
+}
+
+function hopPath(timeline: HTMLElement, hop: HTMLElement) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = timeline.getBoundingClientRect();
+  const zoom = timeline.offsetWidth ? box.width / timeline.offsetWidth : 1;
+  const spots = qa(timeline, ':scope > [data-name="Step title"]').map((t) => {
+    const r = t.getBoundingClientRect();
+    return { x: (r.left - box.left + r.width / 2) / zoom - 12, y: (r.top - box.top) / zoom - 40 };
+  });
+  const n = spots.length;
+  if (n < 2) return;
+  const yEl = q(hop, ".hop-y");
+  const ball = q(hop, ".hop-ball");
+  if (!yEl || !ball) return;
+  const X: Keyframe[] = [];
+  const Y: Keyframe[] = [];
+  const S: Keyframe[] = [];
+  const up = "cubic-bezier(.3,.8,.5,1)";
+  const down = "cubic-bezier(.5,0,.7,.2)";
+  for (let k = 0; k < n; k++) {
+    const a = k / n;
+    const d = 1 / n;
+    const here = spots[k];
+    if (k < n - 1) {
+      const next = spots[k + 1];
+      const apex = Math.min(here.y, next.y) - 120;
+      X.push({ offset: a, transform: `translateX(${here.x}px)` }, { offset: a + 0.3 * d, transform: `translateX(${here.x}px)` });
+      Y.push(
+        { offset: a, transform: `translateY(${here.y}px)` },
+        { offset: a + 0.3 * d, transform: `translateY(${here.y}px)`, easing: up },
+        { offset: a + 0.65 * d, transform: `translateY(${apex}px)`, easing: down },
+      );
+      S.push({ offset: a, transform: "scale(1.15,.85)", opacity: 1 }, { offset: a + 0.12 * d, transform: "scale(1)", opacity: 1 });
+    } else {
+      const first = spots[0];
+      X.push(
+        { offset: a, transform: `translateX(${here.x}px)` },
+        { offset: a + 0.55 * d, transform: `translateX(${here.x}px)` },
+        { offset: a + 0.56 * d, transform: `translateX(${first.x}px)` },
+        { offset: 1, transform: `translateX(${first.x}px)` },
+      );
+      Y.push(
+        { offset: a, transform: `translateY(${here.y}px)` },
+        { offset: a + 0.55 * d, transform: `translateY(${here.y}px)` },
+        { offset: a + 0.56 * d, transform: `translateY(${first.y - 120}px)`, easing: down },
+        { offset: 1, transform: `translateY(${first.y}px)` },
+      );
+      S.push(
+        { offset: a, transform: "scale(1.15,.85)", opacity: 1 },
+        { offset: a + 0.12 * d, transform: "scale(1)", opacity: 1 },
+        { offset: a + 0.4 * d, transform: "scale(1)", opacity: 1 },
+        { offset: a + 0.55 * d, transform: "scale(.4)", opacity: 0 },
+        { offset: a + 0.56 * d, transform: "scale(.4)", opacity: 0 },
+        { offset: a + 0.7 * d, transform: "scale(1)", opacity: 1 },
+        { offset: 1, transform: "scale(1.15,.85)", opacity: 1 },
+      );
+    }
+  }
+  const timing = { duration: n * 1200, iterations: Infinity };
+  [hop, yEl, ball].forEach((el) => (el.style.animation = "none"));
+  hop.animate(X, timing);
+  yEl.animate(Y, timing);
+  ball.animate(S, timing);
 }
 
 /** Award: each image + caption + year becomes one tile so they can slide in staggered. */
@@ -453,6 +521,7 @@ export function prepPage(page: HTMLElement) {
   lucideIcons(page);
   const bar = document.querySelector<HTMLElement>("header.site-nav");
   if (bar) lucideIcons(bar);
+  faqAccordion(page, "landing");
   wireNav("landing");
   return { heroCanvas };
 }
@@ -501,7 +570,7 @@ function bindLinks() {
     if (href.startsWith("#")) {
       const page = document.querySelector<HTMLElement>(".prototype-page");
       const target = page && (q(page, `:scope > [data-name^="${href.slice(1)}"]`) ?? q(page, `:scope > [data-name*="${href.slice(1)}"]`));
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      smoothTo(target);
       return;
     }
     location.href = href;
@@ -695,8 +764,34 @@ function otherServices(page: HTMLElement) {
   const names = qa(s, '[data-name="Service names"] > *');
   const detail = q(s, '[data-name="Active service detail"]');
   const initial = names.findIndex((n) => /252, 252, 252|fcfcfc/i.test(n.querySelector("p")?.style.color ?? ""));
+  // The picture, copy and tags follow the hovered service (its case study pictures).
+  const frame = detail && q(detail, '[data-name^="Image"]');
+  const src = bgUrl(frame ?? null);
+  if (frame && src) {
+    const img = document.createElement("img");
+    img.alt = "";
+    img.src = src;
+    img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;";
+    frame.style.position = frame.style.position || "relative";
+    frame.style.backgroundImage = "none";
+    frame.append(img);
+  }
+  const swap = createImageSwapper(frame ?? null);
+  const description = detail && q(detail, '[data-name="Description"]');
+  const tagEls = detail ? qa(detail, '[data-name="Tag"] > p') : [];
+  reserveHeight(description, SERVICES.map((sv) => sv.text));
+  const serviceOf = (row: HTMLElement) => {
+    const href = routeFor(row.dataset.name ?? row.textContent ?? "") ?? "";
+    return SERVICES.find((sv) => href.endsWith(sv.href));
+  };
   const set = (i: number) => {
     [numbers, names].forEach((list) => list.forEach((r, j) => r.classList.toggle("is-active", j === i)));
+    const sv = names[i] && serviceOf(names[i]);
+    if (sv) {
+      swap(sv.images[0]);
+      if (description) description.textContent = sv.text;
+      tagEls.forEach((t, k) => (t.textContent = sv.tags[k] ?? ""));
+    }
     if (detail) {
       detail.classList.remove("is-switching");
       void detail.offsetWidth;

@@ -247,7 +247,7 @@
 }
 
 .service-image-incoming {
-  animation: service-image-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: service-image-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes service-image-in {
@@ -683,7 +683,7 @@
   transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.services-interactive :is([data-name="Numbers"], [data-name="Service names"]) > * p {
+.services-interactive :is([data-name="Numbers"], [data-name="Service names"]) > * :is(p, h2, h3) {
   color: #6b6b69 !important;
   transition:
     color 0.2s ease,
@@ -691,11 +691,11 @@
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.services-interactive [data-name="Numbers"] > .is-active p {
+.services-interactive [data-name="Numbers"] > .is-active :is(p, h2, h3) {
   color: #e11438 !important;
 }
 
-.services-interactive [data-name="Service names"] > .is-active p {
+.services-interactive [data-name="Service names"] > .is-active :is(p, h2, h3) {
   color: #fcfcfc !important;
 }
 

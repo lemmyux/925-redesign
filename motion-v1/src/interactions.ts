@@ -1,4 +1,5 @@
 import { lucide } from "./icons";
+import { reserveHeight, smoothTo } from "./scroll";
 // Click behaviour for the static design markup, wired with event delegation so the
 // generated JSX stays untouched. Visual hover/press states live in index.css.
 
@@ -89,31 +90,62 @@ function scrollToSection(page: HTMLElement, label: string) {
   const section =
     page.querySelector<HTMLElement>(`:scope > [data-name^="${prefix}"]`) ??
     page.querySelector<HTMLElement>(`:scope > [data-name*="${prefix}"]`);
-  section?.scrollIntoView({ behavior: "smooth", block: "start" });
+  smoothTo(section);
   return Boolean(section);
 }
 
-// Service rows in design order: Websites, Application, Product redesign,
-// Founder Videos, Branding, Animation Videos (imagery from the Haptic reference page).
+// Service rows in design order. Each row shows the case study pictures from its own
+// service page (the "Case study" gallery strip in Figma), plus its own copy and tags.
 const A = `${import.meta.env.BASE_URL}assets`;
-const SERVICE_IMAGES: string[] = [
-  `${A}/services/websites.jpg`,
-  `${A}/services/application.jpg`,
-  `${A}/46734.png`,
-  `${A}/services/founder-videos.jpg`,
-  `${A}/services/branding.jpg`,
-  `${A}/services/animation-videos.jpg`,
+type Service = { images: string[]; text: string; tags: string[]; href: string };
+export const SERVICES: Service[] = [
+  {
+    images: [`${A}/fig/36eb4d427c7378a0c8e47da9eddc30429515ca8e.jpg`, `${A}/fig/ec4a1aa6147e4b7a4097da69bf6a6dd668c98c82.jpg`, `${A}/fig/3872cf32968a252320e10be0f6e3691e8782d9f2.jpg`],
+    text: "For startups whose buyers ask ChatGPT before they visit a site. Outcome: a Framer or Webflow site AI engines can read and cite, designed to turn visitors into calls.",
+    tags: ["BUILT TO BE CITED", "DESIGNED TO CONVERT", "FRAMER & WEBFLOW"],
+    href: "services/agentic-websites/",
+  },
+  {
+    images: [`${A}/fig/d7cd75fac9192e7e5f674dae0edb09ca1c84a37c.jpg`, `${A}/fig/161c12ddcb65abb711202586c7f4f38c4d8a8f6c.jpg`, `${A}/fig/233d2a9f5c4821bb708d90f041d233fb64843925.jpg`],
+    text: "For founders validating a new product. Outcome: an MVP designed, tested and ready to launch fast, with room to grow after day one.",
+    tags: ["BUILD LEAN", "BUILT FOR NOW AND NEXT", "FASTER TO MARKET"],
+    href: "services/mvp-design/",
+  },
+  {
+    images: [`${A}/fig/e7a0bcdaac9d78fed30e7940c4fe32c41318bb40.jpg`, `${A}/fig/8c18957ef17e60ca7be4a3167fe0925766cc9601.jpg`, `${A}/fig/161c12ddcb65abb711202586c7f4f38c4d8a8f6c.jpg`],
+    text: "For startups adding AI to a product people already use. Outcome: AI features users trust, act on and leave running, designed inside your design system.",
+    tags: ["JOBS TO BE DONE", "USER FLOWS", "AI INTERFACES"],
+    href: "services/ai-product-design/",
+  },
+  {
+    images: [`${A}/fig/a5f58ae87125de84a272cabd8c523d024591c043.jpg`, `${A}/fig/3872cf32968a252320e10be0f6e3691e8782d9f2.jpg`, `${A}/fig/ec4a1aa6147e4b7a4097da69bf6a6dd668c98c82.jpg`],
+    text: "For founders whose product is hard to explain on a landing page. Outcome: a short film that tells your story, cut for every channel you use.",
+    tags: ["STORY AND SCRIPT", "FILMING AND EDIT", "CUTS FOR EVERY CHANNEL"],
+    href: "services/founder-videos/",
+  },
+  {
+    images: [`${A}/fig/b3f7666f1d998d7a7220c3e2d854f814d014b66a.jpg`, `${A}/fig/0142b9a90120b97d5d3a8fc9609e66d961f127c2.jpg`, `${A}/fig/3872cf32968a252320e10be0f6e3691e8782d9f2.jpg`],
+    text: "For AI startups that refuse to look like every other demo. Outcome: positioning, a visual identity and guidelines your team can use everywhere.",
+    tags: ["POSITIONING", "VISUAL IDENTITY", "BRAND GUIDELINES"],
+    href: "services/branding/",
+  },
+  {
+    images: [`${A}/fig/b42234e4e4daaf5cf3ca35acd326865279ea5dbd.jpg`, `${A}/fig/4560c9c4ac666a9fcf0f4757bc4abb810bdc7aa4.jpg`, `${A}/fig/161c12ddcb65abb711202586c7f4f38c4d8a8f6c.jpg`],
+    text: "For teams that need the live product to match the design. Outcome: tested web and mobile builds that ship the design the way it was meant.",
+    tags: ["DESIGN-TRUE BUILDS", "WEB AND MOBILE", "TESTED RELEASES"],
+    href: "services/engineering/",
+  },
 ];
 
 /** Crossfade the service image by stacking the incoming frame over the current one. */
-function createImageSwapper(frame: HTMLElement | null) {
+export function createImageSwapper(frame: HTMLElement | null) {
   const base = frame?.querySelector<HTMLImageElement>("img");
   if (!frame || !base) return () => {};
-  // The active row's picture is the one in the Figma design.
-  SERVICE_IMAGES[2] = base.getAttribute("src") ?? SERVICE_IMAGES[2];
-  SERVICE_IMAGES.forEach((src) => {
-    new Image().src = src; // preload so switching never flashes
-  });
+  SERVICES.forEach((service) =>
+    service.images.forEach((src) => {
+      new Image().src = src; // preload so switching never flashes
+    }),
+  );
 
   return (src: string) => {
     if (base.getAttribute("src") === src) return;
@@ -142,15 +174,25 @@ function setupServices(page: HTMLElement, signal: AbortSignal) {
     section.querySelector<HTMLElement>('[data-name="Image · Product redesign"]'),
   );
   let active = -1;
+  let shot = 0;
   let pointerInList = false;
+  // Copy and tags of the active row.
+  const description = detail?.querySelector<HTMLElement>('[data-name="Description"]');
+  const tagEls = [...(detail?.querySelectorAll<HTMLElement>('[data-name="Tag"] > p') ?? [])];
+  reserveHeight(description, SERVICES.map((sv) => sv.text));
 
   const setActive = (index: number) => {
     if (index === active) return;
     active = index;
+    shot = 0;
     [numbers, names].forEach((list) =>
       list.forEach((row, rowIndex) => row.classList.toggle("is-active", rowIndex === index)),
     );
-    swapImage(SERVICE_IMAGES[index]);
+    const service = SERVICES[index];
+    if (!service) return;
+    swapImage(service.images[0]);
+    if (description) description.textContent = service.text;
+    tagEls.forEach((tag, i) => (tag.textContent = service.tags[i] ?? ""));
     if (detail) {
       detail.classList.remove("is-switching");
       void detail.offsetWidth; // restart the switch animation
@@ -193,6 +235,14 @@ function setupServices(page: HTMLElement, signal: AbortSignal) {
     });
     setActive(closest);
   };
+  // The active service steps through its case study pictures while the section is on screen.
+  const cycle = window.setInterval(() => {
+    const service = SERVICES[active];
+    if (!inView || !service || document.hidden) return;
+    shot = (shot + 1) % service.images.length;
+    swapImage(service.images[shot]);
+  }, 2600);
+  signal.addEventListener("abort", () => window.clearInterval(cycle));
   const viewObserver = new IntersectionObserver(([entry]) => (inView = entry.isIntersecting));
   viewObserver.observe(section);
   signal.addEventListener("abort", () => viewObserver.disconnect());

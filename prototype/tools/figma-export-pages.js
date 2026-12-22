@@ -103,7 +103,10 @@ if (n.layoutWrap === 'WRAP' && n.counterAxisSpacing) s += row ? `row-gap:${r2(n.
 if (n.itemReverseZIndex) {}
 return s + pad(n);
 }
-function pad(n){ const p=[n.paddingTop,n.paddingRight,n.paddingBottom,n.paddingLeft].map(v=>r2(v||0)); return p.some(v=>v) ? `padding:${p.map(v=>v+'px').join(' ')};` : ''; }
+function pad(n){ const p=[n.paddingTop,n.paddingRight,n.paddingBottom,n.paddingLeft].map(v=>v||0);
+// Figma "strokes included in layout" adds the stroke to the frame size; strokes are drawn as box-shadow here, so add them to the padding.
+if (n.strokesIncludedInLayout && Array.isArray(n.strokes) && n.strokes.some(x=>x.visible!==false)) { const w = typeof n.strokeTopWeight==='number' ? [n.strokeTopWeight,n.strokeRightWeight,n.strokeBottomWeight,n.strokeLeftWeight] : [n.strokeWeight,n.strokeWeight,n.strokeWeight,n.strokeWeight]; for (let i=0;i<4;i++) p[i]+= (typeof w[i]==='number'?w[i]:0); }
+for (let i=0;i<4;i++) p[i]=r2(p[i]); return p.some(v=>v) ? `padding:${p.map(v=>v+'px').join(' ')};` : ''; }
 function textTag(n, depth){ const fs = typeof n.fontSize === 'number' ? n.fontSize : 16; if (fs >= 56) return 'h2'; if (fs >= 32) return 'h3'; return 'p'; }
 function textHtml(n, parent, ctxAbs){
 const segs = n.getStyledTextSegments(['fontName','fontSize','fills','letterSpacing','lineHeight','textCase','textDecoration','fontWeight']);

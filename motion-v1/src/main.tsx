@@ -1,7 +1,20 @@
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import landing from "./figma/landing.html?raw";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import "./index.css";
+
+// Inertia smooth scrolling on every page (off for people who ask for reduced motion).
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
+  (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+  const raf = (time: number) => {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  };
+  requestAnimationFrame(raf);
+}
 
 // One build serves every page: /v1/ is the landing page, /v1/<route>/ loads the matching
 // Figma export from src/figma/pages (e.g. /v1/services/branding/ -> services-branding.html).
