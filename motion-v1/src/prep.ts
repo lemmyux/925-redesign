@@ -736,7 +736,7 @@ function faqAccordion(page: HTMLElement, kind: string) {
       open = true;
     }
     if (!ans) {
-      const question = (q(item, '[data-name="Question"]')?.textContent ?? "").trim();
+      const question = (q(item, '[data-name="Question"]') ?? q(item, ':scope > [data-name="Row"] > p'))?.textContent?.trim() ?? "";
       const text = answers[question];
       if (!text) return; // no copy for this one: it stays a closed row, as in Figma
       if (template) {
