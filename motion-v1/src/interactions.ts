@@ -65,6 +65,7 @@ const SCROLL_TARGETS: Record<string, string> = {
   blogs: "Blog",
   "about us": "About",
   "book a call": "Let's Talk",
+  "book a session": "Let's Talk",
   "start a project": "Let's Talk",
   "start a conversation": "Let's Talk",
   "let's talk": "Let's Talk",
@@ -137,12 +138,22 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** The landing page shows its own pictures per service (client feedback, 22 Dec): one row per service above. */
+const LANDING_SHOTS: string[][] = [
+  [`${A}/home/svc-glass.jpg`, `${A}/home/svc-mara-red.jpg`, `${A}/home/svc-grass.jpg`],
+  [`${A}/home/svc-scope-hands.jpg`, `${A}/home/svc-clona-yellow.jpg`, `${A}/home/svc-soin-orange.jpg`],
+  [`${A}/home/svc-statue.jpg`, `${A}/home/svc-mara-sofa.jpg`, `${A}/home/svc-soin-hands.jpg`],
+  [`${A}/home/svc-suit.jpg`, `${A}/home/svc-bench.jpg`, `${A}/home/svc-grass.jpg`],
+  [`${A}/home/svc-scopelap.jpg`, `${A}/home/svc-yellow.jpg`, `${A}/home/svc-tenset-gold.jpg`],
+  [`${A}/home/svc-tabwood.jpg`, `${A}/home/svc-soin-orange.jpg`, `${A}/home/svc-mara-red.jpg`],
+];
+
 /** Crossfade the service image by stacking the incoming frame over the current one. */
-export function createImageSwapper(frame: HTMLElement | null) {
+export function createImageSwapper(frame: HTMLElement | null, shots: string[][] = SERVICES.map((s) => s.images)) {
   const base = frame?.querySelector<HTMLImageElement>("img");
   if (!frame || !base) return () => {};
-  SERVICES.forEach((service) =>
-    service.images.forEach((src) => {
+  shots.forEach((images) =>
+    images.forEach((src) => {
       new Image().src = src; // preload so switching never flashes
     }),
   );
@@ -170,8 +181,10 @@ function setupServices(page: HTMLElement, signal: AbortSignal) {
   const numbers = [...section.querySelectorAll<HTMLElement>('[data-name="Numbers"] > *')];
   const names = [...section.querySelectorAll<HTMLElement>('[data-name="Service names"] > *')];
   const detail = section.querySelector<HTMLElement>('[data-name="Active service detail"]');
+  const shots = page.dataset.page === "landing" ? LANDING_SHOTS : SERVICES.map((s) => s.images);
   const swapImage = createImageSwapper(
     section.querySelector<HTMLElement>('[data-name="Image · Product redesign"]'),
+    shots,
   );
   let active = -1;
   let shot = 0;
@@ -190,7 +203,7 @@ function setupServices(page: HTMLElement, signal: AbortSignal) {
     );
     const service = SERVICES[index];
     if (!service) return;
-    swapImage(service.images[0]);
+    swapImage(shots[index][0]);
     if (description) description.textContent = service.text;
     tagEls.forEach((tag, i) => (tag.textContent = service.tags[i] ?? ""));
     if (detail) {
@@ -239,8 +252,8 @@ function setupServices(page: HTMLElement, signal: AbortSignal) {
   const cycle = window.setInterval(() => {
     const service = SERVICES[active];
     if (!inView || !service || document.hidden) return;
-    shot = (shot + 1) % service.images.length;
-    swapImage(service.images[shot]);
+    shot = (shot + 1) % shots[active].length;
+    swapImage(shots[active][shot]);
   }, 2600);
   signal.addEventListener("abort", () => window.clearInterval(cycle));
   const viewObserver = new IntersectionObserver(([entry]) => (inView = entry.isIntersecting));
@@ -381,8 +394,8 @@ function setupFaq(page: HTMLElement, signal: AbortSignal) {
 function setupPricingSwitch(page: HTMLElement, signal: AbortSignal) {
   const option = page.querySelector<HTMLElement>('[data-name="Add development"]');
   const card = option?.closest<HTMLElement>('[data-name="Card / Websites"]');
-  const price = card?.querySelector<HTMLElement>('[data-name="Price"] > p:first-child');
-  const caption = card?.querySelector<HTMLElement>('[data-name="Price"] > p:nth-child(2)');
+  const price = card?.querySelector<HTMLElement>('[data-name="Price"] > :first-child');
+  const caption = card?.querySelector<HTMLElement>('[data-name="Price"] > :nth-child(2)');
   if (!option || !price || !caption) return;
   const base = { price: price.textContent ?? "", caption: caption.textContent ?? "" };
   const toggle = option.querySelector<HTMLElement>('[data-name^="Switch"]');

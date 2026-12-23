@@ -18,6 +18,8 @@ const A = `${import.meta.env.BASE_URL}assets`;
 const q = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
 const qa = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) => [...root.querySelectorAll<T>(sel)];
 const section = (page: HTMLElement, prefix: string) => q(page, `:scope > [data-name^="${prefix}"]`);
+/** The page scale set in index.html: the 1440 artboard zooms to fit the window. */
+const pageScale = () => Number(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1;
 const bgUrl = (el: HTMLElement | null) => (el ? (el.style.backgroundImage.match(/url\("?([^")]+)"?\)/) || [])[1] : undefined);
 
 /** Hero: WebGL liquid texture under the copy (the React canvas mounts into .liquid-mount). */
@@ -122,7 +124,7 @@ function showreel(page: HTMLElement) {
   img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;pointer-events:none;";
   player.style.backgroundImage = "none";
   player.prepend(img);
-  let active = 3;
+  let active = 0;
   const set = (i: number) => {
     active = (i + frames.length) % frames.length;
     thumbs.forEach((t, j) => {
@@ -169,11 +171,11 @@ function caseStudy(page: HTMLElement) {
   if (pill) {
     pill.classList.add("pill-flip");
     pill.style.background = "none";
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 1; i <= 6; i++) {
       const img = document.createElement("img");
       img.className = `pill-img${i === 1 ? " is-on" : ""}`;
       img.alt = "";
-      img.src = `${A}/pill-${i}.jpg`;
+      img.src = `${A}/home/pill-${i}.jpg`;
       pill.append(img);
     }
   }
@@ -325,31 +327,22 @@ const POSES: Pose[] = [
 ];
 const STEP_PX = 640; // scroll distance per card change
 
-/** The other case studies, cloned from the front Figma card so every project is in the deck. */
-const MORE_CASES = [
-  { name: "VitaShield", title: "How we helped VitaShield explain blockchain trust in one scroll, with a website, pitch deck and illustrations", year: "2026", services: "Web design  ·  Pitch deck  ·  Illustration", cover: `${A}/fig/dk-vitashield.jpg` },
-  { name: "Scope", title: "How we helped Jack Duval redesign Scope, his terminal for trading Pump.fun launches, in one month and 60+ commits", year: "2026", services: "Product design  ·  Brand  ·  Prototype", cover: `${A}/fig/cover-scope.jpg` },
-  { name: "Clona", title: "How we helped Clona design perps and copy trading on Hyperliquid, across web and mobile in 60+ screens", year: "", services: "Product design  ·  Web & mobile", cover: `${A}/fig/cover-clona.jpg` },
-  { name: "MARA", title: "How we helped MARA design the AI products behind 85,000+ hotel review replies a month, for a $2M ARR platform", year: "2026", services: "AI product design  ·  Website  ·  Films", cover: `${A}/fig/dk-mara.jpg` },
-  { name: "Offa", title: "How we helped Offa design a real estate marketplace for 114,000 wholesalers and buyers, on 500,000+ properties", year: "", services: "Product design  ·  Web & mobile  ·  MVP", cover: `${A}/fig/cover-offa.jpg` },
-  { name: "Tenset", title: "How we helped Tenset present its merger with Redacted and keep 70+ social posts on brand", year: "2025", services: "Pitch decks  ·  Social media", cover: `${A}/fig/cover-tenset.jpg` },
+/** Featured projects, in the client's order (Loom feedback, 22 Dec). Five only: the rest live in the nav. */
+const FEATURED = [
+  { name: "Arentha", title: "How we helped Arentha launch an AI platform with a website live in two weeks", year: "2026", services: "Web design  ·  Webflow", cover: "deck-arentha" },
+  { name: "MARA", title: "How we helped MARA answer 85K+ hotel reviews a month with AI", year: "2026", services: "Product design  ·  UX/UI  ·  Web design", cover: "deck-mara" },
+  { name: "Scope", title: "How we helped Jack Duval redesign Scope, his terminal for trading Pump.fun launches", year: "2026", services: "Product design  ·  UX/UI  ·  Brand", cover: "deck-scope" },
+  { name: "SOIN", title: "How we helped SOIN Global bring AI intelligence to the Web3 creator economy", year: "2025", services: "Product design  ·  Web design  ·  Pitch deck", cover: "deck-soin" },
+  { name: "Ayurveda Sofia", title: "How we helped Ayurveda Sofia Clinic lift booking conversions by 66% in three months", year: "2026", services: "App design  ·  Web design", cover: "deck-ayurveda" },
 ];
-const CARD_CASE: Record<string, string> = { "SOIN Global": "SOIN", "Ayurveda Sofia Clinic": "Ayurveda Sofia", Arentha: "Arentha" };
 
 function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
-  // Figma draws the front card last: order the cards front, behind, under.
-  const byWidth = [...cards].sort((a, b) => b.offsetWidth - a.offsetWidth);
+  // Every project is a copy of the widest (front) Figma card with its own copy and cover.
   const height = group.offsetHeight || 664;
-  byWidth.forEach((card) => {
-    const w = card.offsetWidth;
-    card.dataset.zoom = String(1140 / w);
-  });
-  const [front, behind, under] = byWidth;
-  // Every other case study is a copy of the front card with its own copy and cover.
-  const clones = MORE_CASES.map((c) => {
-    const card = front.cloneNode(true) as HTMLElement;
+  const template = [...cards].sort((a, b) => b.offsetWidth - a.offsetWidth)[0];
+  const real = FEATURED.map((c, i) => {
+    const card = template.cloneNode(true) as HTMLElement;
     card.dataset.name = `Stack card / ${c.name}`;
-    card.dataset.case = c.name;
     const set = (sel: string, v: string) => {
       const el = q(card, sel);
       if (el) el.textContent = v;
@@ -357,39 +350,22 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
     set('[data-name="Name"]', c.title);
     set('[data-name="Year"]', c.year);
     set('[data-name="Services"]', c.services);
+    set('[data-name="Counter"]', `${String(i + 1).padStart(2, "0")} / ${String(FEATURED.length).padStart(2, "0")}`);
     const cover = q(card, '[data-name="Cover"]');
-    if (cover) {
-      cover.style.backgroundImage = `url(${c.cover})`;
-      cover.style.backgroundSize = "cover";
-      cover.style.backgroundPosition = "center";
-      delete cover.dataset.bg;
-    }
+    if (cover) cover.style.backgroundImage = `url(${A}/home/${c.cover}.jpg)`;
+    link(cover, CASE_ROUTES[c.name]);
+    link(q(card, '[data-name^="Button"]'), CASE_ROUTES[c.name]);
     return card;
   });
-  // SOIN (drawn peeking above in Figma) joins the rotation after the under card; a copy of the
-  // last case study takes its place peeking above at rest, like the Figma pose.
-  const soinCover = q(behind, '[data-name="Cover"]');
-  if (soinCover) {
-    soinCover.style.backgroundImage = `url(${A}/fig/dk-soin.jpg)`;
-    soinCover.style.backgroundSize = "cover";
-    soinCover.style.backgroundPosition = "center";
-    delete soinCover.dataset.bg;
-  }
-  const peek = clones[clones.length - 1].cloneNode(true) as HTMLElement;
+  // At rest one more card peeks out above the front one, as in Figma. It never comes to the front.
+  const peek = real[3].cloneNode(true) as HTMLElement;
   peek.setAttribute("aria-hidden", "true");
-  const real = [front, under, behind, ...clones];
+  peek.querySelectorAll<HTMLElement>("[data-href]").forEach((el) => {
+    delete el.dataset.href;
+    el.tabIndex = -1;
+  });
   const seq = [peek, ...real];
   const n = seq.length;
-  real.forEach((card, i) => {
-    const name = card.dataset.case ?? CARD_CASE[(card.dataset.name ?? "").replace("Stack card / ", "")];
-    const counter = q(card, '[data-name="Counter"]');
-    if (counter) counter.textContent = `${String(i + 1).padStart(2, "0")} / ${String(real.length).padStart(2, "0")}`;
-    const btn = q(card, '[data-name^="Button"]');
-    if (btn && name) {
-      delete btn.dataset.href;
-      link(btn, CASE_ROUTES[name]);
-    }
-  });
   const extra = STEP_PX * (n - 2);
   // The group is a flex item of the section: the pin takes its place and is taller by the
   // scroll length, so the "Our work" headline below simply moves down.
@@ -399,11 +375,10 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   const deck = document.createElement("div");
   deck.className = "case-deck";
   deck.dataset.name = "Stack";
-  deck.style.cssText = `position:sticky;top:max(96px, calc(50vh - ${height / 2}px));width:1140px;height:${height}px;`;
+  deck.style.cssText = `position:sticky;top:max(96px, calc(var(--vh) / 2 - ${height / 2}px));width:1140px;height:${height}px;`;
   seq.forEach((card) => {
     card.classList.add("deck-card");
     card.style.left = card.style.top = "0px";
-    card.style.zoom = card.dataset.zoom ?? "1";
     deck.append(card);
   });
   pin.append(deck);
@@ -417,8 +392,10 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   let frame = 0;
   const update = () => {
     frame = 0;
-    const stickTop = Math.max(96, window.innerHeight / 2 - height / 2);
-    const scrolled = stickTop - pin.getBoundingClientRect().top;
+    // Rects are in screen pixels, the deck in artboard pixels: --z is the page scale between them.
+    const scale = pageScale();
+    const stickTop = Math.max(96, window.innerHeight / scale / 2 - height / 2);
+    const scrolled = stickTop - pin.getBoundingClientRect().top / scale;
     const raw = Math.min(n - 2, Math.max(0, scrolled / STEP_PX));
     const step = Math.floor(raw);
     const p = 1 + step + ease(raw - step); // index of the card at the front
@@ -449,7 +426,7 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
         z = 0;
         op = clamp(2 + d);
       }
-      card.style.transform = `translate3d(0, ${(y / Number(card.dataset.zoom || 1)).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      card.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
       card.style.setProperty("--dim", dim.toFixed(3));
       card.style.zIndex = String(Math.round(z * 10));
       card.style.opacity = op.toFixed(3);
@@ -485,6 +462,17 @@ function marquee(row: HTMLElement, gap: number, duration: number) {
     x: (k.style.position === "absolute" ? parseFloat(k.style.left) || 0 : k.offsetLeft) - left,
     y: k.style.position === "absolute" ? parseFloat(k.style.top) || 0 : k.offsetTop,
   }));
+  // Wide screens need more than one set per half, or the end of the loop would show as a gap.
+  const sets = Math.ceil(2600 / width);
+  for (let n = 1; n < sets; n++) {
+    kids.slice(0, spots.length).forEach((k, i) => {
+      const copy = k.cloneNode(true) as HTMLElement;
+      copy.setAttribute("aria-hidden", "true");
+      kids.push(copy);
+      spots.push({ x: spots[i].x + width * n, y: spots[i].y });
+    });
+  }
+  g1.style.width = `${width * sets}px`;
   kids.forEach((k, i) => {
     const { x, y } = spots[i];
     k.style.position = "absolute";
@@ -496,7 +484,7 @@ function marquee(row: HTMLElement, gap: number, duration: number) {
   g2.setAttribute("aria-hidden", "true");
   const track = document.createElement("div");
   track.className = "marquee-track";
-  track.style.cssText = `display:flex;width:max-content;--marquee-duration:${duration}s;`;
+  track.style.cssText = `display:flex;width:max-content;--marquee-duration:${duration * sets}s;`;
   track.append(g1, g2);
   row.classList.add("marquee", "loop-row");
   row.style.display = "block";
@@ -544,9 +532,9 @@ function testimonials(page: HTMLElement) {
     if (n) n.textContent = String(i + 1).padStart(2, "0");
     card.classList.add("t-card");
   });
-  // Full bleed: the loop runs from edge to edge of the 1440 page.
-  row.style.width = "1440px";
-  row.style.marginLeft = "-150px";
+  // Full bleed: the loop runs from edge to edge of the page, however wide the window is.
+  row.style.width = "var(--w)";
+  row.style.marginLeft = "calc(-150px - var(--side))";
   row.style.paddingLeft = "150px";
   marquee(row, 24, cards.length * 7);
   const track = q(row, ".marquee-track");
@@ -600,6 +588,7 @@ export function prepPage(page: HTMLElement) {
   const bar = document.querySelector<HTMLElement>("header.site-nav");
   if (bar) lucideIcons(bar);
   faqAccordion(page, "landing");
+  landingLinks(page);
   wireNav("landing");
   lazyImages(page);
   return { heroCanvas };
@@ -652,7 +641,8 @@ function bindLinks() {
       smoothTo(target);
       return;
     }
-    location.href = href;
+    if (/^https?:/.test(href)) window.open(href, "_blank", "noopener");
+    else location.href = href;
   };
   document.addEventListener("click", go, true);
   document.addEventListener("keydown", go, true);
@@ -724,6 +714,51 @@ export function wireNav(current: string) {
       } as Record<string, string>)[name];
     if (href && el.children.length) link(el, href);
   });
+}
+
+const LIVE = "https://www.925studios.co/";
+/** Landing page links: success stories, industries, articles, socials and the legal pages. */
+function landingLinks(page: HTMLElement) {
+  const about = section(page, "About");
+  if (about) {
+    ["Ayurveda Sofia", "Offa", "MARA"].forEach((name, i) => link(qa(about, '[data-name^="Stat /"]')[i], CASE_ROUTES[name]));
+  }
+  const rows = qa(page, ':scope > [data-name^="Blog · V2"] [data-name="Article row"]');
+  ["fintech", "ai-products", "real-estate", "web3"].forEach((slug, i) => link(rows[i], `${BASE}industries/${slug}/`));
+
+  const blog = section(page, "Blog · V3");
+  if (blog) {
+    link(q(blog, '[data-name="Header"] [data-name="Button"]'), LIVE + "blog");
+    const posts = ["ai-product-design-from-4000", "best-boutique-design-studios", "agentic-ux-design-studios", "website-design-vs-development"];
+    qa(blog, '[data-name="Article card"]').forEach((card, i) => link(card, posts[i] && `${LIVE}blog/${posts[i]}`));
+  }
+  const labels: Record<string, string> = {
+    Instagram: "https://www.instagram.com/9two5studios",
+    Behance: "https://www.behance.net/mohammadyusuf18",
+    "Twitter / X": "https://twitter.com/925studios",
+    "alan@925studios.co": "mailto:alan@925studios.co",
+    Home: "#Hero",
+    Services: BASE + "services/",
+    "About us": BASE + "about/",
+    Pricing: "#V7",
+    Blogs: "#Blog · V3",
+    "Our work": "#Case study",
+    "Privacy Policy": LIVE + "legal/privacy-policy",
+    "Terms of Service": LIVE + "legal/terms-of-service",
+    Contact: "#Let's Talk",
+  };
+  qa(page, '[data-name="Social"] > p, [data-name^="Column ·"] > p').forEach((el) => link(el, labels[(el.textContent ?? "").trim()]));
+
+  // "Case studies": opens the Our work menu, which lists every project.
+  const all = q(page, '[data-name="Count link"]');
+  const work = document.querySelector<HTMLElement>('header.site-nav [data-name="Our work"]');
+  if (all && work) {
+    all.style.cursor = "pointer";
+    all.addEventListener("click", (e) => {
+      e.stopPropagation();
+      work.dispatchEvent(new MouseEvent("mouseenter"));
+    });
+  }
 }
 
 /** Case study detail pages, keyed by project name as it appears in Figma. */

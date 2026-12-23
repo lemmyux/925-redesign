@@ -7,6 +7,24 @@
     <link rel="icon" href="/v1/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600&family=Instrument+Sans:ital,wght@0,400;0,500;0,700;1,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script>
+      // Page scale: the 1440 artboard fits the window. On large screens it grows with the width, but never so
+      // much that the hero stops fitting the height; --w and --side hand the leftover width to the sections.
+      (function () {
+        var d = document.documentElement;
+        function fit() {
+          var w = d.clientWidth || innerWidth, h = innerHeight;
+          var z = w < 1440 ? w / 1440 : Math.max(1, Math.min(w / 1440, h / 760, 1.8));
+          d.style.setProperty('--z', z.toFixed(4));
+          d.style.setProperty('--w', (w / z).toFixed(2) + 'px');
+          d.style.setProperty('--side', Math.max(0, (w / z - 1440) / 2).toFixed(2) + 'px');
+          d.style.setProperty('--vh', (h / z).toFixed(2) + 'px');
+        }
+        fit();
+        addEventListener('resize', fit);
+        new ResizeObserver(fit).observe(d);
+      })();
+    </script>
   </head>
   <body>
     <!-- Preloader 4 (sticker trail, black), plays once before the landing page -->
@@ -85,17 +103,17 @@ const S = light ? B : A, OTHER = light ? A : B;
 // Only the stickers in Figma Screen A (2115:563), in its order, for both themes
 const ALL = ['eye','design-build-ship','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'];
 const pl = $('pl'), W = innerWidth, H = innerHeight;
-const k = Math.max(.5, Math.min(1, W / 1440));
+const k = Math.max(.5, Math.min(1.5, W / 1440));
 const mobile = W < 700;
 const imgs = {};
 const load = n => imgs[n] || (imgs[n] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = '/preloader/assets/stickers/' + n + '.svg'; }));
 ALL.forEach(load);
 
-// the snake, as in the David Denni folio clip: the head never stops. It flies at one steady speed and only
-// turns (with a capped turn rate, so curves are wide and the snake never folds back over itself). A new sticker
-// lands at the head every GAP pixels travelled, so the spacing stays even and the trail never bunches up.
-// Each sticker is only on screen once. With no cursor, a ghost cursor leads it across the screen.
-const SIZE = (mobile ? 84 : 118) * k, KEEP = ALL.length, GAP = SIZE * .58, SPEED = (mobile ? 760 : 1250) * k, TURN = mobile ? 4.2 : 3.4;
+// the snake, as in the David Denni folio clip: the head never stops. It runs an endless figure 8 at one steady
+// speed. A new sticker lands at the head every GAP pixels travelled, so the spacing stays even and the trail
+// never bunches up. Each sticker is only on screen once. Moving the cursor pulls the whole 8 gently towards it.
+const SIZE = (mobile ? 84 : 118) * k, KEEP = ALL.length, GAP = SIZE * .72, SPEED = (mobile ? 640 : 1150) * k;
+const RX = Math.min(W * (mobile ? .32 : .21), H * .42), RY = RX * (mobile ? .55 : .5);   // half width and half height of the 8
 // everything is drawn on one canvas from pre-rendered bitmaps, so a new sticker every tick costs nothing
 // (no new DOM nodes, no SVG re-rasterising) and the motion stays smooth at full frame rate
 const DPR = Math.min(2, devicePixelRatio || 1);
@@ -111,19 +129,10 @@ ALL.forEach(n => load(n).then(i => {
   sizes[n] = { w, h, bmp: c };
 }));
 const trail = [], dying = [];
-let done = false, gone = false, boost = 0, lastMove = -1e9, idx = 0, travel = 0, ang = -.35;
-let hx = W * (mobile ? .3 : .26), hy = H * .48;   // the head
-let gx = hx, gy = hy, tx = hx, ty = hy, wpT = 0;   // cursor (real or ghost) and the ghost's goal
+let done = false, gone = false, boost = 0, lastMove = -1e9, idx = 0, travel = 0, ang = 0;
+let u = 0, cx = W / 2, cy = H / 2, gx = cx, gy = cy;   // position along the 8, its centre, and the cursor
+let hx = cx, hy = cy;                                  // the head
 const rnd = (a, b) => a + Math.random() * (b - a);
-function goal(now) {
-  // a new point for the ghost cursor, well away from the head, so it darts across the middle in long curves
-  const mx = W * (mobile ? .18 : .16), my = H * .2;
-  for (let i = 0; i < 8; i++) {
-    tx = rnd(mx, W - mx); ty = rnd(my, H - my);
-    if (Math.hypot(tx - hx, ty - hy) > Math.min(W, H) * .45) break;
-  }
-  wpT = now + rnd(900, 1500);
-}
 function kill(s, now, delay = 0, dur = 90) { s.dieAt = now + delay; s.dieDur = dur; dying.push(s); }
 function stamp(x, y, now, dir) {
   let name, tries = 0;
@@ -156,24 +165,18 @@ const t0 = performance.now(); let last = t0;
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   const idle = now - lastMove > 900;
-  if (idle) { if (now > wpT || Math.hypot(tx - hx, ty - hy) < SIZE * 1.5) goal(now); gx = tx; gy = ty; }
-  // steady speed, never slowing down; it only turns towards the (real or ghost) cursor, at a capped rate.
-  // Near an edge it may turn harder so it stays on screen. Around a still cursor it simply circles.
-  // look ahead along the heading: if that point would leave the screen, swing back towards the middle first
-  const look = SPEED * .3, lx = hx + Math.cos(ang) * look, ly = hy + Math.sin(ang) * look, m = SIZE * .75;
-  const near = lx < m || lx > W - m || ly < m || ly > H - m;
-  const want = near ? Math.atan2(H / 2 - hy, W / 2 - hx) : Math.atan2(gy - hy, gx - hx);
-  const da = Math.atan2(Math.sin(want - ang), Math.cos(want - ang));
-  const cap = TURN * (near ? 2 : 1) * dt;
-  ang += Math.max(-cap, Math.min(cap, da));
-  const step = SPEED * dt, cx = Math.cos(ang), cy = Math.sin(ang);
-  // stamp every GAP pixels along the path (several per frame if a frame runs long), so spacing stays even
-  let left = step;
-  while (travel + left >= GAP) {
-    const go = GAP - travel; hx += cx * go; hy += cy * go; left -= go; travel = 0;
-    if (!done && now - t0 > 120) stamp(hx, hy, now, ang);
+  const ease = 1 - Math.exp(-dt * 3), pull = idle ? 0 : .3;
+  cx += (W / 2 + (gx - W / 2) * pull - cx) * ease;
+  cy += (H / 2 + (gy - H / 2) * pull - cy) * ease;
+  // walk the curve x = sin u, y = sin 2u in small steps; dividing by its slope keeps the speed steady
+  const step = SPEED * dt, bits = Math.max(1, Math.ceil(step / 6)), ds = step / bits;
+  for (let i = 0; i < bits; i++) {
+    const vx = RX * Math.cos(u), vy = -2 * RY * Math.cos(2 * u);
+    u += ds / Math.hypot(vx, vy); ang = Math.atan2(vy, vx);
+    hx = cx + RX * Math.sin(u); hy = cy - RY * Math.sin(2 * u);
+    travel += ds;
+    if (travel >= GAP) { travel -= GAP; if (!done && now - t0 > 120) stamp(hx, hy, now, ang); }
   }
-  hx += cx * left; hy += cy * left; travel += left;
   if (!idle) boost += step / 16000;   // moving the cursor speeds loading up
   // draw: dying copies underneath, then the trail oldest to newest so the head is on top
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height);
