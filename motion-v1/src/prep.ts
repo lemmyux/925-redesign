@@ -106,7 +106,54 @@ function nav(page: HTMLElement) {
   const onScroll = () => bar.classList.toggle("is-scrolled", window.scrollY > 40);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+  bar.append(burger(navEl));
   page.before(bar);
+}
+
+/** Tablet and phone menu: a button beside "Let's talk" that opens the links full screen. */
+function burger(navEl: HTMLElement) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "nav-burger";
+  button.setAttribute("aria-label", "Menu");
+  button.setAttribute("aria-expanded", "false");
+  button.innerHTML = "<span></span><span></span>";
+  const sheet = document.createElement("nav");
+  sheet.className = "nav-sheet";
+  const item = (label: string, href: string) => `<a href="${href}">${label}</a>`;
+  const cases = Object.entries(CASE_ROUTES).map(([name, href]) => item(name, href)).join("");
+  const services = ["Agentic websites", "MVP design", "AI product design", "Founder videos", "Branding", "Engineering"]
+    .map((name) => item(name, `${BASE}services/${name.toLowerCase().replace(/ /g, "-")}/`)).join("");
+  sheet.innerHTML =
+    item("Home", BASE) +
+    `<details><summary>Services</summary><div>${item("All services", BASE + "services/")}${services}</div></details>` +
+    `<details><summary>Our work</summary><div>${cases}</div></details>` +
+    item("Outcomes", BASE + "outcomes/") + item("Pricing", BASE + "#pricing") + item("About us", BASE + "about/");
+  const toggle = (open: boolean) => {
+    document.documentElement.classList.toggle("nav-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    const lenis = (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
+    if (open) lenis?.stop();
+    else lenis?.start();
+  };
+  button.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggle(!document.documentElement.classList.contains("nav-open"));
+  });
+  sheet.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest("a");
+    if (!a) return;
+    toggle(false);
+    const pricing = document.querySelector<HTMLElement>('.prototype-page[data-page="landing"] > [data-name^="V7"]');
+    if (a.textContent === "Pricing" && pricing) {
+      e.preventDefault();
+      smoothTo(pricing);
+    }
+  });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
+  window.addEventListener("resize", () => window.innerWidth >= 1200 && toggle(false));
+  navEl.querySelector('[data-name="Nav"]')?.append(button);
+  return sheet;
 }
 
 /** Show reel: the player cycles through the 8 thumbnails every second; arrows and thumbs pick a frame. */
@@ -200,6 +247,13 @@ function services(page: HTMLElement) {
 function howWeWork(page: HTMLElement) {
   const timeline = q(page, '[data-name="Timeline"]');
   if (!timeline) return;
+  // On small screens the steps become a list: chip, title, timing (see responsive.css).
+  const rank: Record<string, number> = { "Step title": 1, "Step time": 2 };
+  let step = -1;
+  ([...timeline.children] as HTMLElement[]).forEach((el) => {
+    if (el.dataset.name === "Stem") step += 1;
+    el.style.setProperty("--ord", String(step * 10 + (rank[el.dataset.name ?? ""] ?? 0)));
+  });
   const hop = document.createElement("div");
   hop.className = "hop-x";
   hop.setAttribute("aria-hidden", "true");
@@ -339,7 +393,8 @@ const FEATURED = [
 function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   // Every project is a copy of the widest (front) Figma card with its own copy and cover.
   const height = group.offsetHeight || 664;
-  const template = [...cards].sort((a, b) => b.offsetWidth - a.offsetWidth)[0];
+  const designed = (c: HTMLElement) => parseFloat(c.style.width) || c.offsetWidth; // small screens cap the rendered width
+  const template = [...cards].sort((a, b) => designed(b) - designed(a))[0];
   const real = FEATURED.map((c, i) => {
     const card = template.cloneNode(true) as HTMLElement;
     card.dataset.name = `Stack card / ${c.name}`;
@@ -375,7 +430,7 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   const deck = document.createElement("div");
   deck.className = "case-deck";
   deck.dataset.name = "Stack";
-  deck.style.cssText = `position:sticky;top:max(96px, calc(var(--vh) / 2 - ${height / 2}px));width:1140px;height:${height}px;`;
+  deck.style.cssText = `position:sticky;width:1140px;height:${height}px;`;
   seq.forEach((card) => {
     card.classList.add("deck-card");
     card.style.left = card.style.top = "0px";
@@ -393,8 +448,9 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   const update = () => {
     frame = 0;
     // Rects are in screen pixels, the deck in artboard pixels: --z is the page scale between them.
-    const scale = pageScale();
+    const scale = pageScale() * (Number(getComputedStyle(document.documentElement).getPropertyValue("--dz")) || 1);
     const stickTop = Math.max(96, window.innerHeight / scale / 2 - height / 2);
+    deck.style.top = `${stickTop}px`;
     const scrolled = stickTop - pin.getBoundingClientRect().top / scale;
     const raw = Math.min(n - 2, Math.max(0, scrolled / STEP_PX));
     const step = Math.floor(raw);
@@ -441,55 +497,55 @@ function buildDeck(s: HTMLElement, group: HTMLElement, cards: HTMLElement[]) {
   window.addEventListener("resize", request);
 }
 
-/** Infinite horizontal loop: the row is duplicated and slides left forever (pauses on hover). */
+/**
+ * Infinite horizontal loop: the row is duplicated and slides left forever. Each half holds enough sets
+ * to cover the widest screen. Rows stay in flow, so they follow the card sizes of every breakpoint.
+ */
 function marquee(row: HTMLElement, gap: number, duration: number) {
   const kids = [...row.children] as HTMLElement[];
   if (!kids.length) return;
-  const left = Math.min(...kids.map((k) => (k.style.position === "absolute" ? parseFloat(k.style.left) || 0 : k.offsetLeft)));
-  const right = Math.max(...kids.map((k) => (k.style.position === "absolute" ? (parseFloat(k.style.left) || 0) : k.offsetLeft) + k.offsetWidth));
-  const width = right - left + gap;
-  const makeGroup = () => {
-    const g = document.createElement("div");
-    g.className = "marquee-group";
-    g.style.cssText = `position:relative;flex-shrink:0;width:${width}px;height:${h}px;`;
-    return g;
-  };
-  const spots0 = kids.map((k) => (k.style.position === "absolute" ? parseFloat(k.style.top) || 0 : k.offsetTop) + k.offsetHeight);
-  const h = Math.max(row.offsetHeight, ...spots0);
-  const g1 = makeGroup();
-  // Measure every item before moving any: moving one out of a flex row shifts the rest.
-  const spots = kids.map((k) => ({
-    x: (k.style.position === "absolute" ? parseFloat(k.style.left) || 0 : k.offsetLeft) - left,
-    y: k.style.position === "absolute" ? parseFloat(k.style.top) || 0 : k.offsetTop,
-  }));
-  // Wide screens need more than one set per half, or the end of the loop would show as a gap.
-  const sets = Math.ceil(2600 / width);
+  const placed = kids[0].style.position === "absolute";
+  const px = (v: string) => parseFloat(v) || 0;
+  let set: HTMLElement[];
+  let width: number;
+  if (placed) {
+    // Pictures laid out by hand: keep their positions inside one fixed-size box.
+    const left = Math.min(...kids.map((k) => px(k.style.left)));
+    const box = document.createElement("div");
+    width = Math.max(...kids.map((k) => px(k.style.left) + k.offsetWidth)) - left;
+    const height = Math.max(...kids.map((k) => px(k.style.top) + k.offsetHeight));
+    box.style.cssText = `position:relative;flex-shrink:0;width:${width}px;height:${height}px;`;
+    kids.forEach((k) => {
+      k.style.left = `${px(k.style.left) - left}px`;
+      box.append(k);
+    });
+    set = [box];
+  } else {
+    set = kids;
+    width = kids.reduce((sum, k) => sum + k.offsetWidth + gap, 0);
+  }
+  const group = document.createElement("div");
+  group.className = "marquee-group";
+  group.style.cssText = `display:flex;flex-shrink:0;align-items:${placed ? "flex-start" : getComputedStyle(row).alignItems};column-gap:${gap}px;padding-right:${gap}px;`;
+  group.append(...set);
+  const sets = Math.max(1, Math.ceil(2600 / width));
   for (let n = 1; n < sets; n++) {
-    kids.slice(0, spots.length).forEach((k, i) => {
+    set.forEach((k) => {
       const copy = k.cloneNode(true) as HTMLElement;
       copy.setAttribute("aria-hidden", "true");
-      kids.push(copy);
-      spots.push({ x: spots[i].x + width * n, y: spots[i].y });
+      group.append(copy);
     });
   }
-  g1.style.width = `${width * sets}px`;
-  kids.forEach((k, i) => {
-    const { x, y } = spots[i];
-    k.style.position = "absolute";
-    k.style.left = `${x}px`;
-    k.style.top = `${y}px`;
-    g1.append(k);
-  });
-  const g2 = g1.cloneNode(true) as HTMLElement;
-  g2.setAttribute("aria-hidden", "true");
+  const twin = group.cloneNode(true) as HTMLElement;
+  twin.setAttribute("aria-hidden", "true");
   const track = document.createElement("div");
   track.className = "marquee-track";
   track.style.cssText = `display:flex;width:max-content;--marquee-duration:${duration * sets}s;`;
-  track.append(g1, g2);
+  track.append(group, twin);
   row.classList.add("marquee", "loop-row");
   row.style.display = "block";
   row.style.overflow = "hidden";
-  row.style.height = `${h}px`;
+  row.style.height = "auto";
   row.append(track);
 }
 
@@ -534,8 +590,8 @@ function testimonials(page: HTMLElement) {
   });
   // Full bleed: the loop runs from edge to edge of the page, however wide the window is.
   row.style.width = "var(--w)";
-  row.style.marginLeft = "calc(-150px - var(--side))";
-  row.style.paddingLeft = "150px";
+  row.style.marginLeft = "calc(-1 * var(--pad, 150px) - var(--side))";
+  row.style.paddingLeft = "var(--pad, 150px)";
   marquee(row, 24, cards.length * 7);
   const track = q(row, ".marquee-track");
   if (!track) return;
@@ -544,10 +600,10 @@ function testimonials(page: HTMLElement) {
   nudge.className = "t-nudge";
   track.replaceWith(nudge);
   nudge.append(track);
-  const step = 548 + 24;
-  const span = cards.length * step;
   let offset = 0;
   const move = (dir: number) => {
+    const step = cards[0].offsetWidth + 24;
+    const span = cards.length * step;
     offset -= dir * step;
     nudge.style.transform = `translate3d(${offset}px,0,0)`;
     if (Math.abs(offset) >= span) {

@@ -1018,42 +1018,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  .prototype-page > div[data-name]:not(.liquid-hero) {
-    padding-left: 24px !important;
-    padding-right: 24px !important;
-  }
-
-  .liquid-hero [data-name="Logo"] {
-    left: 24px !important;
-  }
-
-  .liquid-hero [data-name="Nav"] {
-    display: none;
-  }
-
-  .liquid-hero [data-node-id="1942:4075"] {
-    left: 24px !important;
-    width: calc(100% - 48px) !important;
-  }
-
-  .liquid-hero [data-node-id="1942:4078"],
-  .liquid-hero [data-node-id="1942:4079"] {
-    width: 100% !important;
-  }
-
-  .liquid-hero [data-node-id="1942:4078"] span {
-    font-size: clamp(42px, 10vw, 64px) !important;
-  }
-
-  .liquid-hero [data-name="Proof points"] {
-    left: 24px !important;
-    width: calc(100% - 48px) !important;
-    transform: none !important;
-    overflow-x: auto;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1196,31 +1160,52 @@ body { overflow-x: hidden; }
 .site-nav p, .site-nav h2, .site-nav h3 { margin: 0; }
 .prototype-page p, .prototype-page h2, .prototype-page h3 { margin: 0; }
 /* The artboard scales with the window (--z, set in index.html): down below 1440, up on large screens. */
-.prototype-page, .site-nav { zoom: var(--z, 1); }
+.prototype-page { zoom: var(--z, 1); }
+.site-nav { zoom: var(--nz, 1); }
 /* Landing page: whatever width is left over goes to the sections, so colours, pictures and loops
    run edge to edge while the content keeps its 1140 column. --side is half of that extra width. */
 @media (min-width: 1440px) {
   .prototype-page[data-page="landing"] { width: var(--w, 1440px); }
   .prototype-page[data-page="landing"] > div { width: 100% !important; padding-inline: calc(150px + var(--side, 0px)) !important; }
   .prototype-page[data-page="landing"] > :is([data-name^="Hero"], [data-name="Clients"], [data-name^="Gallery"]) { padding-inline: 0 !important; }
-  .prototype-page[data-page="landing"] > [data-name^="Footer V10"] { padding-inline: calc(20px + var(--side, 0px)) !important; }
+  .prototype-page[data-page="landing"] > [data-name^="Footer V10"] { padding-inline: calc(150px + var(--side, 0px)) !important; }
   .prototype-page[data-page="landing"] > [data-name^="Gallery"] > :is([data-name="Header"], [data-name="Footer"]) { padding-inline: calc(150px + var(--side, 0px)) !important; }
   .prototype-page[data-page="landing"] > [data-name^="Hero"] > [data-name="Content"] { left: var(--side, 0px) !important; }
   .prototype-page[data-page="landing"] > div > :is([data-name^="Silk"], [data-name^="Background"], [data-name="Shade"], [data-name="Top shade"]) { width: 100% !important; }
 }
 /* Hero: the button and the proof points start on the same 150 line as the headline. */
-[data-node-id="2444:261"] { margin-left: -18.73px; }
+[data-node-id="2444:261"] { width: auto !important; height: 60px !important; margin-top: 8px; }
+[data-node-id="2444:262"], [data-node-id="2444:263"] { top: -15px !important; }
+[data-node-id="2444:262"] { left: -18px !important; }
+[data-node-id="2444:263"] { left: auto !important; right: -14px; }
+.prototype-page [data-node-id="2444:264"] { position: relative !important; left: 0 !important; top: 0 !important; width: auto !important; height: 60px !important; padding: 0 28px !important; }
+/* Lines only between the proof points, so the first number starts under the headline. */
+[data-node-id="2444:236"] > [data-name="Divider"] { display: none; }
+.prototype-page [data-name="Proof points"] > [data-name="Stat"] { flex: 1 1 auto !important; }
 [data-node-id="2444:235"] { left: 150px !important; }
 /* Spacing: 24 from title to intro, 64 from header to content, 100 above and below every section. */
 [data-node-id="2640:1538"] { row-gap: 64px !important; }
 [data-node-id="2640:1538"] > [data-name="Intro"] { margin-top: -40px !important; }
 [data-node-id="2444:712"] { height: auto !important; }
+/* The menu shares the 150 line too; logo and links sit on one centre line. */
+.site-nav [data-name="Navigation / Desktop"] { width: 100% !important; }
+.site-nav [data-name="Logo"] { align-items: center !important; }
+/* Labels that end in an icon are a touch wider than in Figma. */
+[data-node-id="2444:324"], [data-node-id="2444:964"] { overflow: visible !important; }
+/* Section intros on the right always end level with the title. */
+[data-node-id="2444:416"] { align-items: flex-end !important; }
+/* Footer: wordmark, line and columns on the same 1140 column. */
+.prototype-page > [data-name^="Footer V10"] { padding-inline: 150px !important; }
+[data-name^="Footer V10"] > [data-name="Wordmark"] { width: 1140px !important; height: 182px !important; }
+[data-name^="Footer V10"] > [data-name="Wordmark"] > h2, [data-name^="Footer V10"] > [data-name="Wordmark"] > h3 { left: -6px !important; top: -29px !important; font-size: 241px !important; }
+[data-name^="Footer V10"] > [data-name="Columns"] { justify-content: space-between; }
+[data-name^="Footer V10"] > [data-name="Columns"] > * { width: auto !important; }
 /* The curtain is blurred, so it runs past the frame: the soft edge never shows. */
 .prototype-page [data-node-id="2444:204"] { inset: -24px !important; width: auto !important; height: auto !important; }
 .deck-card [data-name="Title row"] { column-gap: 24px; align-items: flex-start !important; }
 
 /* Nav (Figma 2573:207) pinned to the top with dropdown panels (2573:246 / 324 / 373). */
-.site-nav { position: fixed; z-index: 50; top: 0; left: 50%; translate: -50% 0; width: 1440px; height: 116px; padding: 33px 92px 0; pointer-events: none; transition: background .3s ease, height .3s ease, padding .3s ease; }
+.site-nav { position: fixed; z-index: 50; top: 0; left: 50%; translate: -50% 0; width: 1440px; height: 116px; padding: 33px 150px 0; pointer-events: none; transition: background .3s ease, height .3s ease, padding .3s ease; }
 .site-nav::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--side, 0px)); background: linear-gradient(#000 0%, rgba(0,0,0,.85) 70%, rgba(0,0,0,0)); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .site-nav.is-scrolled { height: 96px; padding-top: 20px; }
 .site-nav.is-scrolled::before { opacity: 1; }
@@ -1231,7 +1216,7 @@ body { overflow-x: hidden; }
 .nav-link:hover p, .nav-link.is-open p { color: #e11438 !important; }
 .nav-link.has-dropdown [data-name="Chevron"] { transition: transform .25s ease; }
 .nav-link.is-open [data-name="Chevron"] { transform: rotate(180deg); }
-.nav-panel { position: absolute; right: 92px; top: 99px; opacity: 0; visibility: hidden; translate: 0 -8px; transition: opacity .2s ease, translate .25s cubic-bezier(.22,1,.36,1), visibility 0s linear .25s; }
+.nav-panel { position: absolute; right: 150px; top: 99px; opacity: 0; visibility: hidden; translate: 0 -8px; transition: opacity .2s ease, translate .25s cubic-bezier(.22,1,.36,1), visibility 0s linear .25s; }
 .site-nav.is-scrolled .nav-panel { top: 86px; }
 .nav-panel.is-open { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
 .nav-panel .f:has(> [data-name="Index"]) { cursor: pointer; border-radius: 10px; transition: background-color .2s ease; }
@@ -1348,7 +1333,6 @@ body { overflow-x: hidden; }
   justify-content: center !important;
   align-items: center !important;
 }
-.prototype-page [data-name="Primary"][data-node-id="2444:264"] { padding: 0 !important; }
 
 /* Case study figures: wipe in, layers rise in turn, tilt + glare on hover, click to enlarge */
 .case-fig {
