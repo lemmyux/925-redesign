@@ -46,6 +46,8 @@
   .prototype-page[data-page="landing"] > .liquid-hero { height: auto !important; padding: 0 !important; }
   .liquid-hero > [data-name="Content"] { position: relative !important; width: 100% !important; height: auto !important; min-height: min(100svh, 798px); display: flex; flex-direction: column; justify-content: space-between; gap: 72px; padding: 168px var(--pad) 56px; }
   .liquid-hero > [data-name="Readability shade"], .liquid-hero > [data-name^="Texture"] { width: auto !important; }
+  /* The curtain is blurred, so it runs past the edges: otherwise they fade to black */
+  .liquid-hero > [data-node-id="2444:204"] { inset: -30px !important; height: auto !important; max-width: none !important; }
   .liquid-hero [data-name="Frame 19"] { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; }
   .liquid-hero [data-name="Proof points"] { position: relative !important; left: 0 !important; top: 0 !important; order: 2; width: 100% !important; height: auto !important; column-gap: 24px; }
   .liquid-hero [data-name="Stat"] { column-gap: 20px !important; min-width: 0; }
@@ -185,9 +187,11 @@
 
   .liquid-hero > [data-name="Content"] { min-height: min(100svh, 760px); padding: 128px var(--pad) 40px; gap: 48px; }
   .liquid-hero [data-name="Proof points"] { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .liquid-hero :is(h1, h2) { white-space: normal !important; text-wrap: balance; }
+  .liquid-hero :is(h1, h2) br { display: none; }
   .liquid-hero [data-name="Stat"] { column-gap: 0 !important; }
   .liquid-hero [data-name="Stat"] > [data-name="Divider"] { display: none; }
-  .liquid-hero [data-name="Stat"] :is(h2, h3) { font-size: 36px !important; }
+  .liquid-hero [data-name="Stat"] :is(h2, h3, p[style*="Doto"]) { font-size: 36px !important; }
 
   .prototype-page[data-page="landing"] > [data-name="Clients"] { padding-block: 32px !important; }
 
