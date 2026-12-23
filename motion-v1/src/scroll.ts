@@ -1,11 +1,11 @@
 type LenisLike = { scrollTo: (target: HTMLElement, options?: { offset?: number; duration?: number }) => void };
 
 /** Smoothly scrolls to an element, through Lenis when it is running. */
-export function smoothTo(el: HTMLElement | null | undefined) {
+export function smoothTo(el: HTMLElement | null | undefined, offset = 0) {
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
-  if (lenis) lenis.scrollTo(el, { duration: 1.2 });
-  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (lenis) lenis.scrollTo(el, { duration: 1.2, offset });
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: "smooth" });
 }
 
 /** Gives a text box the height of its tallest copy, so swapping copy never shifts the layout. */

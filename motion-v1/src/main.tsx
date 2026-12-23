@@ -6,6 +6,7 @@ import "lenis/dist/lenis.css";
 import "./index.css";
 import "./responsive.css";
 import "./fluid.css";
+import "./blog.css";
 
 // Inertia smooth scrolling on every page (off for people who ask for reduced motion).
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -6,7 +6,7 @@ import fs from "node:fs";
 
 // Every page shares one build; each route gets a copy of index.html so it loads on refresh.
 const pages = fs.readdirSync(path.resolve(__dirname, "src/figma/pages")).map((f) => f.replace(/\.html$/, ""));
-export const ROUTES = pages.map((slug) => slug.replace(/^(services|industries|case-studies)-/, "$1/"));
+export const ROUTES = pages.map((slug) => slug.replace(/^(services|industries|case-studies|blog)-/, "$1/"));
 const routeCopies = () => ({
   name: "route-copies",
   closeBundle() {

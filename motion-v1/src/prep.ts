@@ -2,6 +2,7 @@
 // it adds the hooks the motion layer (interactions.ts + index.css) looks for, and builds the
 // pieces that only exist in code: the liquid hero, the showreel player, the sticky case stack,
 // the swapping "Our work" pill, the jumping owl, the award tiles and the nav dropdowns.
+import { blogPage, postUrl } from "./blog";
 import { adaptPage } from "./fluid";
 import navServices from "./figma/dd-services.html?raw";
 import navWork from "./figma/dd-work.html?raw";
@@ -129,7 +130,7 @@ function burger(navEl: HTMLElement) {
     item("Home", BASE) +
     `<details><summary>Services</summary><div>${item("All services", BASE + "services/")}${services}</div></details>` +
     `<details><summary>Our work</summary><div>${cases}</div></details>` +
-    item("Outcomes", BASE + "outcomes/") + item("Pricing", BASE + "#pricing") + item("About us", BASE + "about/");
+    item("Outcomes", BASE + "outcomes/") + item("Pricing", BASE + "#pricing") + item("About us", BASE + "about/") + item("Blog", BASE + "blog/");
   const toggle = (open: boolean) => {
     document.documentElement.classList.toggle("nav-open", open);
     button.setAttribute("aria-expanded", String(open));
@@ -775,6 +776,20 @@ export function wireNav(current: string) {
 
 const LIVE = "https://www.925studios.co/";
 /** Landing page links: success stories, industries, articles, socials and the legal pages. */
+/** Footer links on the other pages (the landing page has its own list). */
+function footerLinks(page: HTMLElement) {
+  const labels: Record<string, string> = {
+    Home: BASE,
+    Services: BASE + "services/",
+    "About us": BASE + "about/",
+    Pricing: BASE + "#pricing",
+    Blog: BASE + "blog/",
+    Blogs: BASE + "blog/",
+    Contact: "#Let's Talk",
+  };
+  qa(page, '[data-name^="Column ·"] > p').forEach((el) => link(el, labels[(el.textContent ?? "").trim()]));
+}
+
 function landingLinks(page: HTMLElement) {
   const about = section(page, "About");
   if (about) {
@@ -785,9 +800,9 @@ function landingLinks(page: HTMLElement) {
 
   const blog = section(page, "Blog · V3");
   if (blog) {
-    link(q(blog, '[data-name="Header"] [data-name="Button"]'), LIVE + "blog");
+    link(q(blog, '[data-name="Header"] [data-name="Button"]'), BASE + "blog/");
     const posts = ["ai-product-design-from-4000", "best-boutique-design-studios", "agentic-ux-design-studios", "website-design-vs-development"];
-    qa(blog, '[data-name="Article card"]').forEach((card, i) => link(card, posts[i] && `${LIVE}blog/${posts[i]}`));
+    qa(blog, '[data-name="Article card"]').forEach((card, i) => link(card, posts[i] && postUrl(posts[i])));
   }
   const labels: Record<string, string> = {
     Instagram: "https://www.instagram.com/9two5studios",
@@ -798,7 +813,8 @@ function landingLinks(page: HTMLElement) {
     Services: BASE + "services/",
     "About us": BASE + "about/",
     Pricing: "#V7",
-    Blogs: "#Blog · V3",
+    Blog: BASE + "blog/",
+    Blogs: BASE + "blog/",
     "Our work": "#Case study",
     "Privacy Policy": LIVE + "legal/privacy-policy",
     "Terms of Service": LIVE + "legal/terms-of-service",
@@ -1238,6 +1254,8 @@ export function prepSubpage(page: HTMLElement, kind: string) {
   page.prepend(navEl);
   nav(page);
   wireNav(kind);
+  const fillBlog = blogPage(page, kind);
+  footerLinks(page);
   subHero(page);
   faqAccordion(page, kind);
   useCases(page);
@@ -1251,7 +1269,9 @@ export function prepSubpage(page: HTMLElement, kind: string) {
   if (bar) lucideIcons(bar);
   entrances(page);
   if (kind.startsWith("case-studies-")) caseFigures(page);
+  qa(page, '[data-name="Red strip"]').forEach((strip) => marquee(strip, 32, 40));
   lazyImages(page);
   adaptPage(page);
+  fillBlog?.();
   return { heroCanvas: null as null | { mount: HTMLElement; src: string } };
 }

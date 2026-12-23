@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>925 Studios: AI design agency (V1)</title>
+    <link rel="icon" href="/v1/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600&family=Instrument+Sans:ital,wght@0,400;0,500;0,700;1,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script>
+      // Page scale: the 1440 artboard fits the window. On large screens it grows with the width, but never so
+      // much that the hero stops fitting the height; --w and --side hand the leftover width to the sections.
+      (function () {
+        var d = document.documentElement;
+        function fit() {
+          var w = d.clientWidth || innerWidth, h = innerHeight;
+          // Below 1200 every page has its own tablet and phone layout, drawn at full size
+          // (landing: src/responsive.css, the others: src/fluid.ts and fluid.css).
+          var compact = w < 1200;
+          var z = compact ? 1 : w < 1440 ? w / 1440 : Math.max(1, Math.min(w / 1440, h / 760, 1.8));
+          d.style.setProperty('--z', z.toFixed(4));
+          d.style.setProperty('--w', (w / z).toFixed(2) + 'px');
+          d.style.setProperty('--side', Math.max(0, (w / z - 1440) / 2).toFixed(2) + 'px');
+          var inner = w - (w < 768 ? 40 : 80);
+          d.style.setProperty('--nz', compact ? 1 : z.toFixed(4));
+          d.style.setProperty('--inner', inner + 'px');
+          d.style.setProperty('--dz', compact && w >= 768 ? (inner / 1140).toFixed(4) : 1);
+          d.style.setProperty('--vh', (h / z).toFixed(2) + 'px');
+        }
+        fit();
+        addEventListener('resize', fit);
+        new ResizeObserver(fit).observe(d);
+      })();
+    </script>
+    <script type="module" crossorigin src="/v1/assets/index-DBvQaHEp.js"></script>
+    <link rel="stylesheet" crossorigin href="/v1/assets/index-y96MYxvJ.css">
+  </head>
+  <body>
+    <!-- Preloader 4 (sticker trail, black), plays once before the landing page -->
+<style id="pl-css">.pl{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#000;cursor:crosshair;transition:transform .9s cubic-bezier(.76,0,.24,1);font-family:"Instrument Sans",sans-serif;color:#FCFCFC;--signal:#E11438;--paper:#FCFCFC;--fog:#ABABAB;--pad:150px;--top:40px;--bottom:64px}
+@media (max-width:700px){.pl{--pad:24px;--top:24px;--bottom:32px}}
+html.pl-lock,html.pl-lock body{overflow:hidden}
+.pl.lift{transform:translateY(-100%)}
+.pl .stk-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.pl .logo{position:absolute;left:var(--pad);top:var(--top);display:flex;align-items:center;gap:6px;font-weight:500;font-size:18px;letter-spacing:-.02em;color:var(--paper)}
+.pl .logo img{width:20px;height:33px;display:block}
+.pl .label{position:absolute;font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--fog)}
+.pl .bl{left:var(--pad);bottom:calc(var(--bottom) + 8px)}
+.pl .hint{left:50%;top:calc(var(--top) + 12px);transform:translateX(-50%)}
+.pl .counter{position:absolute;right:var(--pad);bottom:var(--bottom);font-family:"Doto",monospace;font-weight:600;font-size:96px;line-height:1;display:flex;color:var(--paper)}
+@media (max-width:700px){.pl .counter{font-size:40px}.pl .hint{display:none}}
+.pl .counter .d{display:block;height:1em;overflow:hidden}
+.pl .counter .d span{display:block;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.pl .counter .d span i{display:block;font-style:normal;height:1em}
+</style>
+<div class="pl" id="pl"><div id="logo"></div><div class="label hint">Move your cursor</div><div class="label bl" id="lab"></div><div class="counter" id="cnt"></div></div>
+<script>
+// The preloader plays once per browser session (on whichever page is opened first).
+var plSeen = false; try { plSeen = sessionStorage.getItem('925-pl') === '1'; sessionStorage.setItem('925-pl', '1'); } catch (e) {}
+if (plSeen) { document.getElementById('pl').remove(); } else {
+document.documentElement.classList.add('pl-lock');
+(function(){
+// Tiny timeline: tracks run fn(progress 0..1) between t0 and t1 seconds.
+var PL = (() => {
+  const E = {
+    out: t => 1 - Math.pow(1 - t, 3),
+    expo: t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+    inOut: t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+    in: t => t * t * t,
+    lin: t => t,
+  };
+  function run(tracks, end, onDone) {
+    const start = performance.now();
+    function frame(now) {
+      const s = (now - start) / 1000;
+      for (const k of tracks) { const p = Math.min(1, Math.max(0, (s - k[0]) / (k[1] - k[0]))); if (p !== k.last) { k.last = p; k[3]((E[k[2]] || E.lin)(p)); } }
+      if (s < end) requestAnimationFrame(frame); else onDone && onDone();
+    }
+    requestAnimationFrame(frame);
+  }
+  // odometer counter
+  function counter(el) {
+    let cur = '';
+    return v => {
+      const str = String(Math.round(v)).padStart(2, '0') + '%';
+      if (str === cur) return; cur = str;
+      while (el.children.length < str.length) { const d = document.createElement('b'); d.className = 'd'; d.innerHTML = '<span>' + '0123456789%'.split('').map(c => '<i>' + c + '</i>').join('') + '</span>'; el.appendChild(d); }
+      [...el.children].forEach((d, i) => { const c = str[i]; d.style.display = c === undefined ? 'none' : ''; if (c !== undefined) d.firstChild.style.transform = 'translateY(' + (-'0123456789%'.indexOf(c)) + 'em)'; });
+    };
+  }
+  function nav(n) {
+    const v = document.createElement('nav'); v.className = 'pl-nav';
+    v.innerHTML = [4, 5].map(i => `<a href="../${i}/" class="${i === n ? 'on' : ''}">Preloader ${i}</a>`).join('') + '<button type="button">Replay</button>';
+    v.querySelector('button').onclick = () => location.reload();
+    document.body.appendChild(v);
+  }
+  const logo = '<div class="logo"><img src="/v1/assets/bc59f.svg" alt=""><span>925 Studios</span></div>';
+  return { run, counter, nav, logo, E };
+})();
+
+const $ = id => document.getElementById(id);
+const light = false;
+$('logo').innerHTML = PL.logo;
+$('lab').textContent = light ? 'Making something fun' : 'Loading the good stuff';
+const setCount = PL.counter($('cnt')); setCount(0);
+
+const A = { names:['eye','design-build-ship','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'],
+  rot:[-8,-14,6,-10,4,-6,8,-12,5,-4,10], dy:[22,30,14,4,-6,-2,6,0,-8,-4,-12], x0:230, step:78 };
+const B = { names:['ship-it','bolt','hello','checker','cursor','design-build-ship','sparkle','kern-it','ctrl-z','loading'],
+  rot:[12,-6,8,-14,10,-4,14,-10,6,-8], dy:[-20,-12,-4,6,10,8,2,-4,-10,-16], x0:300, step:86 };
+const S = light ? B : A, OTHER = light ? A : B;
+// Only the stickers in Figma Screen A (2115:563), in its order, for both themes
+const ALL = ['eye','design-build-ship','smiley','bezier','globe','make-it-pop','925-badge','swatch','wow-burst','heart','flower'];
+const pl = $('pl'), W = innerWidth, H = innerHeight;
+const k = Math.max(.5, Math.min(1.5, W / 1440));
+const mobile = W < 700;
+const imgs = {};
+const load = n => imgs[n] || (imgs[n] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = '/preloader/assets/stickers/' + n + '.svg'; }));
+ALL.forEach(load);
+
+// the snake, as in the David Denni folio clip: the head never stops. It runs an endless figure 8 at one steady
+// speed. A new sticker lands at the head every GAP pixels travelled, so the spacing stays even and the trail
+// never bunches up. Each sticker is only on screen once. Moving the cursor pulls the whole 8 gently towards it.
+const SIZE = (mobile ? 84 : 118) * k, KEEP = ALL.length, GAP = SIZE * .72, SPEED = (mobile ? 640 : 1150) * k;
+const RX = Math.min(W * (mobile ? .32 : .21), H * .42), RY = RX * (mobile ? .55 : .5);   // half width and half height of the 8
+// everything is drawn on one canvas from pre-rendered bitmaps, so a new sticker every tick costs nothing
+// (no new DOM nodes, no SVG re-rasterising) and the motion stays smooth at full frame rate
+const DPR = Math.min(2, devicePixelRatio || 1);
+const cv = document.createElement('canvas'); cv.className = 'stk-canvas';
+cv.width = W * DPR; cv.height = H * DPR; pl.appendChild(cv);
+const ctx = cv.getContext('2d');
+const sizes = {};
+ALL.forEach(n => load(n).then(i => {
+  const nw = i.naturalWidth || 200, nh = i.naturalHeight || 200, sc = Math.min(SIZE / (nh - 40), SIZE * 1.25 / (nw - 40));
+  const w = nw * sc, h = nh * sc, c = document.createElement('canvas');
+  c.width = Math.ceil(w * DPR); c.height = Math.ceil(h * DPR);
+  c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+  sizes[n] = { w, h, bmp: c };
+}));
+const trail = [], dying = [];
+let done = false, gone = false, boost = 0, lastMove = -1e9, idx = 0, travel = 0, ang = 0;
+let u = 0, cx = W / 2, cy = H / 2, gx = cx, gy = cy;   // position along the 8, its centre, and the cursor
+let hx = cx, hy = cy;                                  // the head
+const rnd = (a, b) => a + Math.random() * (b - a);
+function kill(s, now, delay = 0, dur = 90) { s.dieAt = now + delay; s.dieDur = dur; dying.push(s); }
+function stamp(x, y, now, dir) {
+  let name, tries = 0;
+  do { name = ALL[idx++ % ALL.length]; } while (!sizes[name] && ++tries < ALL.length);
+  if (!sizes[name]) return;
+  // each sticker is on screen only once: when it lands again at the head, its older copy in the tail pops away
+  const prev = trail.findIndex(s => s.name === name);
+  if (prev >= 0) kill(trail.splice(prev, 1)[0], now);
+  trail.push({ name, x, y, dir, rot: rnd(-14, 14) * Math.PI / 180, born: now });
+  while (trail.length > KEEP) kill(trail.shift(), now);
+}
+const backOut = t => { const c = 1.9; t -= 1; return 1 + (c + 1) * t * t * t + c * t * t; };
+function draw(s, now) {
+  const z = sizes[s.name];
+  let sc = Math.min(1, (now - s.born) / 140); sc = .2 + .8 * backOut(sc);
+  let a = 1;
+  if (s.dieAt !== undefined && now > s.dieAt) { const t = Math.min(1, (now - s.dieAt) / s.dieDur); sc *= 1 - .6 * t; a = 1 - t; }
+  if (a <= 0) return;
+  // a new sticker grows out along the way the snake is heading
+  const back = s.dieAt === undefined ? (1 - Math.min(1, (now - s.born) / 140)) * GAP * .6 : 0;
+  const px = s.x - Math.cos(s.dir) * back, py = s.y - Math.sin(s.dir) * back;
+  ctx.setTransform(DPR * sc * Math.cos(s.rot), DPR * sc * Math.sin(s.rot), -DPR * sc * Math.sin(s.rot), DPR * sc * Math.cos(s.rot), px * DPR, py * DPR);
+  ctx.globalAlpha = a;
+  ctx.drawImage(z.bmp, -z.w / 2, -z.h / 2, z.w, z.h);
+}
+function aim(e) { gx = e.clientX; gy = e.clientY; lastMove = performance.now(); }
+pl.addEventListener('pointermove', aim);
+pl.addEventListener('pointerdown', aim);
+const t0 = performance.now(); let last = t0;
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const idle = now - lastMove > 900;
+  const ease = 1 - Math.exp(-dt * 3), pull = idle ? 0 : .3;
+  cx += (W / 2 + (gx - W / 2) * pull - cx) * ease;
+  cy += (H / 2 + (gy - H / 2) * pull - cy) * ease;
+  // walk the curve x = sin u, y = sin 2u in small steps; dividing by its slope keeps the speed steady
+  const step = SPEED * dt, bits = Math.max(1, Math.ceil(step / 6)), ds = step / bits;
+  for (let i = 0; i < bits; i++) {
+    const vx = RX * Math.cos(u), vy = -2 * RY * Math.cos(2 * u);
+    u += ds / Math.hypot(vx, vy); ang = Math.atan2(vy, vx);
+    hx = cx + RX * Math.sin(u); hy = cy - RY * Math.sin(2 * u);
+    travel += ds;
+    if (travel >= GAP) { travel -= GAP; if (!done && now - t0 > 120) stamp(hx, hy, now, ang); }
+  }
+  if (!idle) boost += step / 16000;   // moving the cursor speeds loading up
+  // draw: dying copies underneath, then the trail oldest to newest so the head is on top
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height);
+  for (let i = dying.length - 1; i >= 0; i--) if (now > dying[i].dieAt + dying[i].dieDur) dying.splice(i, 1);
+  dying.forEach(s => draw(s, now));
+  trail.forEach(s => draw(s, now));
+  if (!gone) requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+// loading: about 3.8s on its own, moving the cursor speeds it up
+const MAX = 3.8, MIN = 2.6; let tl = performance.now();
+function tick(now) {
+  const s = (now - tl) / 1000;
+  const p = Math.max(s / MAX, Math.min(boost + s / MAX, s / MIN));
+  setCount(100 * (1 - Math.pow(1 - Math.min(1, p), 1.6)));
+  if (p >= 1) return finish();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function finish() {
+  done = true; setCount(100);
+  const now = performance.now(), list = trail.splice(0);   // the tail pops first, the head last
+  list.forEach((s, j) => kill(s, now, j * 30, 200));
+  setTimeout(() => { gone = true; pl.classList.add('lift'); }, list.length * 30 + 220);
+}
+pl.addEventListener('transitionend', e => { if (e.target === pl) { pl.remove(); document.documentElement.classList.remove('pl-lock'); } });
+
+})();
+}
+</script>
+    <div id="root"></div>
+  </body>
+</html>

@@ -220,7 +220,7 @@ function markArt(el: El, art: El[]) {
 /** Pictures keep their proportions; pictures built from layers are scaled as one piece. */
 function pictures(page: El, art: El[]) {
   all(page, "div.f").forEach((el) => {
-    if (el.closest(".fl-art, .fl-img, .fl-hide, .fl-backdrop, .fl-stages, .marquee, .site-nav, [data-name='Nav']") || hasText(el)) return;
+    if (el.closest("[data-own], .fl-art, .fl-img, .fl-hide, .fl-backdrop, .fl-stages, .marquee, .site-nav, [data-name='Nav']") || hasText(el)) return;
     const w = el.offsetWidth, h = el.offsetHeight;
     if (w < 150 || h < 110 || (nameOf(el) === "Photo" && el.closest(".sub-hero"))) return;
     const layered = kidsOf(el).some((k) => isPlaced(k) && !k.matches(".fig-glare") && k.offsetWidth > 0);
@@ -252,7 +252,7 @@ function scaleBackdrop(el: El) {
 function rows(page: El) {
   all(page, "div.f").forEach((el) => {
     if (el.style.display !== "flex" || /column/.test(el.style.flexDirection)) return;
-    if (el.closest(".fl-art, .fl-img, .fl-hide, .fl-table, .fl-fold, .marquee, .site-nav, .faq-item, [data-name='Nav'], [data-name^='Footer V10'], [data-name^='13 Footer'], [data-name^='08 Footer'], [data-name='Email form'], [data-name='Form card'], .fl-scroll, [data-name='Other services'] > [data-name='Body']")) return;
+    if (el.closest("[data-own], .fl-art, .fl-img, .fl-hide, .fl-table, .fl-fold, .marquee, .site-nav, .faq-item, [data-name='Nav'], [data-name^='Footer V10'], [data-name^='13 Footer'], [data-name^='08 Footer'], [data-name='Email form'], [data-name='Form card'], .fl-scroll, [data-name='Other services'] > [data-name='Body']")) return;
     const kids = kidsOf(el).filter((k) => !isPlaced(k) && !k.matches(".fig-glare") && k.offsetWidth > 0);
     if (kids.length < 2) return;
     if (kids.every((k) => k.matches(".fl-art"))) return void el.classList.add("fl-artrow");
