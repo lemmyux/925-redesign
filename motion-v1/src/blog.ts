@@ -378,6 +378,14 @@ function article(page: HTMLElement) {
     rail.append(share);
     body.prepend(rail);
     share.dataset.own = "";
+    // Step aside while the wide table passes behind the buttons.
+    const table = q(body, '[data-name="Table"]');
+    const stepAside = () => {
+      const s = share.getBoundingClientRect();
+      const t = table!.getBoundingClientRect();
+      rail.classList.toggle("is-behind", t.left < s.right && t.top < s.bottom + 24 && t.bottom > s.top - 24);
+    };
+    if (table) window.addEventListener("scroll", stepAside, { passive: true });
     const url = encodeURIComponent(location.origin + location.pathname);
     const title = encodeURIComponent(POSTS.find((p) => location.pathname.includes(p.slug))?.title ?? document.title);
     const open = (href: string) => () => window.open(href, "_blank", "noopener");

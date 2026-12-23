@@ -45,6 +45,8 @@
 .bl-table { max-width: 100%; border-radius: 14px; }
 .bl-rail { position: absolute; left: 294px; top: 100px; bottom: 100px; width: 42px; }
 .bl-rail > .f { position: sticky !important; left: 0 !important; top: 120px !important; height: auto !important; overflow: visible !important; }
+.bl-rail { transition: opacity .25s ease, visibility .25s; }
+.bl-rail.is-behind { opacity: 0; visibility: hidden; }
 .bl-rail .bl-press { transition: background-color .2s ease; }
 .bl-rail .bl-press:hover { background: #e11438; }
 /* Controls never wait for the scroll reveal. */
