@@ -42,7 +42,9 @@
 .bl-link:hover { color: #e11438; }
 [data-name="Red call to action"] .bl-link { text-decoration-color: #fcfcfc; }
 [data-name="Red call to action"] .bl-link:hover { color: #fcfcfc; }
-.bl-table { max-width: 100%; border-radius: 14px; }
+.bl-table { max-width: 100%; border-radius: 14px; overflow-x: auto; }
+.bl-code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; }
+.bl-pre { margin: 0; box-sizing: border-box; max-width: 100%; padding: 24px; border-radius: 14px; background: rgba(252, 252, 252, .06); color: rgba(252, 252, 252, .8); font: 14px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bl-rail { position: absolute; left: 294px; top: 100px; bottom: 100px; width: 42px; }
 .bl-rail > .f { position: sticky !important; left: 0 !important; top: 120px !important; height: auto !important; overflow: visible !important; }
 .bl-rail { transition: opacity .25s ease, visibility .25s; }
@@ -62,7 +64,7 @@
   .fluid .bl-rail { position: static; width: 640px; max-width: 100%; }
   .fluid .bl-rail > .f { position: relative !important; top: 0 !important; width: 100% !important; flex-direction: row !important; column-gap: 12px; }
   .fluid [data-name="Title row"] { flex-direction: column !important; row-gap: 32px; }
-  .fluid [data-name="Title row"] > * { width: 100% !important; }
+  .fluid [data-name="Title row"] > * { width: 100% !important; flex: none !important; }
   .fluid [data-name="Title + details"] [data-name="Details"] { flex-wrap: wrap; gap: 16px 32px; justify-content: flex-start !important; }
 }
 @media (max-width: 767px) {

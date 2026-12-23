@@ -1,15 +1,13 @@
 // The blog: the listing page (search, filters, pages) and the article page.
 // The layouts are Figma exports (blog.html, blog-<slug>.html); blog-posts.json holds the live
-// blog's articles, newest first, as [MMDD, title, slug].
+// blog's articles, newest first, as [MMDD, title, slug]. article.ts puts each one in the article page.
 import POSTS_JSON from "./blog-posts.json";
+import { fillArticle, loadArticle, type Card } from "./article";
 import { smoothTo } from "./scroll";
 
 const BASE = import.meta.env.BASE_URL;
-const LIVE_BLOG = "https://www.925studios.co/blog/";
 const YEAR = 2026;
 const PER_PAGE = 6;
-/** Articles with a page here. The rest open on the live blog. */
-const BUILT = new Set(["ai-product-design-from-4000"]);
 
 const q = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) => root.querySelector<T>(sel);
 const qa = <T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string) => [...root.querySelectorAll<T>(sel)];
@@ -69,7 +67,41 @@ function coversFor(posts: Post[]) {
   });
 }
 
-export const postUrl = (slug: string) => (BUILT.has(slug) ? `${BASE}blog/${slug}/` : LIVE_BLOG + slug);
+export const postUrl = (slug: string) => `${BASE}blog/${slug}/`;
+
+/** The article keeps the picture its card had in the list. */
+const coverKey = (slug: string) => `bl-cover:${slug}`;
+const savedCover = (slug: string) => {
+  try {
+    const url = sessionStorage.getItem(coverKey(slug)) ?? "";
+    return [...COVERS, ...Object.values(DESIGNED).map((d) => d.cover)].includes(url) ? url : "";
+  } catch {
+    return "";
+  }
+};
+const saveCover = (slug: string, cover: string) => {
+  try {
+    sessionStorage.setItem(coverKey(slug), cover);
+  } catch {
+    // Private windows may refuse storage: the article then uses its usual picture.
+  }
+};
+
+/** Builds the page of any article from the designed one. Null when there is no such article. */
+export async function articlePage(slug: string, template: () => Promise<string>) {
+  const post = POSTS.find((p) => p.slug === slug);
+  if (!post) return null;
+  const [raw, data] = await Promise.all([template(), loadArticle(slug)]);
+  const shared = (p: Post) => p.topics.filter((t) => post.topics.includes(t)).length * 2 + p.industries.filter((t) => post.industries.includes(t)).length;
+  const more = POSTS.filter((p) => p !== post)
+    .sort((a, b) => shared(b) - shared(a) || Math.abs(a.order - post.order) - Math.abs(b.order - post.order))
+    .slice(0, 2);
+  const covers = coversFor([post, ...more]);
+  const cards: Card[] = [post, ...more].map((p, i) => ({ title: p.title, slug: p.slug, date: p.date, cover: covers[i] }));
+  cards[0].cover = savedCover(slug) || cards[0].cover;
+  document.title = `${post.title} | 925 Studios`;
+  return fillArticle(raw, cards[0], data, cards.slice(1));
+}
 
 function pressable(el: HTMLElement, label: string | null, run: () => void) {
   el.setAttribute("role", "button");
@@ -90,7 +122,7 @@ function cardLink(card: HTMLElement, title: HTMLElement, slug: string) {
   a.className = "bl-title";
   a.textContent = title.textContent;
   title.replaceChildren(a);
-  card.dataset.href = a.href;
+  card.dataset.href = postUrl(slug);
   card.classList.add("bl-card");
 }
 /** These pieces have their own small-screen rules in blog.css, so fluid.ts leaves them alone. */
@@ -233,6 +265,7 @@ function listing(page: HTMLElement) {
     const c = cardTpl.cloneNode(true) as HTMLElement;
     c.dataset.name = `Article · ${p.title}`;
     q(c, '[data-name="Cover"]')!.style.backgroundImage = `url(${cover})`;
+    saveCover(p.slug, cover);
     const [date, title, text] = qa(q(c, '[data-name="Copy"]')!, "p");
     date.textContent = p.date;
     title.textContent = p.title;
@@ -341,17 +374,16 @@ function article(page: HTMLElement) {
     b.tabIndex = 0;
   });
 
-  // The table keeps its columns and scrolls sideways when the screen is narrower than it is.
-  const table = q(body, '[data-name="Table"]');
-  if (table) {
+  // A table keeps its columns and scrolls sideways when the screen is narrower than it is.
+  qa(body, '[data-name="Table"]').forEach((table) => {
     const scroller = document.createElement("div");
     scroller.className = "bl-table";
     scroller.tabIndex = 0;
     scroller.setAttribute("role", "region");
-    scroller.setAttribute("aria-label", "Price comparison table");
+    scroller.setAttribute("aria-label", "Comparison table");
     table.replaceWith(scroller);
     scroller.append(table);
-  }
+  });
 
   // FAQ: same structure as the other pages, so the shared accordion runs it.
   qa(body, '[data-name="Question"]').forEach((item) => {
@@ -369,6 +401,18 @@ function article(page: HTMLElement) {
     answer.append(text);
   });
 
+  // Table of contents: each link goes to the heading with the same words.
+  const anchor = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const headings = qa(body, "h3, h4");
+  qa(body, "a[data-to]").forEach((a) => {
+    const target = headings.find((h) => anchor(h.textContent ?? "") === anchor(a.dataset.to!) || anchor(h.textContent ?? "") === anchor(a.textContent ?? ""));
+    if (!target) return a.replaceWith(...a.childNodes);
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      smoothTo(target, -120);
+    });
+  });
+
   // Share buttons follow the reader down the article.
   const share = q(body, '[data-name="Share (sticky)"]');
   if (share) {
@@ -378,14 +422,17 @@ function article(page: HTMLElement) {
     rail.append(share);
     body.prepend(rail);
     share.dataset.own = "";
-    // Step aside while the wide table passes behind the buttons.
-    const table = q(body, '[data-name="Table"]');
+    // Step aside while something wider than the text passes behind the buttons.
+    const wide = qa(body, '.bl-table, [data-name="Pull quote"], [data-name="Figure"]');
     const stepAside = () => {
       const s = share.getBoundingClientRect();
-      const t = table!.getBoundingClientRect();
-      rail.classList.toggle("is-behind", t.left < s.right && t.top < s.bottom + 24 && t.bottom > s.top - 24);
+      const behind = wide.some((w) => {
+        const t = w.getBoundingClientRect();
+        return t.left < s.right && t.top < s.bottom + 24 && t.bottom > s.top - 24;
+      });
+      rail.classList.toggle("is-behind", behind);
     };
-    if (table) window.addEventListener("scroll", stepAside, { passive: true });
+    if (wide.length) window.addEventListener("scroll", stepAside, { passive: true });
     const url = encodeURIComponent(location.origin + location.pathname);
     const title = encodeURIComponent(POSTS.find((p) => location.pathname.includes(p.slug))?.title ?? document.title);
     const open = (href: string) => () => window.open(href, "_blank", "noopener");
