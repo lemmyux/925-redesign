@@ -14,17 +14,17 @@
         var d = document.documentElement;
         function fit() {
           var w = d.clientWidth || innerWidth, h = innerHeight;
-          // Below 1200 the landing page has its own tablet and phone layouts (src/responsive.css), drawn at
-          // full size. The other pages still shrink to fit; their menu does not.
-          var landing = /^\/v1\/?(index\.html)?$/.test(location.pathname), compact = w < 1200;
-          var z = compact && landing ? 1 : w < 1440 ? w / 1440 : Math.max(1, Math.min(w / 1440, h / 760, 1.8));
+          // Below 1200 every page has its own tablet and phone layout, drawn at full size
+          // (landing: src/responsive.css, the others: src/fluid.ts and fluid.css).
+          var compact = w < 1200;
+          var z = compact ? 1 : w < 1440 ? w / 1440 : Math.max(1, Math.min(w / 1440, h / 760, 1.8));
           d.style.setProperty('--z', z.toFixed(4));
           d.style.setProperty('--w', (w / z).toFixed(2) + 'px');
           d.style.setProperty('--side', Math.max(0, (w / z - 1440) / 2).toFixed(2) + 'px');
           var inner = w - (w < 768 ? 40 : 80);
           d.style.setProperty('--nz', compact ? 1 : z.toFixed(4));
           d.style.setProperty('--inner', inner + 'px');
-          d.style.setProperty('--dz', compact && landing && w >= 768 ? (inner / 1140).toFixed(4) : 1);
+          d.style.setProperty('--dz', compact && w >= 768 ? (inner / 1140).toFixed(4) : 1);
           d.style.setProperty('--vh', (h / z).toFixed(2) + 'px');
         }
         fit();
@@ -32,8 +32,8 @@
         new ResizeObserver(fit).observe(d);
       })();
     </script>
-    <script type="module" crossorigin src="/v1/assets/index-CEM-iypV.js"></script>
-    <link rel="stylesheet" crossorigin href="/v1/assets/index-g5sp6XDu.css">
+    <script type="module" crossorigin src="/v1/assets/index-CN9URiEf.js"></script>
+    <link rel="stylesheet" crossorigin href="/v1/assets/index-CxhyOX1d.css">
   </head>
   <body>
     <!-- Preloader 4 (sticker trail, black), plays once before the landing page -->

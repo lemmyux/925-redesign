@@ -2,6 +2,7 @@
 // it adds the hooks the motion layer (interactions.ts + index.css) looks for, and builds the
 // pieces that only exist in code: the liquid hero, the showreel player, the sticky case stack,
 // the swapping "Our work" pill, the jumping owl, the award tiles and the nav dropdowns.
+import { adaptPage } from "./fluid";
 import navServices from "./figma/dd-services.html?raw";
 import navWork from "./figma/dd-work.html?raw";
 import navAbout from "./figma/dd-about.html?raw";
@@ -1198,12 +1199,12 @@ function caseFigures(page: HTMLElement) {
 function openFigure(fig: HTMLElement) {
   const box = document.createElement("div");
   box.className = "fig-lightbox";
-  const w = fig.offsetWidth, h = fig.offsetHeight;
+  const w = Number(fig.dataset.dw) || fig.offsetWidth, h = Number(fig.dataset.dh) || fig.offsetHeight;
   const k = Math.min((window.innerWidth * 0.9) / w, (window.innerHeight * 0.88) / h, 1.6);
   const clone = fig.cloneNode(true) as HTMLElement;
   clone.classList.remove("case-fig", "is-hover");
   clone.classList.add("fig-in");
-  clone.style.cssText += `;position:relative;left:auto;top:auto;margin:0;width:${w}px;height:${h}px;flex-shrink:0;transform:scale(${k});`;
+  clone.style.cssText += `;position:relative;left:auto;top:auto;margin:0;width:${w}px;height:${h}px;zoom:1;flex-shrink:0;transform:scale(${k});`;
   qa(clone, "[data-bg]").forEach((el) => {
     el.style.backgroundImage = el.dataset.bg ?? "";
   });
@@ -1251,5 +1252,6 @@ export function prepSubpage(page: HTMLElement, kind: string) {
   entrances(page);
   if (kind.startsWith("case-studies-")) caseFigures(page);
   lazyImages(page);
+  adaptPage(page);
   return { heroCanvas: null as null | { mount: HTMLElement; src: string } };
 }
