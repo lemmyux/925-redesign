@@ -1,0 +1,1352 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Doto:SemiBold";
+  src: url("https://static.figma.com/font/Doto_ROND_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Instrument Sans:Bold Italic";
+  src: url("https://static.figma.com/font/InstrumentSans-Italic_wdth_wght__1") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Instrument Sans:Medium";
+  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Instrument Sans:Regular";
+  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Instrument Serif:Italic";
+  src: url("https://static.figma.com/font/InstrumentSerif-Italic_1") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Instrument Serif:Regular";
+  src: url("https://static.figma.com/font/InstrumentSerif-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans Math:Regular";
+  src: url("https://static.figma.com/font/NotoSansMath-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans Symbols2:Regular";
+  src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans Symbols:Medium";
+  src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Noto Sans Symbols:Regular";
+  src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans:Medium";
+  src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Noto Sans:Regular";
+  src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@layer base {
+  html {
+    background: #000;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #000;
+    /* clip (not hidden) so body is not a scroll container and sticky works */
+    overflow-x: clip;
+  }
+}
+
+.prototype-page {
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+/* Content is visible by default; only elements confirmed off-screen are hidden,
+   so the page never renders empty if the observer cannot run.
+   Every animation below uses only transform/opacity so scrolling stays on the compositor. */
+.prototype-page > div[data-name] {
+  transition: opacity 0.3s ease-out;
+}
+
+.prototype-page > div[data-name].is-out {
+  opacity: 0;
+}
+
+.hover-unclip {
+  overflow: visible !important;
+}
+
+.liquid-hero {
+  cursor: crosshair;
+  z-index: 1;
+}
+
+/* Figma 1942:4083: white fill with a 5px inside gradient stroke. The stroke's colours
+   (cream, taupe, rose, peach) rotate around the pill via an animatable angle. */
+@property --stroke-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 91.5deg;
+}
+
+.hero-primary-button {
+  background:
+    linear-gradient(#fcfcfc, #fcfcfc) padding-box,
+    conic-gradient(
+        from var(--stroke-angle),
+        #ffffcf 0%,
+        #a98d7e 25%,
+        #e2a98e 50%,
+        #ffc684 75%,
+        #ffffcf 100%
+      )
+      border-box;
+  animation: stroke-spin 3.2s linear infinite;
+}
+
+@keyframes stroke-spin {
+  to {
+    --stroke-angle: 451.5deg;
+  }
+}
+
+/* The two warm glows orbit the button on an ellipse, half a lap apart. */
+[data-node-id="1942:4081"] {
+  animation: glow-orbit-left 4s linear infinite;
+}
+
+[data-node-id="1942:4082"] {
+  animation: glow-orbit-right 4s linear infinite;
+}
+
+@keyframes glow-orbit-left {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  12.5% {
+    translate: 13px -14px;
+  }
+  25% {
+    translate: 45px -20px;
+  }
+  37.5% {
+    translate: 77px -14px;
+  }
+  50% {
+    translate: 90px 0;
+  }
+  62.5% {
+    translate: 77px 14px;
+  }
+  75% {
+    translate: 45px 20px;
+  }
+  87.5% {
+    translate: 13px 14px;
+  }
+}
+
+@keyframes glow-orbit-right {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  12.5% {
+    translate: -17px 14px;
+  }
+  25% {
+    translate: -58px 20px;
+  }
+  37.5% {
+    translate: -99px 14px;
+  }
+  50% {
+    translate: -116px 0;
+  }
+  62.5% {
+    translate: -99px -14px;
+  }
+  75% {
+    translate: -58px -20px;
+  }
+  87.5% {
+    translate: -17px -14px;
+  }
+}
+
+/* Hero proof points: divider draws down, then the number counts up (interactions.ts). */
+.liquid-hero [data-name="Stat"] [data-name="Divider"] {
+  transform-origin: top;
+  scale: 1 0;
+  transition: scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-hero [data-name="Stat"].is-counting [data-name="Divider"] {
+  scale: 1 1;
+}
+
+.liquid-hero [data-name="Stat"]:nth-child(2) [data-name="Divider"] {
+  transition-delay: 80ms;
+}
+
+.liquid-hero [data-name="Stat"]:nth-child(3) [data-name="Divider"] {
+  transition-delay: 160ms;
+}
+
+.liquid-hero [data-name="Stat"]:nth-child(4) [data-name="Divider"] {
+  transition-delay: 240ms;
+}
+
+/* Services image crossfade. */
+[data-name="Image · Product redesign"] {
+  overflow: hidden;
+}
+
+.service-image-incoming {
+  animation: service-image-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes service-image-in {
+  from {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+
+.liquid-hero [data-node-id="1942:4024"] {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.liquid-hero::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 14px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.76), #000 90%);
+  content: "";
+  pointer-events: none;
+}
+
+.liquid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.liquid-canvas.is-ready {
+  opacity: 1;
+}
+
+/* No clip-path in the hidden state: IntersectionObserver treats clipped text as invisible. */
+.reveal-text {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reveal-text.text-out {
+  opacity: 0;
+  transform: translate3d(0, 0.4em, 0);
+}
+
+.reveal-text.text-in {
+  transition-delay: var(--reveal-delay, 0ms);
+  transition-duration: 0.3s, 0.35s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Faster replay when content re-enters while scrolling back up. */
+.prototype-page[data-scroll-dir="up"] > div[data-name] {
+  transition-duration: 0.15s;
+}
+
+.prototype-page[data-scroll-dir="up"] .reveal-text.text-in {
+  transition-delay: 0ms;
+  transition-duration: 0.15s, 0.18s;
+}
+
+.marquee-track {
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track,
+.is-out .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee {
+  margin-block: -28px;
+  padding-block: 28px;
+}
+
+.case-marquee {
+  --marquee-duration: 24s;
+  /* Edge to edge like V1 classic: no fades, full viewport width. */
+  mask-image: none;
+  width: 100vw !important;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* Italic "work" overhangs its box; let the k show in full. */
+[data-node-id="1942:4166"] {
+  overflow: visible !important;
+}
+
+/* Blog cards: a true 2-column grid with equal cards, 1 column on small screens. */
+[data-node-id="1942:4637"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-node-id="1942:4637"] > [data-name="Article card"] {
+  width: auto !important;
+}
+
+@media (max-width: 1100px) {
+  [data-node-id="1942:4637"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gallery-marquee {
+  --marquee-duration: 34s;
+  height: auto !important;
+}
+
+[data-name^="Show reel"].is-visible [data-name="Player"] {
+  animation: player-float 6s ease-in-out infinite alternate;
+  box-shadow: 0 28px 80px rgba(225, 20, 56, 0.18);
+}
+
+.prototype-page > [data-name^="Show reel"].is-visible [data-name="Player"] > .showreel-frame {
+  animation: frame-change 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.showreel-thumb {
+  cursor: pointer;
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+.showreel-thumb.is-active {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(225, 20, 56, 0.24);
+}
+
+[data-name^="About"].is-visible [data-name="Intro"] > :not(p) {
+  animation: about-slide 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-name^="About"].is-visible [data-name^="Stat /"] {
+  animation: stat-load 4.8s ease-in-out infinite alternate;
+}
+
+[data-name^="About"].is-visible [data-name^="Stat /"]:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+[data-name^="About"].is-visible [data-name^="Stat /"]:nth-child(5) {
+  animation-delay: 600ms;
+}
+
+[data-name^="Case study"].is-visible [data-name^="Gallery card"] {
+  animation: card-wave 4.5s ease-in-out infinite alternate;
+}
+
+[data-name^="Case study"].is-visible [data-name^="Gallery card"]:nth-child(even) {
+  animation-delay: -2.25s;
+}
+
+[data-name^="Services"].is-visible [data-name^="Row"],
+[data-name^="Services"].is-visible [data-name="Service names"] > * {
+  animation: list-scan 4s ease-in-out infinite alternate;
+}
+
+[data-name^="Services"].is-visible [data-name^="Row"]:nth-child(2),
+[data-name^="Services"].is-visible [data-name="Service names"] > :nth-child(2) {
+  animation-delay: 120ms;
+}
+
+[data-name^="Services"].is-visible [data-name^="Row"]:nth-child(3),
+[data-name^="Services"].is-visible [data-name="Service names"] > :nth-child(3) {
+  animation-delay: 240ms;
+}
+
+[data-name^="Services"].is-visible [data-name^="Row"]:nth-child(4),
+[data-name^="Services"].is-visible [data-name="Service names"] > :nth-child(4) {
+  animation-delay: 360ms;
+}
+
+[data-name^="Services"].is-visible [data-name^="Row"]:nth-child(5),
+[data-name^="Services"].is-visible [data-name="Service names"] > :nth-child(5) {
+  animation-delay: 480ms;
+}
+
+[data-name^="Services"].is-visible [data-name^="Row"]:nth-child(6),
+[data-name^="Services"].is-visible [data-name="Service names"] > :nth-child(6) {
+  animation-delay: 600ms;
+}
+
+[data-name^="How we work"].is-visible [data-name^="Step"],
+[data-name^="How we work"].is-visible [data-name^="Phase"] {
+  animation: process-flow 5s ease-in-out infinite alternate;
+}
+
+[data-name^="Blog"].is-visible [data-name^="Card"],
+[data-name^="FAQ"].is-visible > div {
+  animation: content-wave 6s ease-in-out infinite alternate;
+}
+
+/* ---------- Interactive states: hover, press, focus ----------
+   Hover motion uses the individual `translate`/`scale` properties so it composes with
+   the looping keyframe animations (which own `transform`). */
+:is(
+  [data-name^="Button"],
+  [data-name="Primary"],
+  [data-name="Circle · +"],
+  [data-name="Prev"],
+  [data-name="Next"],
+  [data-name="Previous"],
+  [data-name="Fullscreen"],
+  [data-name^="Chip"],
+  [data-name="Tag"],
+  [data-name^="Gallery card"],
+  [data-name="Article card"],
+  [data-name^="Card /"],
+  [data-name^="Row ·"],
+  [data-name^="Item /"],
+  [data-name="Read link"],
+  [data-name="Links"] > p,
+  [data-name="Social"] > p,
+  [data-name="Filter"] > p,
+  [data-name^="Column ·"] > p,
+  [data-name^="Photo ·"],
+  .services-interactive [data-name="Numbers"] > *,
+  .services-interactive [data-name="Service names"] > *
+) {
+  cursor: pointer;
+}
+
+:is(
+  [data-name^="Button"],
+  [data-name="Primary"],
+  [data-name="Circle · +"],
+  [data-name="Prev"],
+  [data-name="Next"],
+  [data-name="Previous"],
+  [data-name="Fullscreen"]
+) {
+  transition:
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.18s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+:is([data-name^="Button"], [data-name="Primary"], [data-name="Circle · +"]):hover {
+  translate: 0 -3px;
+  box-shadow: 0 12px 32px rgba(225, 20, 56, 0.28);
+}
+
+:is([data-name^="Button"], [data-name="Circle · +"])[class*="border-[#39393b]"]:hover {
+  border-color: #fcfcfc;
+  background-color: rgba(252, 252, 252, 0.06);
+}
+
+:is(
+  [data-name="Prev"],
+  [data-name="Next"],
+  [data-name="Previous"],
+  [data-name="Fullscreen"]
+):hover {
+  scale: 1.1;
+}
+
+:is(
+  [data-name^="Button"],
+  [data-name="Primary"],
+  [data-name="Circle · +"],
+  [data-name="Prev"],
+  [data-name="Next"],
+  [data-name="Previous"],
+  [data-name="Fullscreen"],
+  [data-name^="Chip"],
+  [data-name="Tag"]
+):active {
+  translate: 0 0;
+  scale: 0.95;
+}
+
+:is([data-name="Previous"], [data-name="Circle · +"]),
+:is([data-name="Previous"], [data-name="Next"]):not([class*="bg-"]) {
+  border-radius: 999px;
+}
+
+/* Hero CTA: warm glow swells behind the gradient-stroke pill. */
+[data-node-id="1942:4081"],
+[data-node-id="1942:4082"] {
+  transition:
+    scale 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+[data-node-id="1942:4080"]:hover :is([data-node-id="1942:4081"], [data-node-id="1942:4082"]) {
+  scale: 1.3;
+}
+
+.has-ripple {
+  overflow: hidden;
+}
+
+.click-ripple {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.45);
+  opacity: 1;
+  pointer-events: none;
+  scale: 0;
+  animation: click-ripple 0.55s ease-out forwards;
+}
+
+@keyframes click-ripple {
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Text links: underline draws in from the left. */
+:is([data-name="Links"], [data-name="Social"], [data-name="Filter"], [data-name^="Column ·"])
+  > p::after {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is([data-name="Links"], [data-name="Social"], [data-name="Filter"], [data-name^="Column ·"])
+  > p:hover::after,
+[data-name="Filter"] > p.is-selected::after {
+  scale: 1 1;
+  transform-origin: left;
+}
+
+:is([data-name="Social"], [data-name^="Column ·"]) > p:hover {
+  color: #fcfcfc;
+}
+
+[data-name="Filter"].has-selection > p {
+  color: #6b6b69 !important;
+}
+
+[data-name="Filter"].has-selection > p:hover,
+[data-name="Filter"].has-selection > p.is-selected {
+  color: #fcfcfc !important;
+}
+
+/* Arrow links nudge diagonally. */
+[data-name="Read link"] [data-name="Arrow"] {
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is([data-name="Read link"], [data-name="Article card"]):hover [data-name="Arrow"] {
+  translate: 3px -3px;
+}
+
+/* Cards lift; their imagery zooms inside a clipped frame. */
+:is([data-name^="Gallery card"], [data-name="Article card"], [data-name^="Card /"]) {
+  transition:
+    translate 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+:is([data-name^="Gallery card"], [data-name="Article card"], [data-name^="Card /"]):hover {
+  translate: 0 -6px;
+}
+
+:is([data-name="Article card"], [data-name^="Card /"]):hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(225, 20, 56, 0.55),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+[data-name="Article card"]:hover {
+  background-color: #1f2022;
+}
+
+:is([data-name="Cover"], [data-name="Thumbnail"]) {
+  overflow: hidden;
+}
+
+:is([data-name="Cover"], [data-name="Thumbnail"]) img,
+[data-name^="Photo ·"] {
+  transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is([data-name^="Gallery card"], [data-name="Article card"]):hover
+  :is([data-name="Cover"], [data-name="Thumbnail"])
+  img {
+  scale: 1.07;
+}
+
+[data-name^="Photo ·"]:hover {
+  z-index: 1;
+  scale: 1.06;
+}
+
+/* Award ledger rows. */
+[data-name^="Row ·"] {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+[data-name^="Row ·"] > * {
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-name^="Row ·"]:hover {
+  border-color: #fcfcfc;
+  background-color: rgba(252, 252, 252, 0.03);
+}
+
+[data-name^="Row ·"]:hover > :first-child {
+  translate: 12px 0;
+}
+
+/* Services index: hovered/clicked row becomes the active service. */
+.services-interactive :is([data-name="Numbers"], [data-name="Service names"]) > * {
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-interactive :is([data-name="Numbers"], [data-name="Service names"]) > * :is(p, h2, h3) {
+  color: #6b6b69 !important;
+  transition:
+    color 0.2s ease,
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-interactive [data-name="Numbers"] > .is-active :is(p, h2, h3) {
+  color: #e11438 !important;
+}
+
+.services-interactive [data-name="Service names"] > .is-active :is(p, h2, h3) {
+  color: #fcfcfc !important;
+}
+
+.services-interactive [data-name="Service names"] > .is-active {
+  translate: 16px 0;
+}
+
+[data-name="Active service detail"].is-switching > :not([data-name^="Image"]) {
+  animation: detail-switch 0.18s ease-out both;
+}
+
+@keyframes detail-switch {
+  from {
+    opacity: 0.6;
+    translate: 0 4px;
+  }
+}
+
+/* Tags and form chips. */
+:is([data-name="Tag"], [data-name^="Chip"]) {
+  transition:
+    scale 0.18s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+[data-name="Tag"]:hover {
+  border-color: #fcfcfc;
+  background-color: rgba(252, 252, 252, 0.06);
+}
+
+[data-chip="off"] {
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px #d6d6d6 !important;
+  background: transparent !important;
+}
+
+[data-chip="off"]:hover {
+  box-shadow: inset 0 0 0 1px #171819 !important;
+}
+
+[data-chip="off"] p {
+  color: #171819 !important;
+}
+
+[data-chip="on"] {
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px #000 !important;
+  background: #000 !important;
+}
+
+[data-chip="on"] p {
+  color: #fcfcfc !important;
+}
+
+/* FAQ rows. */
+[data-name^="Item /"] [data-name="Row"] > p {
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-name^="Item /"]:hover [data-name="Row"] > p {
+  translate: 8px 0;
+}
+
+[data-name^="Icon /"] {
+  transition: rotate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-name="Item / closed"]:hover [data-name^="Icon /"] {
+  rotate: 90deg;
+}
+
+[data-name="Item / open"] [data-name="Answer"] {
+  max-height: 240px;
+  overflow: hidden;
+  transition:
+    max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+[data-name="Item / open"].is-collapsed [data-name="Answer"] {
+  max-height: 0;
+  opacity: 0;
+}
+
+[data-name="Icon / minus"]::after {
+  position: absolute;
+  top: 0;
+  left: 7.25px;
+  width: 1.5px;
+  height: 16px;
+  background: #fcfcfc;
+  content: "";
+  scale: 1 0;
+  transition: scale 0.25s ease;
+}
+
+.is-collapsed [data-name="Icon / minus"]::after {
+  scale: 1 1;
+}
+
+/* Form fields. */
+[data-name="Input"],
+[data-name="Email form"] {
+  transition: box-shadow 0.25s ease;
+}
+
+[data-name="Input"]:hover {
+  box-shadow: inset 0 0 0 1px #d6d6d6;
+}
+
+[data-name="Input"]:focus-within {
+  box-shadow: inset 0 0 0 1.5px #171819;
+}
+
+[data-name="Email form"]:focus-within {
+  box-shadow: 0 0 0 3px rgba(225, 20, 56, 0.35);
+}
+
+:is(
+  [data-name^="Button"],
+  [data-name="Primary"],
+  .showreel-thumb,
+  [data-name="Prev"],
+  [data-name="Next"]
+):focus-visible {
+  outline: 2px solid #e11438;
+  outline-offset: 3px;
+}
+
+/* How we work: steps play in sequence (stem rises, dots light, text appears). */
+.how-timeline [data-step] {
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    scale 0.15s ease,
+    translate 0.15s ease;
+}
+
+.how-timeline [data-step="stem"] {
+  scale: 1 0;
+  transform-origin: bottom;
+}
+
+.how-timeline [data-step="mark"] {
+  scale: 0.6;
+}
+
+/* Step labels are centred on their stem with Tailwind's -translate-x-1/2, which also
+   uses the `translate` property, so the -50% must be kept in every state. */
+.how-timeline [data-step="text"] {
+  translate: -50% 8px;
+}
+
+.how-timeline.is-playing [data-step] {
+  opacity: 1;
+  scale: 1;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.how-timeline.is-playing [data-step="stem"] {
+  transition-duration: 0.3s, 0.45s, 0s;
+  transition-delay: calc(var(--step) * 0.2s);
+}
+
+.how-timeline.is-playing [data-step="mark"] {
+  transition-duration: 0.25s, 0.3s, 0s;
+  transition-delay: calc(var(--step) * 0.2s + 0.25s);
+}
+
+.how-timeline.is-playing [data-step="text"] {
+  translate: -50% 0;
+  transition-duration: 0.3s, 0s, 0.35s;
+  transition-delay: calc(var(--step) * 0.2s + 0.32s);
+}
+
+.prototype-page[data-scroll-dir="up"] .how-timeline.is-playing [data-step] {
+  transition-delay: calc(var(--step) * 0.06s);
+}
+
+/* Pricing: "Add development" switch. Off state is the design asset; on state slides a
+   white knob across a red track. */
+[data-name="Add development"] {
+  cursor: pointer;
+}
+
+[data-name="Add development"]:focus-visible {
+  outline: 2px solid #e11438;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+[data-name^="Switch"] img {
+  transition: opacity 0.2s ease;
+}
+
+[data-name^="Switch"]::before,
+[data-name^="Switch"]::after {
+  position: absolute;
+  content: "";
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-name^="Switch"]::before {
+  inset: 0;
+  border-radius: 999px;
+  background: #e11438;
+}
+
+[data-name^="Switch"]::after {
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfcfc;
+}
+
+[data-name^="Switch"].is-on img {
+  opacity: 0;
+}
+
+[data-name^="Switch"].is-on::before,
+[data-name^="Switch"].is-on::after {
+  opacity: 1;
+}
+
+[data-name^="Switch"].is-on::after {
+  translate: 22px 0;
+}
+
+.price-bump {
+  animation: price-bump 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes price-bump {
+  from {
+    opacity: 0.3;
+    translate: 0 6px;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes player-float {
+  to {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes frame-change {
+  from {
+    opacity: 0;
+    transform: scale(1.06) translate3d(2%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes about-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stat-load {
+  from {
+    opacity: 0.62;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes card-wave {
+  to {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes list-scan {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(8px, -2px, 0);
+  }
+}
+
+@keyframes process-flow {
+  to {
+    transform: translate3d(6px, -5px, 0);
+  }
+}
+
+@keyframes content-wave {
+  to {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .prototype-page > div[data-name]:not(.liquid-hero) {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .liquid-hero [data-name="Logo"] {
+    left: 24px !important;
+  }
+
+  .liquid-hero [data-name="Nav"] {
+    display: none;
+  }
+
+  .liquid-hero [data-node-id="1942:4075"] {
+    left: 24px !important;
+    width: calc(100% - 48px) !important;
+  }
+
+  .liquid-hero [data-node-id="1942:4078"],
+  .liquid-hero [data-node-id="1942:4079"] {
+    width: 100% !important;
+  }
+
+  .liquid-hero [data-node-id="1942:4078"] span {
+    font-size: clamp(42px, 10vw, 64px) !important;
+  }
+
+  .liquid-hero [data-name="Proof points"] {
+    left: 24px !important;
+    width: calc(100% - 48px) !important;
+    transform: none !important;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .prototype-page > div[data-name],
+  .prototype-page > div[data-name].is-out {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reveal-text,
+  .reveal-text.text-out {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track,
+  [data-name].is-visible [data-name],
+  .showreel-frame,
+  .hero-primary-button,
+  [data-node-id="1942:4081"],
+  [data-node-id="1942:4082"] {
+    animation: none;
+  }
+
+  .liquid-hero [data-name="Stat"] [data-name="Divider"] {
+    scale: 1 1;
+  }
+
+  .how-timeline [data-step] {
+    opacity: 1;
+    scale: 1;
+    transition: none;
+  }
+
+  .how-timeline [data-step="text"] {
+    translate: -50% 0;
+  }
+}
+
+/* Retainer card is Signal red: plus icons go white (Figma 1992:1805). */
+[data-node-id="1980:8756"] [data-name="Plus"] img {
+  filter: brightness(0) invert(1);
+}
+
+/* How we work: the owl logo jumps step to step, forever */
+[data-name="Timeline"] .hop-x{position:absolute;left:0;top:0;width:24px;height:40px;pointer-events:none;z-index:3;animation:hopX 6s linear infinite}
+[data-name="Timeline"] .hop-y{width:24px;height:40px;animation:hopY 6s infinite}
+[data-name="Timeline"] .hop-ball{display:block;width:24px;height:40px;transform-origin:50% 100%;filter:drop-shadow(0 0 10px rgba(225,20,56,.55));animation:hopSquash 6s infinite}
+@keyframes hopX{0%,8%{transform:translateX(78px)}22%,28%{transform:translateX(318px)}42%,48%{transform:translateX(558px)}62%,68%{transform:translateX(798px)}82%,93%{transform:translateX(1038px)}93.1%,100%{transform:translateX(78px)}}
+@keyframes hopY{
+ 0%{transform:translateY(226px)}
+ 8%{transform:translateY(226px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 15%{transform:translateY(106px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 22%{transform:translateY(156px)}
+ 28%{transform:translateY(156px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 35%{transform:translateY(36px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 42%{transform:translateY(86px)}
+ 48%{transform:translateY(86px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 55%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 62%{transform:translateY(16px)}
+ 68%{transform:translateY(16px);animation-timing-function:cubic-bezier(.3,.8,.5,1)}
+ 75%{transform:translateY(-104px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 82%,93%{transform:translateY(-54px)}
+ 93.1%{transform:translateY(106px);animation-timing-function:cubic-bezier(.5,0,.7,.2)}
+ 100%{transform:translateY(226px)}}
+@keyframes hopSquash{
+ 0%,22%,42%,62%,82%{transform:scale(1.15,.85)} 3%,25%,45%,65%,85%{transform:scale(1)}
+ 88%{opacity:1;transform:scale(1)} 92%,93.1%{opacity:0;transform:scale(.4)} 95%{opacity:1;transform:scale(1)} 99%{transform:scale(1)} 100%{transform:scale(1.15,.85)}}
+@media (prefers-reduced-motion: reduce){[data-name="Timeline"] .hop-x,[data-name="Timeline"] .hop-y,[data-name="Timeline"] .hop-ball{animation:none}[data-name="Timeline"] .hop-x{transform:translateX(78px)}[data-name="Timeline"] .hop-y{transform:translateY(226px)}}
+
+/* Case study grid: hover arrow + image zoom */
+.work-card .work-cover img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover .work-cover img{transform:scale(1.04)}
+.work-card .work-arrow{transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1);backdrop-filter:blur(6px)}
+.work-card:hover .work-arrow{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (max-width:900px){.case-grid{grid-template-columns:1fr}}
+
+/* Award V14: tiles slide in one after another when they scroll into view, and reset when they leave. */
+.award-tile {
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.award-stagger.tiles-out .award-tile {
+  opacity: 0;
+  transform: translate3d(60px, 120px, 0);
+}
+.award-stagger.tiles-in .award-tile:nth-child(2) { transition-delay: 0.12s; }
+.award-stagger.tiles-in .award-tile:nth-child(3) { transition-delay: 0.24s; }
+.award-stagger.tiles-in .award-tile:nth-child(4) { transition-delay: 0.36s; }
+.prototype-page[data-scroll-dir="up"] .award-stagger.tiles-in .award-tile { transition-delay: 0s; transition-duration: 0.3s, 0.45s; }
+@media (prefers-reduced-motion: reduce) {
+  .award-tile, .award-stagger.tiles-out .award-tile { opacity: 1; transform: none; transition: none; }
+}
+
+/* Case study V7: Skarlo-style stacked cards. Each slot pins near the top; the next card rises
+   from 86% to full size and covers it, while the covered card tucks back to 94% at half opacity.
+   Transforms are written by setupCaseStack in interactions.ts. */
+.case-stack { display: flex; flex-direction: column; }
+.stack-slot {
+  position: sticky;
+  top: clamp(24px, calc(50vh - 301px), 140px);
+  height: 602px;
+  margin-bottom: 160px;
+}
+.stack-slot:last-child { margin-bottom: 0; }
+.stack-card { position: relative; transform-origin: 50% 0; will-change: transform; }
+/* Covered cards darken (Figma shows them at 50%) but stay opaque, so nothing shows through the pinned card. */
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+.stack-cover img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.stack-card:hover .stack-cover img { transform: scale(1.04); }
+.stack-btn { transition: transform 0.25s ease; }
+.stack-card:hover .stack-btn { transform: translateY(-2px); }
+
+/* "Our work" pill: Haptic pictures swap in place, one after another, on a timer that never stops. */
+.pill-flip .pill-img { opacity: 0; transition: opacity 0.18s ease; }
+.pill-flip .pill-img.is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-card { transform: none !important; opacity: 1 !important; }
+}
+
+/* ---- 2026-12-18: page built from the Figma export of 2444:202 ---- */
+html, body { background: #000; }
+body { overflow-x: hidden; }
+.prototype-page { width: 1440px; margin: 0 auto; display: flex; flex-direction: column; position: relative; }
+.prototype-page .f, .site-nav .f { position: relative; }
+.site-nav p, .site-nav h2, .site-nav h3 { margin: 0; }
+.prototype-page p, .prototype-page h2, .prototype-page h3 { margin: 0; }
+/* Below 1440 the whole artboard scales down, so the layout always matches Figma. */
+@media (max-width: 1439px) { .prototype-page, .site-nav { zoom: calc(100vw / 1440px); } }
+
+/* Nav (Figma 2573:207) pinned to the top with dropdown panels (2573:246 / 324 / 373). */
+.site-nav { position: fixed; z-index: 50; top: 0; left: 50%; translate: -50% 0; width: 1440px; height: 116px; padding: 33px 92px 0; pointer-events: none; transition: background .3s ease, height .3s ease, padding .3s ease; }
+.site-nav::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#000 0%, rgba(0,0,0,.85) 70%, rgba(0,0,0,0)); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.site-nav.is-scrolled { height: 96px; padding-top: 20px; }
+.site-nav.is-scrolled::before { opacity: 1; }
+.site-nav > * { pointer-events: auto; }
+.site-nav [data-name="Navigation / Desktop"] { position: relative !important; left: 0 !important; top: 0 !important; }
+.nav-link { cursor: pointer; transition: opacity .2s ease; }
+.nav-link p { transition: color .2s ease; }
+.nav-link:hover p, .nav-link.is-open p { color: #e11438 !important; }
+.nav-link.has-dropdown [data-name="Chevron"] { transition: transform .25s ease; }
+.nav-link.is-open [data-name="Chevron"] { transform: rotate(180deg); }
+.nav-panel { position: absolute; right: 92px; top: 99px; opacity: 0; visibility: hidden; translate: 0 -8px; transition: opacity .2s ease, translate .25s cubic-bezier(.22,1,.36,1), visibility 0s linear .25s; }
+.site-nav.is-scrolled .nav-panel { top: 86px; }
+.nav-panel.is-open { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.nav-panel .f:has(> [data-name="Index"]) { cursor: pointer; border-radius: 10px; transition: background-color .2s ease; }
+.nav-panel .f:has(> [data-name="Index"]):hover { background-color: rgba(252,252,252,.06); }
+.nav-panel .f:has(> [data-name="Index"]):hover [data-name="Title"] { color: #e11438 !important; }
+
+/* Showreel frame fades in on each swap. */
+.showreel-frame { animation: frameIn .45s ease both; }
+@keyframes frameIn { from { opacity: .35; } to { opacity: 1; } }
+.pill-flip { overflow: hidden; }
+.pill-flip .pill-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-name="Split headline"] { overflow: visible !important; }
+
+/* Mindset V3 (Figma 2640:1538): the gradient bar fills in left to right when the section arrives. */
+[data-name^="Mindset"] [data-name^="Segment"] { transform-origin: left; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .5s ease; }
+[data-name^="Mindset"].is-out [data-name^="Segment"] { transform: scaleX(0); opacity: 0; }
+[data-name^="Mindset"] [data-name^="Segment"]:nth-child(2) { transition-delay: .12s; }
+[data-name^="Mindset"] [data-name^="Segment"]:nth-child(3) { transition-delay: .24s; }
+[data-name^="Mindset"] [data-name^="Segment"]:nth-child(4) { transition-delay: .36s; }
+
+/* ---- 2026-12-18 fix pass ---- */
+/* How we work: Figma step texts are already placed on their stems (absolute left), so no -50%. */
+.how-timeline [data-step="text"]{translate:0 8px}
+.how-timeline.is-playing [data-step="text"]{translate:0 0}
+
+/* Hero CTA (Figma 2444:264): gradient ring + orbiting warm glows, as in the old V1. */
+.prototype-page .hero-primary-button{
+  background:linear-gradient(#fcfcfc,#fcfcfc) padding-box,
+    conic-gradient(from var(--stroke-angle),#ffffcf 0%,#a98d7e 25%,#e2a98e 50%,#ffc684 75%,#ffffcf 100%) border-box !important;
+  animation:stroke-spin 3.2s linear infinite;
+}
+[data-node-id="2444:262"]{animation:glow-orbit-left 4s linear infinite;transition:scale .25s cubic-bezier(.22,1,.36,1)}
+[data-node-id="2444:263"]{animation:glow-orbit-right 4s linear infinite;transition:scale .25s cubic-bezier(.22,1,.36,1)}
+[data-node-id="2444:261"]:hover :is([data-node-id="2444:262"],[data-node-id="2444:263"]){scale:1.3}
+
+/* Case study deck (Figma 2444:328): three cards stacked, rotating to the front on scroll. */
+.deck-card{position:absolute!important;left:0;top:0;transform-origin:50% 0;will-change:transform}
+.deck-card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit;z-index:5}
+
+/* Text micro animations on headings too (line rises out of a mask, like the old V1). */
+.prototype-page :is(h1,h2,h3).reveal-text{will-change:transform,opacity}
+
+@media (prefers-reduced-motion: reduce){
+  [data-node-id="2444:262"],[data-node-id="2444:263"],.prototype-page .hero-primary-button{animation:none}
+}
+/* Client logos and gallery circles never stop. */
+.marquee:hover .marquee-track{animation-play-state:running}
+/* The old V1 drift (process-flow) pulled the step labels off their stems. */
+.how-timeline [data-name^="Step"],.how-timeline [data-name^="Chip"]{animation:none!important}
+.marquee.loop-row{margin-block:0;padding-block:0}
+/* Lucide icons */
+.lucide-inline{display:inline-flex;vertical-align:-0.3em;margin:0 -.3em 0 -.32em}
+.lucide-inline svg{display:block}
+.lucide-box svg{display:block;flex-shrink:0}
+/* Testimonials loop */
+.t-nudge{transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform}
+.t-card [data-name="Accent bar"]{opacity:.55!important;transition:opacity .3s ease}
+.t-card:hover [data-name="Accent bar"]{opacity:1!important}
+[data-name^="Testimonials"] .marquee:hover .marquee-track{animation-play-state:paused}
+
+/* ---------- Other pages (prepSubpage) ---------- */
+/* The landing-only looping drifts must not run on the other pages (they shift Figma alignment). */
+.prototype-page:not([data-page="landing"]) :is([data-name^="Step"], [data-name^="Phase"], [data-name^="Card"], [data-name^="Row"], [data-name^="Stat /"], [data-name^="Gallery card"], [data-name="Service names"] > *, [data-name^="FAQ"] > div, [data-name="Intro"] > *) {
+  animation: none;
+}
+/* staggered cards / cells */
+.st-item {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--st-i, 0) * 80ms);
+}
+.st-pending > .st-item { opacity: 0; transform: translateY(40px); transition: none; }
+.img-reveal { transition: opacity 0.9s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.img-reveal.st-pending { opacity: 0; transform: scale(1.06); transition: none; }
+.prototype-page[data-scroll-dir="up"] .st-item { transition-delay: 0s; }
+/* hero artwork drifts slowly */
+.hero-drift { animation: hero-drift 16s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+@keyframes hero-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.07) translate3d(-1.2%, -1%, 0); } }
+.sub-hero > :not(.hero-drift) { animation: sub-hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes sub-hero-in { from { opacity: 0; transform: translateY(24px); } }
+/* FAQ accordion */
+.faq-item { cursor: pointer; }
+.faq-answer { overflow: hidden; transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+.faq-item:not(.is-open) .faq-answer { opacity: 0; margin-top: calc(-1 * var(--faq-gap, 0px)); }
+.faq-answer { transition-property: height, opacity, margin-top; }
+.faq-icon { position: relative; width: var(--faq-icon, 16px); height: var(--faq-icon, 16px); flex-shrink: 0; display: block; }
+.faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 12%; right: 12%; top: calc(50% - 0.75px); height: 1.5px; border-radius: 2px; background: #fcfcfc; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq-icon::after { transform: rotate(90deg); }
+.faq-item.is-open .faq-icon::after { transform: rotate(0deg); }
+.faq-item:hover .faq-icon::before, .faq-item:hover .faq-icon::after { background: #e11438; }
+/* links made from frames */
+[data-href]:focus-visible { outline: 2px solid #e11438; outline-offset: 4px; }
+.site-nav .nav-link.is-current > p, .site-nav .nav-link.is-current [data-name="Label"] { color: #e11438 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .st-pending > .st-item, .img-reveal.st-pending { opacity: 1; transform: none; }
+  .hero-drift, .sub-hero > * { animation: none; }
+}
+
+/* Services overview: round arrow that follows the cursor over a card image */
+.card-arrow{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#fcfcfc;pointer-events:none;scale:0;opacity:0;transition:scale .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+[data-name="Image"].is-hover .card-arrow{scale:1;opacity:1}
+@media (prefers-reduced-motion: reduce){.card-arrow{transition:none}}
+
+/* Service pages: use case accordion */
+.use-case{transition:left .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1)}
+.use-case .use-case-body{transition:opacity .35s ease .15s,translate .45s cubic-bezier(.22,1,.36,1) .15s}
+.use-case:not(.is-open) .use-case-body{opacity:0;translate:0 12px;pointer-events:none;transition-delay:0s;transition-duration:.15s}
+.use-case .use-case-icon{transition:opacity .25s ease}
+.use-case.is-open .use-case-icon{opacity:0}
+.use-case:not(.is-open):hover{filter:brightness(1.15)}
+@media (prefers-reduced-motion: reduce){.use-case,.use-case .use-case-body{transition:none}}
+
+/* Buttons: Figma's fixed-size pills centre their label; browser text metrics differ from Figma's, so centre it instead of relying on padding. */
+.prototype-page :is([data-name^="Button"], [data-name="Primary"], [data-name="Secondary"]):not(:has(> [data-name="Row"])) {
+  justify-content: center !important;
+  align-items: center !important;
+}
+.prototype-page [data-name="Primary"][data-node-id="2444:264"] { padding: 0 !important; }
+
+/* Case study figures: wipe in, layers rise in turn, tilt + glare on hover, click to enlarge */
+.case-fig {
+  cursor: zoom-in;
+  transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  clip-path: inset(0 0 0 0 round var(--fig-r, 0px));
+}
+.case-fig.is-hover { transition: transform 0.15s linear, clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+.case-fig:not(.fig-in) { clip-path: inset(18% 6% 0 6% round 24px); opacity: 0.2; transition: none; }
+.case-fig .fig-layer { transition: opacity 0.8s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1), translate 1s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(0.25s + var(--fl, 0) * 0.14s); }
+.case-fig:not(.fig-in) .fig-layer { opacity: 0; translate: 0 60px; transition: none; }
+.case-fig.is-hover .fig-layer { translate: calc((var(--ry, 0deg) / 1deg) * 1.4px) calc((var(--rx, 0deg) / 1deg) * -1.4px); transition-delay: 0s; transition-duration: 0.3s; }
+.fig-glare { position: absolute; inset: 0; pointer-events: none; z-index: 20; opacity: 0; transition: opacity 0.4s ease; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 60%); border-radius: inherit; }
+.case-fig.is-hover .fig-glare { opacity: 1; }
+.fig-lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0); backdrop-filter: blur(0px); cursor: zoom-out; transition: background 0.35s ease, backdrop-filter 0.35s ease; }
+.fig-lightbox.is-open { background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(8px); }
+.fig-lightbox-frame { position: relative; overflow: hidden; border-radius: 16px; opacity: 0; transform: scale(0.94); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.fig-lightbox.is-open .fig-lightbox-frame { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .case-fig, .case-fig:not(.fig-in), .case-fig .fig-layer { clip-path: none; opacity: 1; translate: none; transform: none; }
+}
