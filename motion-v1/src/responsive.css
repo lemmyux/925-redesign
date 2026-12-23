@@ -163,11 +163,11 @@
 @media (max-width: 1023px) {
   .prototype-page [data-name="Pricing cards"] { flex-direction: column !important; row-gap: 8px; }
   :where([data-page="landing"]) [data-name="Pricing cards"] > * { flex: none !important; width: 100%; }
-  /* Banner: the laptop sits whole above the text instead of behind it */
+  /* Banner: the phone mockup sits whole above the text instead of behind it */
   :where(.prototype-page) [data-name^="Footer V4"] > [data-name="Card"] { height: auto !important; background: #000 !important; }
   :where(.prototype-page) [data-name^="Footer V4"] > [data-name="Card"] > [data-name^="Photo"] { height: auto !important; aspect-ratio: 2.036; background-position: 50% 50% !important; }
   :where(.prototype-page) [data-name^="Footer V4"] > [data-name="Card"] > [data-name^="Shade"] { display: none; }
-  :where(.prototype-page) [data-name^="Footer V4"] [data-name="Copy"] { position: relative !important; left: 0 !important; bottom: 0; width: 100% !important; padding: calc(var(--inner) * .47) 48px 48px; }
+  :where(.prototype-page) [data-name^="Footer V4"] [data-name="Copy"] { position: relative !important; left: 0 !important; bottom: 0; width: 100% !important; padding: calc(var(--inner) * .491 + 40px) 48px 48px; }
 }
 
 @media (max-width: 767px) {
@@ -238,9 +238,9 @@
   :where([data-page="landing"]) [data-name^="Mindset"] :is([data-name^="Segment"], [data-name^="Rule 0"]):nth-child(2) { order: 2; }
   :where([data-page="landing"]) [data-name^="Mindset"] :is([data-name^="Segment"], [data-name^="Rule 0"]):nth-child(3) { order: 3; }
 
-  :where(.prototype-page) [data-name^="Footer V4"] > [data-name="Card"] > [data-name^="Photo"] { aspect-ratio: auto; height: 330px !important; background-position: 87% 50% !important; }
+  :where(.prototype-page) [data-name^="Footer V4"] > [data-name="Card"] > [data-name^="Photo"] { aspect-ratio: auto; height: 330px !important; background-position: 79% 50% !important; }
   :where(.prototype-page) [data-name^="Footer V4"] [data-name="Logo"] { left: 20px !important; top: 20px !important; }
-  :where(.prototype-page) [data-name^="Footer V4"] [data-name="Copy"] { padding: 300px 20px 24px; }
+  :where(.prototype-page) [data-name^="Footer V4"] [data-name="Copy"] { padding: 358px 20px 24px; }
   :where(.prototype-page) [data-name="Email form"] { width: 100% !important; padding-left: 18px !important; }
   :where(.prototype-page) [data-name="Email form"] > :first-child { min-width: 0; flex-shrink: 1 !important; font-size: 14px !important; }
 
