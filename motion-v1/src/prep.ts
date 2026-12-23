@@ -130,7 +130,7 @@ function burger(navEl: HTMLElement) {
     item("Home", BASE) +
     `<details><summary>Services</summary><div>${item("All services", BASE + "services/")}${services}</div></details>` +
     `<details><summary>Our work</summary><div>${cases}</div></details>` +
-    item("Outcomes", BASE + "outcomes/") + item("Pricing", BASE + "#pricing") + item("About us", BASE + "about/") + item("Blog", BASE + "blog/");
+    item("Outcomes", BASE + "outcomes/") + item("Pricing", BASE + "#pricing") + item("Blog", BASE + "blog/") + item("About us", BASE + "about/");
   const toggle = (open: boolean) => {
     document.documentElement.classList.toggle("nav-open", open);
     button.setAttribute("aria-expanded", String(open));
@@ -718,6 +718,7 @@ export function wireNav(current: string) {
     Services: BASE + "services/",
     Outcomes: BASE + "outcomes/",
     Pricing: current === "landing" ? "#Pricing" : BASE + "#pricing",
+    Blog: BASE + "blog/",
     "About us": BASE + "about/",
   };
   qa(bar, '[data-name="Links"] > *').forEach((l) => {
@@ -726,6 +727,7 @@ export function wireNav(current: string) {
     const active =
       (name === "Services" && current.startsWith("services")) ||
       (name === "Outcomes" && current === "outcomes") ||
+      (name === "Blog" && current.startsWith("blog")) ||
       (name === "About us" && current === "about");
     l.classList.toggle("is-current", active);
   });
