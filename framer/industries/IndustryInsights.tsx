@@ -13,7 +13,7 @@ const CSS = `
 `
 
 type Picture = { src: string; srcSet?: string; alt?: string }
-interface Props { kicker?: string; title?: string; text?: string; articles?: string; pictures?: { picture?: Picture }[]; link?: string; style?: CSSProperties }
+interface Props { kicker?: string; title?: string; text?: string; articles?: string; picture1?: Picture; picture2?: Picture; picture3?: Picture; picture4?: Picture; link?: string; style?: CSSProperties }
 
 /**
  * Four blog articles about one industry.
@@ -22,10 +22,11 @@ interface Props { kicker?: string; title?: string; text?: string; articles?: str
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1200
  */
-export default function IndustryInsights({ kicker = "Insights", title, text, articles, pictures = [], link, style }: Props) {
+export default function IndustryInsights({ kicker = "Insights", title, text, articles, picture1, picture2, picture3, picture4, link, style }: Props) {
+    const pictures = [picture1, picture2, picture3, picture4]
     const ref = useReveal<HTMLElement>()
     if (!title) return null
-    const cards = rows(articles).map(([name, category, date, slug], i) => ({ title: name, category, date, link: slug && `/blog/${slug}`, picture: pictures[i % Math.max(1, pictures.length)]?.picture }))
+    const cards = rows(articles).map(([name, category, date, slug], i) => ({ title: name, category, date, link: slug && `/blog/${slug}`, picture: pictures[i % 4] }))
     return (
         <section ref={ref} className="sv-925 in-insights" style={style}>
             <style dangerouslySetInnerHTML={{ __html: INDUSTRY_CSS + CSS }} />
@@ -49,6 +50,9 @@ addPropertyControls(IndustryInsights, {
     title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     articles: { type: ControlType.String, title: "Articles", displayTextArea: true, description: "One per line: Title | Category | Date | Address of the post after /blog/" },
-    pictures: { type: ControlType.Array, title: "Pictures", control: { type: ControlType.Object, controls: { picture: { type: ControlType.ResponsiveImage, title: "Picture" } } } },
+    picture1: { type: ControlType.ResponsiveImage, title: "Picture 1" },
+    picture2: { type: ControlType.ResponsiveImage, title: "Picture 2" },
+    picture3: { type: ControlType.ResponsiveImage, title: "Picture 3" },
+    picture4: { type: ControlType.ResponsiveImage, title: "Picture 4" },
     link: { type: ControlType.Link, title: "All articles" },
 })
