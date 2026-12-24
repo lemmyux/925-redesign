@@ -102,8 +102,9 @@ interface Props { title?: string; text?: string; accent?: boolean; style?: CSSPr
  */
 export default function ServiceHeading({ title, text, accent = true, style }: Props) {
     const ref = useReveal<HTMLDivElement>()
+    if (!title) return null
     return (
-        <div ref={ref} className="sv-925" style={{ ...style, background: "none", containerType: "normal" }}>
+        <div ref={ref} className="sv-925" style={{ ...style, background: "none" }}>
             <style dangerouslySetInnerHTML={{ __html: SERVICE_CSS }} />
             <h2 data-r="" className={accent ? "accent" : ""} style={{ fontSize: "clamp(42px, 4.5vw, 64px)", whiteSpace: "normal" }}>{styled(title)}</h2>
             {text && <p data-r="" style={{ marginTop: 24, color: "#ababab", "--i": 1 } as CSSProperties}>{text}</p>}
