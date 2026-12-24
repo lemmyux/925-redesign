@@ -100,9 +100,9 @@ export default function ServiceStudio({ kicker = "Who we are", title, text, stat
                     <ul>{clients.map(({ name, logo, both }) => <li key={name}>{logo?.src && <img src={logo.src} alt={both ? "" : name} loading="lazy" />}{(!logo?.src || both) && name}</li>)}</ul>
                 </div>
                 <ul className="awards">
-                    {rows(awards).map(([name, detail], i) => (
+                    {rows(awards).map(([name, detail, badge], i) => (
                         <li key={i} data-r="" style={{ "--i": i } as CSSProperties}>
-                            <div className="laurel" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" dangerouslySetInnerHTML={{ __html: LAUREL }} /><span>1x</span></div>
+                            <div className="laurel" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" dangerouslySetInnerHTML={{ __html: LAUREL }} /><span>{badge || "1x"}</span></div>
                             <div><h3>{name}</h3><p>{detail}</p></div>
                         </li>
                     ))}
@@ -120,5 +120,5 @@ addPropertyControls(ServiceStudio, {
     photo: { type: ControlType.ResponsiveImage, title: "Photo" },
     clientsLabel: { type: ControlType.String, title: "Clients label", defaultValue: "Among our clients:" },
     clients: { type: ControlType.Array, title: "Clients", control: { type: ControlType.Object, controls: { name: { type: ControlType.String, title: "Name" }, logo: { type: ControlType.ResponsiveImage, title: "Logo" }, both: { type: ControlType.Boolean, title: "Show name too", defaultValue: false } } } },
-    awards: { type: ControlType.String, title: "Awards", displayTextArea: true, description: "One per line: Award | Title won" },
+    awards: { type: ControlType.String, title: "Awards", displayTextArea: true, description: "One per line: Award | Title won | Number in the laurel (1x if left out)" },
 })
