@@ -52,7 +52,7 @@ export default function ServiceHero({ title, text, tags, citedLabel, cited, butt
             <div className="inner">
                 <svg className="owl" viewBox="0 -4 27 44" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{ __html: OWL }} />
                 <h1 style={delay(1)}>{styled(title)}</h1>
-                <p className="text" style={delay(2)}>{text}</p>
+                {text && <p className="text" style={delay(2)}>{text}</p>}
                 {tags && <ul className="tags" style={delay(3)}>{tags.split(",").map((tag) => <li key={tag}>{tag.trim()}</li>)}</ul>}
                 <div className="buttons" style={delay(4)}>
                     <Go to="#book-call" className="button red">{button}</Go>
