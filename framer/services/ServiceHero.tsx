@@ -72,7 +72,7 @@ export default function ServiceHero({ title, text, tags, citedLabel, cited, butt
 }
 
 addPropertyControls(ServiceHero, {
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     tags: { type: ControlType.String, title: "Tags", description: "Separate with commas" },
     citedLabel: { type: ControlType.String, title: "Row label" },

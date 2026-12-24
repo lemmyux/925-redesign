@@ -72,7 +72,7 @@ export default function ServiceCompare({ kicker = "Comparison", title, ourName, 
 
 addPropertyControls(ServiceCompare, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "Comparison" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     ourName: { type: ControlType.String, title: "Our card", description: "Word | word in the pill" },
     ourPoints: { type: ControlType.String, title: "Our points", displayTextArea: true, description: "One per line" },
     theirName: { type: ControlType.String, title: "Other card", description: "Word | word in the pill" },

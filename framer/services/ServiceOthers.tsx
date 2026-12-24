@@ -30,7 +30,7 @@ export default function ServiceOthers({ kicker = "Other services", title, text, 
             <style dangerouslySetInnerHTML={{ __html: SERVICE_CSS + CSS }} />
             <div className="inner">
                 <div className="top">
-                    <Head kicker={kicker} title={title} accent width={960} />
+                    <Head kicker={kicker} title={title} width={960} />
                     <p data-r="">{text}</p>
                     <span className="count" data-r="" aria-hidden="true">({String(services.length).padStart(2, "0")})</span>
                 </div>
@@ -44,7 +44,7 @@ const picture = (title: string) => ({ type: ControlType.ResponsiveImage, title }
 
 addPropertyControls(ServiceOthers, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "Other services" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     current: { type: ControlType.String, title: "Hide", description: "Name of the service this page is about" },
     services: {

@@ -7,7 +7,7 @@ export const SERVICE_CSS = `
 .sv-925 h1, .sv-925 h2, .sv-925 h3, .sv-925 p, .sv-925 ul, .sv-925 ol { margin: 0; padding: 0; list-style: none; }
 .sv-925 h2 { font: 400 64px/1.05 "Instrument Serif", serif; letter-spacing: -.03em; white-space: pre-line; text-wrap: balance; color: #fcfcfc; }
 .sv-925 h2 em { font-style: italic; }
-.sv-925 .accent em, .sv-925 h2.all-red { color: #e11438; }
+.sv-925 em.red, .sv-925 h2.all-red { color: #e11438; }
 .sv-925 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #39393b; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: #d6d6d6; }
 .sv-925 .pill::before { content: ""; width: 6px; height: 6px; background: #e11438; }
 .sv-925 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
@@ -38,9 +38,9 @@ export const SERVICE_CSS = `
 export const rows = (value?: string): string[][] =>
     (value || "").split(/\n|\|\|/).map((line) => line.trim()).filter(Boolean).map((line) => line.split("|").map((part) => part.trim()))
 
-/** Words between *asterisks* turn italic. */
+/** Words between *asterisks* turn italic, between **double asterisks** italic and red. */
 export const styled = (value?: string): ReactNode[] =>
-    (value || "").split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part))
+    (value || "").split(/(\*\*.+?\*\*|\*.+?\*)/s).map((part, i) => (i % 2 ? <em key={i} className={part.startsWith("**") ? "red" : undefined}>{part.replace(/\*/g, "")}</em> : part))
 
 export const isCanvas = () => RenderTarget.current() === RenderTarget.canvas
 
@@ -76,14 +76,14 @@ export function Go({ to, className, children }: { to: string; className?: string
     return <a href={to} className={className} onClick={scroll}>{children}</a>
 }
 
-export interface HeadProps { kicker?: string; title?: string; text?: string; note?: string; accent?: boolean; allRed?: boolean; width?: number; button?: "none" | "red" | "white"; buttonLabel?: string }
+export interface HeadProps { kicker?: string; title?: string; text?: string; note?: string; allRed?: boolean; width?: number; button?: "none" | "red" | "white"; buttonLabel?: string }
 
-export function Head({ kicker, title, text, note, accent, allRed, width = 756, button = "none", buttonLabel = "Book a session" }: HeadProps) {
+export function Head({ kicker, title, text, note, allRed, width = 756, button = "none", buttonLabel = "Book a session" }: HeadProps) {
     return (
         <div className="head">
             <div>
                 {kicker && <div data-r=""><span className="pill">{kicker}</span></div>}
-                <h2 data-r="" className={allRed ? "all-red" : accent ? "accent" : ""} style={{ maxWidth: width, "--i": 1 } as CSSProperties}>{styled(title)}</h2>
+                <h2 data-r="" className={allRed ? "all-red" : ""} style={{ maxWidth: width, "--i": 1 } as CSSProperties}>{styled(title)}</h2>
             </div>
             {(text || note) && <div className="side" data-r="" style={{ "--i": 2 } as CSSProperties}>{text && <p>{text}</p>}{note && <p>{note}</p>}</div>}
             {button !== "none" && <div data-r="" style={{ "--i": 2 } as CSSProperties}><Go to="#book-call" className={`button ${button}`}>{buttonLabel}</Go></div>}
@@ -91,7 +91,7 @@ export function Head({ kicker, title, text, note, accent, allRed, width = 756, b
     )
 }
 
-interface Props { title?: string; text?: string; accent?: boolean; style?: CSSProperties }
+interface Props { title?: string; text?: string; style?: CSSProperties }
 
 /**
  * A heading with an italic part and a short text, for use inside a section.
@@ -100,20 +100,19 @@ interface Props { title?: string; text?: string; accent?: boolean; style?: CSSPr
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 440
  */
-export default function ServiceHeading({ title, text, accent = true, style }: Props) {
+export default function ServiceHeading({ title, text, style }: Props) {
     const ref = useReveal<HTMLDivElement>()
     if (!title) return null
     return (
         <div ref={ref} className="sv-925" style={{ ...style, background: "none" }}>
             <style dangerouslySetInnerHTML={{ __html: SERVICE_CSS }} />
-            <h2 data-r="" className={accent ? "accent" : ""} style={{ fontSize: "clamp(42px, 4.5vw, 64px)", whiteSpace: "normal" }}>{styled(title)}</h2>
+            <h2 data-r="" style={{ fontSize: "clamp(42px, 4.5vw, 64px)", whiteSpace: "normal" }}>{styled(title)}</h2>
             {text && <p data-r="" style={{ marginTop: 24, color: "#ababab", "--i": 1 } as CSSProperties}>{text}</p>}
         </div>
     )
 }
 
 addPropertyControls(ServiceHeading, {
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
-    accent: { type: ControlType.Boolean, title: "Red italic", defaultValue: true },
 })

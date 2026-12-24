@@ -114,7 +114,7 @@ export default function ServiceStudio({ kicker = "Who we are", title, text, stat
 
 addPropertyControls(ServiceStudio, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "Who we are" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     stats: { type: ControlType.String, title: "Numbers", displayTextArea: true, description: "One per line: 50+ | Title | Text" },
     photo: { type: ControlType.ResponsiveImage, title: "Photo" },

@@ -33,7 +33,7 @@ interface Props { kicker?: string; title?: string; text?: string; steps?: string
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1200
  */
-export default function ServiceApproach({ kicker = "Our approach", title, text, steps, gate = "Review gate", style }: Props) {
+export default function ServiceApproach({ kicker, title, text, steps, gate = "Review gate", style }: Props) {
     const ref = useReveal<HTMLElement>()
     const list = useRef<HTMLOListElement>(null)
     const hovering = useRef(false)
@@ -67,7 +67,7 @@ export default function ServiceApproach({ kicker = "Our approach", title, text, 
         <section ref={ref} id="our-approach" className="sv-925 sv-approach" style={style}>
             <style dangerouslySetInnerHTML={{ __html: SERVICE_CSS + CSS }} />
             <div className="inner">
-                <Head kicker={kicker} title={title} text={text} />
+                <Head kicker={kicker || "Our approach"} title={title} text={text} />
                 <div className="body">
                     <div className="detail" aria-hidden="true" style={{ "--y": `${top}px` } as CSSProperties}>
                         <b>{String(active + 1).padStart(2, "0")}</b> <small>/{String(items.length).padStart(2, "0")}</small>
@@ -91,7 +91,7 @@ export default function ServiceApproach({ kicker = "Our approach", title, text, 
 
 addPropertyControls(ServiceApproach, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "Our approach" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     steps: { type: ControlType.String, title: "Steps", displayTextArea: true, description: "One per line: Word | Text | Output" },
     gate: { type: ControlType.String, title: "Small pill", defaultValue: "Review gate" },

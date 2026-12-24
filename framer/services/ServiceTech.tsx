@@ -28,7 +28,7 @@ interface Props { kicker?: string; title?: string; text?: string; note?: string;
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1200
  */
-export default function ServiceTech({ kicker = "Technology we use", title, text, note, items, style }: Props) {
+export default function ServiceTech({ kicker, title, text, note, items, style }: Props) {
     const ref = useReveal<HTMLElement>()
     const id = useId()
     if (!title) return null
@@ -36,7 +36,7 @@ export default function ServiceTech({ kicker = "Technology we use", title, text,
         <section ref={ref} className="sv-925 sv-tech" style={style}>
             <style dangerouslySetInnerHTML={{ __html: SERVICE_CSS + CSS }} />
             <div className="inner">
-                <Head kicker={kicker} title={title} text={text} note={note} accent />
+                <Head kicker={kicker || "Technology we use"} title={title} text={text} note={note} />
                 <ul>
                     {rows(items).map(([name, detail], i) => (
                         <li key={i} data-r="" style={{ "--i": i } as CSSProperties}>
@@ -57,7 +57,7 @@ export default function ServiceTech({ kicker = "Technology we use", title, text,
 
 addPropertyControls(ServiceTech, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "Technology we use" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     note: { type: ControlType.String, title: "Small text", displayTextArea: true },
     items: { type: ControlType.String, title: "Items", displayTextArea: true, description: "One per line: Title | Text" },

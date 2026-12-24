@@ -33,7 +33,7 @@ interface Props { kicker?: string; title?: string; cards?: string; style?: CSSPr
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1200
  */
-export default function ServiceProblems({ kicker = "The problem", title, cards, style }: Props) {
+export default function ServiceProblems({ kicker, title, cards, style }: Props) {
     const ref = useReveal<HTMLElement>()
     if (!title) return null
     return (
@@ -44,7 +44,7 @@ export default function ServiceProblems({ kicker = "The problem", title, cards, 
                 <path d={PLANE} transform="translate(973 397)" />
             </svg>
             <div className="inner">
-                <Head kicker={kicker} title={title} width={640} button="white" />
+                <Head kicker={kicker || "The problem"} title={title} width={640} button="white" />
                 <ol className="cards">
                     {rows(cards).map(([name, text], i) => (
                         <li key={i} className={i === 3 ? "wide" : ""} data-r="" style={{ "--i": i % 3 } as CSSProperties}>
@@ -60,6 +60,6 @@ export default function ServiceProblems({ kicker = "The problem", title, cards, 
 
 addPropertyControls(ServiceProblems, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "The problem" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     cards: { type: ControlType.String, title: "Cards", displayTextArea: true, description: "One per line: Title | Text" },
 })

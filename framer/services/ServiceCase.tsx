@@ -38,7 +38,7 @@ export default function ServiceCase({ kicker = "Case study", title, text, pictur
         <section ref={ref} className="sv-925 sv-case" style={style}>
             <style dangerouslySetInnerHTML={{ __html: SERVICE_CSS + CSS }} />
             <div className="inner">
-                <Head kicker={kicker} title={title} text={text} accent />
+                <Head kicker={kicker} title={title} text={text} />
                 <ul className="strip">
                     {[picture1, picture2, picture3].map((picture, i) => picture?.src && (
                         <li key={i} data-r="" style={{ "--i": i } as CSSProperties}>
@@ -48,9 +48,9 @@ export default function ServiceCase({ kicker = "Case study", title, text, pictur
                     ))}
                 </ul>
                 <div className="foot small" data-r="">
-                    <div><span>{project}</span><span>Case study</span></div>
+                    <div>{rows(project)[0]?.map((line) => <span key={line}>{line}</span>)}</div>
                     <div className="muted">{(work || "").split(",").map((item) => <span key={item}>{item.trim()}</span>)}</div>
-                    {link && <Link href={link}><a>{linkLabel}<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h8v8M3 11l8-8" /></svg></a></Link>}
+                    {link && <Link href={link}><a>{linkLabel || "Read the case study"}<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h8v8M3 11l8-8" /></svg></a></Link>}
                 </div>
             </div>
         </section>
@@ -59,13 +59,13 @@ export default function ServiceCase({ kicker = "Case study", title, text, pictur
 
 addPropertyControls(ServiceCase, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "Case study" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     picture1: { type: ControlType.ResponsiveImage, title: "Picture 1" },
     picture2: { type: ControlType.ResponsiveImage, title: "Picture 2" },
     picture3: { type: ControlType.ResponsiveImage, title: "Picture 3" },
     captions: { type: ControlType.String, title: "Captions", displayTextArea: true, description: "One per line: Project | Work" },
-    project: { type: ControlType.String, title: "Project" },
+    project: { type: ControlType.String, title: "Project", description: "Name | Line below it" },
     work: { type: ControlType.String, title: "Work", description: "Separate with commas" },
     link: { type: ControlType.Link, title: "Link" },
     linkLabel: { type: ControlType.String, title: "Link text", defaultValue: "Read the case study" },

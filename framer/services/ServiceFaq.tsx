@@ -40,7 +40,7 @@ export default function ServiceFaq({ title, text, questions, style }: Props) {
 }
 
 addPropertyControls(ServiceFaq, {
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
     questions: { type: ControlType.String, title: "Questions", displayTextArea: true, description: "One per line: Question | Answer" },
 })

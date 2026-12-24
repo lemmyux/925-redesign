@@ -1,5 +1,6 @@
-import { useState, type CSSProperties } from "react"
-import { addPropertyControls, ControlType } from "framer"
+import { useState, type CSSProperties, type ReactNode } from "react"
+// @ts-ignore Link is what Framer's own pages use for internal links
+import { addPropertyControls, ControlType, Link } from "framer"
 import { Go, Head, rows, SERVICE_CSS, useReveal } from "./ServiceParts.tsx"
 
 const ICONS = ["<g transform=\"translate(0.90 1.65)\"><path d=\"M0.60 0.59H15.60V11.09H6.60L2.85 14.09V11.09H0.60V0.59Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g>", "<path d=\"M3 15l.8-3.4L12 3.4a1.8 1.8 0 0 1 2.6 2.6L6.4 14.2 3 15Z\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "<g transform=\"translate(2.40 2.40)\"><path d=\"M0.59 6.59C0.59 2.84 3.59 0.59 6.59 0.59C8.84 0.59 11.1 2.09 11.85 3.59\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g><g transform=\"translate(10.65 1.65)\"><path d=\"M4.34 0.59V4.34H0.59\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g><g transform=\"translate(3.15 8.40)\"><path d=\"M11.85 0.59C11.85 4.34 8.85 6.59 5.85 6.59C3.60 6.59 1.35 5.09 0.60 3.59\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g><g transform=\"translate(2.40 11.40)\"><path d=\"M0.59 4.34V0.59H4.34\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g>", "<g transform=\"translate(0.90 0.90)\"><path d=\"M8.09 0.59C12.22 0.59 15.6 3.97 15.6 8.09C15.6 12.22 12.22 15.59 8.09 15.59C3.97 15.59 0.59 12.22 0.59 8.09C0.59 3.97 3.97 0.59 8.09 0.59Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g><g transform=\"translate(8.40 4.65)\"><path d=\"M0.59 0.59V4.34L3.59 5.84\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g>", "<g transform=\"translate(1.65 1.65)\"><path d=\"M0.59 0.59H5.84V5.84H0.59V0.59Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g><g transform=\"translate(9.90 1.65)\"><path d=\"M0.59 0.59H5.84V5.84H0.59V0.59Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g><g transform=\"translate(1.65 9.90)\"><path d=\"M0.59 0.59H5.84V5.84H0.59V0.59Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g><g transform=\"translate(9.90 9.90)\"><path d=\"M0.59 0.59H5.84V5.84H0.59V0.59Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"></path></g>"]
@@ -46,6 +47,11 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .sv-925.sv-cases .wave { animation: none; } .sv-925.sv-cases .card, .sv-925.sv-cases .body { transition: none !important; } }
 `
 
+/** Opens the page given in the card, or scrolls to the approach section. */
+function CardLink({ page, children }: { page?: string; children: ReactNode }) {
+    return page ? <Link href={page}><a>{children}</a></Link> : <Go to="#our-approach">{children}</Go>
+}
+
 interface Props { kicker?: string; title?: string; text?: string; items?: string; open?: number; linkLabel?: string; wave?: { src: string; alt?: string }; style?: CSSProperties }
 
 /**
@@ -55,7 +61,7 @@ interface Props { kicker?: string; title?: string; text?: string; items?: string
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1200
  */
-export default function ServiceUseCases({ kicker = "Use cases", title, text, items, open = 2, linkLabel = "See how it works", wave, style }: Props) {
+export default function ServiceUseCases({ kicker, title, text, items, open = 2, linkLabel = "See how it works", wave, style }: Props) {
     const ref = useReveal<HTMLElement>()
     const [active, setActive] = useState(open - 1)
     if (!title) return null
@@ -64,9 +70,9 @@ export default function ServiceUseCases({ kicker = "Use cases", title, text, ite
             <style dangerouslySetInnerHTML={{ __html: SERVICE_CSS + CSS }} />
             {wave?.src && <img className="wave" src={wave.src} alt="" loading="lazy" />}
             <div className="inner">
-                <Head kicker={kicker} title={title} text={text} accent />
+                <Head kicker={kicker || "Use cases"} title={title} text={text} />
                 <div className="cards" data-r="">
-                    {rows(items).map(([name, detail], i) => {
+                    {rows(items).map(([name, detail, label, page], i) => {
                         const [band, at] = BANDS[i % BANDS.length]
                         return (
                             <div key={i} className={i === active ? "card is-open" : "card"} style={{ "--band": band, "--at": `${at}%` } as CSSProperties}>
@@ -74,7 +80,7 @@ export default function ServiceUseCases({ kicker = "Use cases", title, text, ite
                                 <svg className="icon" viewBox="0 0 18 18" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS[i % ICONS.length] }} />
                                 <div className="body">
                                     <p>{detail}</p>
-                                    <Go to="#our-approach"><svg viewBox="0 0 16 16" fill="none" stroke="#e11438" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.3 7.3 14.7 1.3 10 14.7 7.3 8.7 1.3 7.3ZM7.3 8.7 14.7 1.3" /></svg>{linkLabel}</Go>
+                                    <CardLink page={page}><svg viewBox="0 0 16 16" fill="none" stroke="#e11438" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.3 7.3 14.7 1.3 10 14.7 7.3 8.7 1.3 7.3ZM7.3 8.7 14.7 1.3" /></svg>{label || linkLabel}</CardLink>
                                 </div>
                             </div>
                         )
@@ -87,9 +93,9 @@ export default function ServiceUseCases({ kicker = "Use cases", title, text, ite
 
 addPropertyControls(ServiceUseCases, {
     kicker: { type: ControlType.String, title: "Label", defaultValue: "Use cases" },
-    title: { type: ControlType.String, title: "Title", description: "Put *asterisks* around the italic part" },
+    title: { type: ControlType.String, title: "Title", description: "*italic*, **italic and red**" },
     text: { type: ControlType.String, title: "Text", displayTextArea: true },
-    items: { type: ControlType.String, title: "Cards", displayTextArea: true, description: "One per line: Title | Text" },
+    items: { type: ControlType.String, title: "Cards", displayTextArea: true, description: "One per line: Title | Text | Link text | Page address (the last two are optional)" },
     open: { type: ControlType.Number, title: "Open first", defaultValue: 2, min: 1, max: 5, step: 1, displayStepper: true },
     linkLabel: { type: ControlType.String, title: "Link", defaultValue: "See how it works" },
     wave: { type: ControlType.ResponsiveImage, title: "Background" },
