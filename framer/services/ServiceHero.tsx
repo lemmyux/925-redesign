@@ -14,7 +14,7 @@ const CSS = `
 .sv-925.sv-hero .inner { display: flex; flex-direction: column; align-items: center; padding: 180px 40px 56px; }
 .sv-925.sv-hero .inner > * { animation: sv-hero-in 1s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i, 0) * .08s); }
 .sv-925.sv-hero .owl { width: 27px; height: 44px; overflow: visible; }
-.sv-925.sv-hero h1 { max-width: 1140px; margin-top: 24px; font: 400 80px/1 "Instrument Serif", serif; letter-spacing: -.03em; text-wrap: balance; }
+.sv-925.sv-hero h1 { max-width: 1140px; margin-top: 24px; font: 400 80px/1 "Instrument Serif", serif; letter-spacing: -.03em; text-wrap: balance; white-space: pre-line; }
 .sv-925.sv-hero h1 em { font-style: italic; }
 .sv-925.sv-hero .text { max-width: 780px; margin-top: 24px; font-size: 18px; color: rgba(255,255,255,.72); }
 .sv-925.sv-hero .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; margin-top: 24px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: rgba(252,252,252,.6); }
@@ -28,7 +28,7 @@ const CSS = `
 .sv-925.sv-hero .cited li { padding-right: 64px; font-size: 24px; font-weight: 500; line-height: 1.3; }
 @keyframes sv-hero-loop { to { transform: translateX(-25%); } }
 @container (max-width: 1023px) { .sv-925.sv-hero .inner { padding: 160px 40px 48px; } .sv-925.sv-hero h1 { font-size: 64px; } }
-@container (max-width: 600px) { .sv-925.sv-hero .inner { padding: 132px 20px 40px; } .sv-925.sv-hero h1 { font-size: 46px; } .sv-925.sv-hero .text { font-size: 16px; } .sv-925.sv-hero .tags { gap: 8px 20px; } .sv-925.sv-hero .cited li { padding-right: 40px; font-size: 20px; } }
+@container (max-width: 600px) { .sv-925.sv-hero .inner { padding: 132px 20px 40px; } .sv-925.sv-hero h1 { font-size: 46px; white-space: normal; } .sv-925.sv-hero .text { font-size: 16px; } .sv-925.sv-hero .tags { gap: 8px 20px; } .sv-925.sv-hero .cited li { padding-right: 40px; font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .sv-925.sv-hero .art, .sv-925.sv-hero .inner > *, .sv-925.sv-hero .track { animation: none; } }
 `
 
