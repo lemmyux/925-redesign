@@ -2,6 +2,7 @@
 // it adds the hooks the motion layer (interactions.ts + index.css) looks for, and builds the
 // pieces that only exist in code: the liquid hero, the showreel player, the sticky case stack,
 // the swapping "Our work" pill, the jumping owl, the award tiles and the nav dropdowns.
+import { setupNotFound } from "./notFound";
 import { blogPage, postUrl } from "./blog";
 import { adaptPage } from "./fluid";
 import navServices from "./figma/dd-services.html?raw";
@@ -1273,7 +1274,15 @@ export function prepSubpage(page: HTMLElement, kind: string) {
   if (kind.startsWith("case-studies-")) caseFigures(page);
   qa(page, '[data-name="Red strip"]').forEach((strip) => marquee(strip, 32, 40));
   lazyImages(page);
+  // The 404 section is hand-written with its own small-screen rules, so adaptPage() must not touch it.
+  const missing = kind === "404" ? q(page, ":scope > .nf") : null;
+  const after = missing?.nextSibling ?? null;
+  missing?.remove();
   adaptPage(page);
+  if (missing) {
+    page.insertBefore(missing, after);
+    setupNotFound(missing);
+  }
   fillBlog?.();
   return { heroCanvas: null as null | { mount: HTMLElement; src: string } };
 }

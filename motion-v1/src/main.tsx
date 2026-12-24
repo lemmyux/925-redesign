@@ -7,6 +7,7 @@ import "./index.css";
 import "./responsive.css";
 import "./fluid.css";
 import "./blog.css";
+import "./notFound.css";
 import { articlePage } from "./blog";
 
 // Inertia smooth scrolling on every page (off for people who ask for reduced motion).
