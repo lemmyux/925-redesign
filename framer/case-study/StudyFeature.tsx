@@ -25,7 +25,7 @@ interface Props { feature?: number; features?: string; captions?: string; points
  */
 export default function StudyFeature({ feature = 1, features, captions, points, picture1, picture2, picture3, picture4, style }: Props) {
     const ref = useReveal<HTMLElement>()
-    const [title, text, layout = ""] = rows(features)[feature - 1] || []
+    const [title, text, layout = "", label] = rows(features)[feature - 1] || []
     if (!title) return null
     const cards = rows(points).find(([id]) => Number(id) === feature)?.slice(1) || []
     const pictures = [picture1, picture2, picture3, picture4]
@@ -42,7 +42,7 @@ export default function StudyFeature({ feature = 1, features, captions, points, 
         <section ref={ref} className="cs-925 st-925 st-feature" style={style}>
             <style dangerouslySetInnerHTML={{ __html: STUDY_CSS + CSS }} />
             <div className="inner">
-                <div data-r=""><span className="pill">Feature {two(feature)}</span><h2>{styled(title)}</h2><p className="lead">{text}</p></div>
+                <div data-r=""><span className="pill">{label || `Feature ${two(feature)}`}</span><h2>{styled(title)}</h2><p className="lead">{text}</p></div>
                 <div className="media">
                     {cards.length > 0 && <ol className="points">{cards.map((card, i) => <li key={i} data-r="" style={{ "--i": i } as CSSProperties}><span className="n" aria-hidden="true">{two(i + 1)}</span><p>{card}</p></li>)}</ol>}
                     {media}
@@ -54,7 +54,7 @@ export default function StudyFeature({ feature = 1, features, captions, points, 
 
 addPropertyControls(StudyFeature, {
     feature: { type: ControlType.Number, title: "Feature", defaultValue: 1, min: 1, step: 1, displayStepper: true },
-    features: { type: ControlType.String, title: "Features", displayTextArea: true, description: "One per line: Title | Text | full, pair" },
+    features: { type: ControlType.String, title: "Features", displayTextArea: true, description: "One per line: Title | Text | full, pair | Label (optional)" },
     captions: { type: ControlType.String, title: "Captions", displayTextArea: true, description: "One per line: 2.1 | Text (feature 2, picture 1)" },
     points: { type: ControlType.String, title: "Cards", displayTextArea: true, description: "One per line: 6 | Card | Card | Card (feature 6)" },
     picture1: { type: ControlType.ResponsiveImage, title: "Picture 1" },

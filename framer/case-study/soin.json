@@ -1,0 +1,104 @@
+{
+  "number": "04",
+  "title": "How we helped SOIN Global design two Web3 products, a creator marketplace and an attention market, across 8 product areas",
+  "text": "SOIN Global is an AI-powered social intelligence platform for Web3. Between July and November 2025, 925 Studios designed both of its products: a Talent Marketplace that connects brands with verified creators, and an Attention Market that reads crypto conversations before they go mainstream.",
+  "tags": "Product design, UX research, Web3, Dashboards",
+  "facts": "Client | SOIN Global\nIndustry | Web3 · Social intelligence\nServices | Product discovery, UX research, Product & web design, Pitch deck\nYear | 2025",
+  "about": "SOIN Global is an AI-powered social intelligence platform for Web3. We designed it in two phases, from product discovery and UX research to the final product and web design.\nPhase one, the Talent Marketplace, connects brands and startups with verified influencers (KOLs), using smart contracts for secure payments and AI analytics to match and optimise campaigns. Phase two, the Attention Market, analyses Twitter/X conversations, creators, tokens and narratives so traders, investors, researchers and Web3 teams can spot opportunities early.\nBoth answer the same problem: people making business and market decisions with incomplete information.",
+  "badge": "Jul to Nov 2025 · two product phases",
+  "numbers": "2 | products in one platform\n8 | product areas designed\n4 | creator ranking categories",
+  "outcome": "From vanity metrics to decisions people can trust.",
+  "outcomeText": "Across both products, reputation, engagement quality and context replace follower counts. SOIN becomes a decision-support system that shows what is happening in the market, and why.",
+  "quote": "Analytics become valuable only when users understand what actions to take next.",
+  "person": "Lead designer · project takeaway",
+  "role": "",
+  "features": "A brand dashboard built for decisions. | Brands needed visibility across many campaigns at once. We put high-level KPIs first and let teams drill into campaign analytics when they need them. Campaign status, reputation and payment transparency stay visible to reinforce trust. | full, pair | Talent Marketplace\nA performance hub for creators, not an analytics page. | Creators see the metrics that win them work: engagement quality, campaign history, earnings, audience insights and influence score. Grouped sections balance a quick overview with deeper analysis. | pair, full | Talent Marketplace\nOne source of truth for every campaign. | Status, milestones, deliverables, payments and deadlines sit together through the whole collaboration. When something goes wrong, a dispute opens with its full context: history, submitted work, payments and messages. | full, full | Talent Marketplace\nAn intelligence hub, not a wall of charts. | The Attention Market dashboard leads with market trends, audience sentiment, engagement quality and AI insights. Each modular card carries one insight, and the dark interface saves status colours for real changes. | full, pair, full | Attention Market\nToken profiles that explain the why. | Each token pairs market data with social intelligence: sentiment, engagement trends, liquidity, transaction activity and AI insights. Overall health comes first, supporting detail after. | full, pair | Attention Market\nInfluence measured beyond follower counts. | Creator profiles show audience behaviour, engagement quality, influence metrics and activity patterns. In the marketplace, leaderboards rank creators by engagement quality, campaign performance, reputation and consistency. | full, pair, full | Attention Market",
+  "points": "",
+  "captions": "",
+  "faq": "What is SOIN Global? | An AI-powered social intelligence platform for Web3. It connects brands with verified creators and helps traders, investors and teams see how crypto conversations move markets.\nWhy tell two products as one case study? | Both phases share one goal and one visual language: helping people decide with better information, using trust signals and context instead of vanity metrics.\nWhat did 925 Studios deliver? | Product discovery, UX research, pitch deck design, and product and web design for both the Talent Marketplace and the Attention Market.\nHow did blockchain shape the design? | Parts of the platform run on smart contracts, so we worked closely with developers to keep payment and dispute flows realistic while staying simple to use.\nHow does the platform stay scalable? | Reusable components, a modular card layout and consistent spacing let new AI models, metrics and datasets slot in without a redesign.",
+  "related": "Clona, VitaShield, Arentha",
+  "seoTitle": "SOIN Case Study: Web3 Product Design | 925 Studios",
+  "seoDescription": "How 925 Studios designed SOIN Global’s two Web3 products, a creator marketplace and an attention market, across 8 product areas.",
+  "pictures": {
+    "cover": [
+      "cover",
+      "SOIN brand dashboard with campaign spending, order charts and finished Twitter campaigns"
+    ],
+    "1.1": [
+      "f1-1",
+      "SOIN home screen with trending influencers, top Telegram groups and AI suggestions"
+    ],
+    "1.2": [
+      "f1-2",
+      "Dashboard cards for YouTube likes, campaign conversation rate and campaign history"
+    ],
+    "1.3": [
+      "f1-3",
+      "Most engaging content types card with a coloured half-circle chart"
+    ],
+    "2.1": [
+      "f2-1",
+      "SOIN personal dashboard intro with an order type pie chart"
+    ],
+    "2.2": [
+      "f2-2",
+      "Creator profile with top posts, past collaborations and prices per platform"
+    ],
+    "2.3": [
+      "f2-3",
+      "Creator profile in SOIN with follower, post and campaign success numbers"
+    ],
+    "3.1": [
+      "f3-1",
+      "Campaign page with details on the left and a work progress timeline on the right"
+    ],
+    "3.2": [
+      "f3-2",
+      "SOIN messages between a brand and a creator about a campaign"
+    ],
+    "4.1": [
+      "f4-1",
+      "Creators metrics screen with a grid of token cards"
+    ],
+    "4.2": [
+      "f4-2",
+      "Grid of creator cards with smart engagement numbers"
+    ],
+    "4.3": [
+      "f4-3",
+      "Sentiment vs engagement chart with green, yellow, grey and red bars"
+    ],
+    "4.4": [
+      "f4-4",
+      "Top topics screen with an impressions chart and matching Twitter posts"
+    ],
+    "5.1": [
+      "f5-1",
+      "Bitcoin token profile with price, smart money and early signal charts"
+    ],
+    "5.2": [
+      "f5-2",
+      "Green bar chart of token activity over 24 hours"
+    ],
+    "5.3": [
+      "f5-3",
+      "Transaction analysis card comparing buys and sells by timeframe"
+    ],
+    "6.1": [
+      "f6-1",
+      "Creator intelligence profile with sentiment chart and audience intent score"
+    ],
+    "6.2": [
+      "f6-2",
+      "Engagement efficiency gauge showing 35.1% per 1,000 followers"
+    ],
+    "6.3": [
+      "f6-3",
+      "Token sentiment bubbles for BASE, ETH and BNB above a creator post"
+    ],
+    "6.4": [
+      "f6-4",
+      "Creator leaderboard with a podium for the top three"
+    ]
+  }
+}
