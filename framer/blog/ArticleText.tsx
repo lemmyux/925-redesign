@@ -40,7 +40,7 @@ ${T} table.framer-text :is(td, th) p.framer-text { margin: 0; --framer-font-size
 ${T} table.framer-text td:first-child p.framer-text { font-size: 16px; line-height: 1.6; letter-spacing: -.01em; font-weight: 500; color: #fcfcfc; }
 ${T} table.framer-text tr:first-child p.framer-text, ${T} table.framer-text th p.framer-text { font-size: 12px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; font-weight: 500; color: #ababab; }
 ${T} table.framer-text tr:first-child p.framer-text strong { color: inherit; }
-@media (min-width: 1200px) { ${T} > figure.framer-table-wrapper[data-wide] { width: 860px; max-width: none; margin-left: -110px; margin-right: -110px; } }
+@media (min-width: 1200px) { ${T}:not([data-row]) > figure.framer-table-wrapper[data-wide] { width: 860px; max-width: none; margin-left: -110px; margin-right: -110px; } }
 ${T} > [data-art="lead"].framer-text { font-size: 20px; line-height: 1.5; color: #fcfcfc; margin-bottom: 32px; }
 ${T} > [data-art="meta"].framer-text { font-size: 14px; line-height: 1.5; letter-spacing: 0; color: #ababab; margin-bottom: 12px; }
 ${T} > [data-art="tldr"].framer-text { margin: 0; padding: 32px 32px 24px; border: 1px solid rgba(252, 252, 252, .1); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgba(252, 252, 252, .06); font-size: 24px; line-height: 1.2; font-weight: 500; color: #e11438; }
@@ -51,7 +51,7 @@ ${T} > [data-art="contents"].framer-text li.framer-text > ul.framer-text { margi
 ${T} > [data-art="quick"].framer-text { margin: 0 0 32px; padding: 4px 0 4px 24px; border-left: 2px solid #e11438; }
 ${T} > blockquote[data-art="pull"].framer-text { margin: 40px 0 64px; padding: 0; border: 0; text-align: center; }
 ${T} > blockquote[data-art="pull"].framer-text, ${T} > blockquote[data-art="pull"].framer-text * { font-family: "Instrument Serif", serif; font-weight: 400; font-style: normal; font-size: 48px; line-height: 1.1; letter-spacing: -.03em; text-align: center; color: #fcfcfc; }
-@media (min-width: 1200px) { ${T} > blockquote[data-art="pull"].framer-text { margin-left: -110px; margin-right: -110px; } }
+@media (min-width: 1200px) { ${T}:not([data-row]) > blockquote[data-art="pull"].framer-text { margin-left: -110px; margin-right: -110px; } }
 ${T} > [data-art="q"].framer-text { position: relative; margin: 0; padding: 20px 44px 20px 0; border-top: 1px solid #39393b; font-size: 16px; line-height: 1.6; cursor: pointer; }
 ${T} > [data-art="q"].framer-text::before, ${T} > [data-art="q"].framer-text::after { content: ""; position: absolute; right: 4px; top: 32px; width: 12px; height: 2px; background: #fcfcfc; transition: rotate .3s ease, background .3s ease; }
 ${T} > [data-art="q"].framer-text::after { rotate: 90deg; }
@@ -198,6 +198,7 @@ export default function ArticleText({ title = "", label = "Share", row = false, 
     useEffect(() => {
         const root = findText(ref.current)
         if (!root) return
+        root.toggleAttribute("data-row", row)
         dress(root)
         const watcher = new MutationObserver(() => dress(root))
         watcher.observe(root, { childList: true })
