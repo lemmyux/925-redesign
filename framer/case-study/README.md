@@ -8,4 +8,4 @@ Copies of the code used on `/case-study` (branch "Case study" in the 925 Studios
 
 `StudyHero`, `StudyAbout`, `StudyFeature` (one per feature), `StudyFaq` and `StudyRelated` build `/case-study/:slug` from the fields of the CMS collection "Projects"; `StudyParts` holds what they share. `arentha.json`, `scope.json`, `vitashield.json` and `soin.json` are copies of what is filled in for each project. A project without a "Case study title" keeps its old page.
 
-List fields hold one item per line, with parts separated by `|`. Words between `*asterisks*` are italic, between `**double asterisks**` italic and red. In "Features" the third part is the picture layout: `full` takes one picture, `pair` takes two; a fourth part is an optional label shown instead of "Feature 01".
+List fields hold one item per line, with parts separated by `|`. Words between `*asterisks*` are italic, between `**double asterisks**` italic and red. In "Features" the third part is the picture layout: `full` takes one picture, `pair` takes two; a fourth part is an optional label shown instead of "Feature 01". In "About the project" a first line starting with `# ` replaces the heading.

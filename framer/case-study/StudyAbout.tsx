@@ -32,6 +32,8 @@ interface Props { heading?: string; text?: string; badge?: string; numbers?: str
 export default function StudyAbout({ heading = "About the project", text, badge, numbers, outcome, outcomeText, quote, person, role, style }: Props) {
     const ref = useReveal<HTMLElement>()
     if (!text) return null
+    const [first, ...rest] = rows(text)
+    const own = first?.[0]?.startsWith("# ") ? first[0].slice(2) : undefined
     const facts = rows(numbers)
     const words = (quote || "").trim().replace(/^["“”]+|["“”]+$/g, "")
     return (
@@ -39,8 +41,8 @@ export default function StudyAbout({ heading = "About the project", text, badge,
             <style dangerouslySetInnerHTML={{ __html: STUDY_CSS + CSS }} />
             <div className="inner">
                 <div className="columns">
-                    <div className="left" data-r=""><span className="pill">About</span><h2>{heading}</h2>{badge && <span className="chip">{badge}</span>}</div>
-                    <div className="right" data-r="" style={{ "--i": 1 } as CSSProperties}>{rows(text).map(([line], i) => <p key={i}>{line}</p>)}</div>
+                    <div className="left" data-r=""><span className="pill">{own ? "About the project" : "About"}</span><h2>{own || heading}</h2>{badge && <span className="chip">{badge}</span>}</div>
+                    <div className="right" data-r="" style={{ "--i": 1 } as CSSProperties}>{(own ? rest : rows(text)).map(([line], i) => <p key={i}>{line}</p>)}</div>
                 </div>
                 {facts.length > 0 && <div className="numbers">{facts.map(([value, label], i) => <div key={i} data-r="" style={{ "--i": i } as CSSProperties}><p className="n">{value}</p><p>{label}</p></div>)}</div>}
                 {outcome && <div className="outcome" data-r=""><span className="pill">The outcome</span><h2>{styled(outcome)}</h2><p className="lead">{outcomeText}</p></div>}
@@ -52,7 +54,7 @@ export default function StudyAbout({ heading = "About the project", text, badge,
 
 addPropertyControls(StudyAbout, {
     heading: { type: ControlType.String, title: "Heading", defaultValue: "About the project" },
-    text: { type: ControlType.String, title: "About", displayTextArea: true, description: "One paragraph per line" },
+    text: { type: ControlType.String, title: "About", displayTextArea: true, description: "One paragraph per line. A first line starting with # replaces the heading" },
     badge: { type: ControlType.String, title: "Badge" },
     numbers: { type: ControlType.String, title: "Numbers", displayTextArea: true, description: "One per line: Number | Text" },
     outcome: { type: ControlType.String, title: "Outcome", description: "*italic*, **italic and red**" },
