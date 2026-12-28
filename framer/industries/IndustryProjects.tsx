@@ -7,6 +7,7 @@ const CSS = `
 .sv-925.in-projects .strip { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
 .sv-925.in-projects .strip a { display: block; color: inherit; text-decoration: none; }
 .sv-925.in-projects .cover { height: 300px; overflow: hidden; border-radius: 4px; background: #171819; }
+.sv-925.in-projects .strip.two .cover { height: auto; aspect-ratio: 3 / 2; }
 .sv-925.in-projects .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22,1,.36,1); }
 @media (hover: hover) { .sv-925.in-projects .strip li:hover img { scale: 1.05; } }
 .sv-925.in-projects .small, .sv-925.in-projects h3 { font: 500 12px/16px "Instrument Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
@@ -25,7 +26,7 @@ type Picture = { src: string; srcSet?: string; alt?: string }
 interface Props { kicker?: string; title?: string; text?: string; projects?: string; picture1?: Picture; picture2?: Picture; picture3?: Picture; picture4?: Picture; work?: string; link?: string; style?: CSSProperties }
 
 /**
- * Three or four projects from one industry side by side, with a link to all the work.
+ * Two to four projects from one industry side by side, with a link to all the work.
  *
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight auto
@@ -41,12 +42,12 @@ export default function IndustryProjects({ kicker, title, text, projects, pictur
             <style dangerouslySetInnerHTML={{ __html: INDUSTRY_CSS + CSS }} />
             <div className="inner">
                 <Head kicker={kicker} title={title} text={text} />
-                <ul className={list.length === 3 ? "strip three" : "strip"} style={{ "--cols": Math.min(4, list.length) } as CSSProperties}>
+                <ul className={list.length === 2 ? "strip two" : list.length === 3 ? "strip three" : "strip"} style={{ "--cols": Math.min(4, list.length) } as CSSProperties}>
                     {list.map(([name, type, alt, page], i) => {
                         const picture = pictures[i]
                         const card = (
                             <>
-                                <div className="cover">{picture?.src && <img src={picture.src} srcSet={picture.srcSet} sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 380px" alt={alt || picture.alt || name} loading="lazy" />}</div>
+                                <div className="cover">{picture?.src && <img src={picture.src} srcSet={picture.srcSet} sizes={`(max-width: 600px) 100vw, (max-width: 1023px) 50vw, ${list.length === 2 ? 720 : 380}px`} alt={alt || picture.alt || name} loading="lazy" />}</div>
                                 <h3>{name}</h3>
                                 <p className="small">{type}</p>
                             </>
