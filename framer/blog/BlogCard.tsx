@@ -13,6 +13,7 @@ const CSS = `
 .bl-card .date { margin-top: 24px; }
 .bl-card h3 { margin-top: 8px; font: 500 24px/1.2 "Instrument Sans", sans-serif; letter-spacing: -.02em; }
 .bl-card h3 a { background: linear-gradient(#e11438, #e11438) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
+.bl-card h3[data-r] { translate: none !important; }
 .bl-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .bl-card .text { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #ababab; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .bl-card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
