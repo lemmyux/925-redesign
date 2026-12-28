@@ -43,7 +43,7 @@ export default function StudyHero({ number, name, title, text, tags, facts, cove
             <div className="inner">
                 <div className="top">
                     {back ? <Link href={back}>{all}</Link> : all}
-                    <p className="small kicker" data-r="">{number && <span className="n">({number})</span>}Case study · {name}</p>
+                    <p className="small kicker" data-r="">{number && <span className="n">({number})</span>}{["Case study", (name || "").length <= 40 && name].filter(Boolean).join(" · ")}</p>
                     <h1 data-r="" style={{ "--i": 1 } as CSSProperties}>{styled(title)}</h1>
                     <p className="intro" data-r="" style={{ "--i": 2 } as CSSProperties}>{text}</p>
                     <div data-r="" style={{ "--i": 3 } as CSSProperties}>{link ? <Link href={link}>{label}</Link> : label}</div>
