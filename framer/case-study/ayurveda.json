@@ -1,0 +1,108 @@
+{
+  "number": "06",
+  "title": "How we helped Ayurveda Sofia Clinic lift booking conversions 66% in three months, from 1.8% to 3%",
+  "text": "925 Studios redesigned Ayurveda Sofia Clinic’s website and booking flow in 8 weeks. We mapped every screen, cut the ones that never earned a click, and rebuilt the site around one action: getting a consultation booked.",
+  "tags": "Web design, Healthcare, Booking flow, Site architecture",
+  "facts": "Client | Ayurveda Sofia Clinic\nIndustry | Healthcare · Wellness clinic\nServices | Site architecture, Web design, Booking flow\nYear | 2026",
+  "about": "# A clinic whose website got in the way of its bookings.\nAyurveda Sofia Clinic offers Ayurvedic examinations, therapies, treatment packs and detox retreats, plus an online shop and gift vouchers. The old website had all of it, and that was the problem: cluttered navigation, unclear flows and screens that did nothing for bookings.\nWe mapped every screen on the site, sorted the essential from the decorative, and rebuilt the architecture from the clinic’s feedback. Then we designed the new website and a three-step booking flow around one action: getting a consultation booked.\nThe site has to explain an unfamiliar practice and still keep booking one tap away, so both jobs share every page.",
+  "badge": "Website redesign · Booking flow",
+  "numbers": "66% | more bookings in three months, 1.8% to 3%\n8 | weeks from site map to final designs\n3 | steps to book a consultation",
+  "outcome": "Booking conversion up from 1.8% to 3% in three months.",
+  "outcomeText": "With the detours gone, the path from the home page to a booked consultation got shorter and clearer. In the three months after launch, booking conversion rose 66%, and the clinic met every goal it set for the redesign, including more users and a smoother appointment workflow.",
+  "quote": "925Studios were exceptional from the start in generating the site architecture, wireframing and generating beautiful final designs.",
+  "person": "Marti Gisbert",
+  "role": "Product Manager, Ayurveda Sofia Clinic",
+  "features": "We mapped every screen, then cut the ones nobody needed. | The old site had grown page by page: methods, examinations, therapies, treatments, prices, products and articles, each with its own route. We mapped all of it, kept the pages that help someone decide or book, and folded the rest into fewer, clearer sections. | full, pair | Site architecture\nA home page with two ways in: consult or browse. | The hero opens on the clinic’s promise and offers two clear choices: get a consultation, or see the therapies. A slim banner keeps the detox retreat visible without crowding the page. | pair, full | Home · Mobile\nA menu that works like the clinic’s front desk. | Therapies, packs, how the clinic works and the online shop come first. Learning content, the about page, gift vouchers and log in sit below, and the free-call number and a consultation button stay in the menu at all times. | full, pair | Navigation\nBooking a consultation in three steps. | The booking flow is split into three short steps with a progress bar, so patients always know how much is left. The personal details step says why it asks: personalised visit instructions and appointment reminders. | full, pair, full | Booking\nTherapies and packs, priced up front. | Each therapy explains what happens in the session and what it costs, and treatment packs show their saving, up to 20% off, before anyone has to ask. | full, pair | Therapies & packs\nA shop, gift vouchers and retreats on the same path to booking. | The online shop, gift vouchers and the detox retreat each got a clear place in the new structure, and each still leads back to a consultation. | full, pair, full | Shop, vouchers & retreats",
+  "points": "",
+  "captions": "cover | Home, menu and booking on mobile, in the clinic’s forest green.",
+  "faq": "What is Ayurveda Sofia Clinic? | An Ayurveda clinic offering examinations, therapies, treatment packs and detox retreats, with an online shop and gift vouchers.\nWhat did 925 Studios design? | The site architecture, the full website redesign and the booking flow.\nHow long did the redesign take? | 8 weeks, from mapping the old site to final designs.\nWhat changed after the redesign? | Booking conversion rose 66% in three months, from 1.8% to 3%.\nWhy remove screens instead of redesigning them? | The fastest conversion win was cutting steps that existed for internal reasons and never earned a click. Redesigning them would only have made the same detour look better.",
+  "related": "Arentha, VitaShield, Clona",
+  "seoTitle": "Ayurveda Sofia Case Study: Clinic Website | 925 Studios",
+  "seoDescription": "How 925 Studios redesigned Ayurveda Sofia Clinic’s website and booking flow in 8 weeks and lifted booking conversions 66% in three months.",
+  "pictures": {
+    "cover": [
+      "cover",
+      "Three phones with the Ayurveda Sofia Clinic home page, menu and booking calendar"
+    ],
+    "1.1": [
+      "f1-1",
+      "Two pages of the old clinic website beside the new How we work and About us pages"
+    ],
+    "1.2": [
+      "f1-2",
+      "Old clinic website: the reservation form and the about page"
+    ],
+    "1.3": [
+      "f1-3",
+      "New About us page with the clinic’s mission, beside the Learn page with articles"
+    ],
+    "2.1": [
+      "f2-1",
+      "Mobile home page with a free online consultation banner and two buttons"
+    ],
+    "2.2": [
+      "f2-2",
+      "Mobile home page with the detox retreat banner and two buttons"
+    ],
+    "2.3": [
+      "f2-3",
+      "Three phones showing the home page from the hero to the closing call to action"
+    ],
+    "3.1": [
+      "f3-1",
+      "New home page, the old site’s menu and the new menu on three phones"
+    ],
+    "3.2": [
+      "f3-2",
+      "New menu with therapies, packs, a free-call number and a consultation button"
+    ],
+    "3.3": [
+      "f3-3",
+      "Old clinic menu with a long list of dropdowns"
+    ],
+    "4.1": [
+      "f4-1",
+      "Booking flow on four phones: personal details, time, payment and confirmation"
+    ],
+    "4.2": [
+      "f4-2",
+      "Booking calendar for April beside the personal details step"
+    ],
+    "4.3": [
+      "f4-3",
+      "Payment step with Apple Pay, Google Pay and card, beside the confirmed booking"
+    ],
+    "4.4": [
+      "f4-4",
+      "Time selection, confirmed booking and tips to prepare for the visit"
+    ],
+    "5.1": [
+      "f5-1",
+      "Therapies list, a therapy page with prices and the personal details step"
+    ],
+    "5.2": [
+      "f5-2",
+      "Nasya Therapy page with prices for one, three or five sessions"
+    ],
+    "5.3": [
+      "f5-3",
+      "Complete Wellness Package page with a reduced price"
+    ],
+    "6.1": [
+      "f6-1",
+      "Online gift voucher flow: start, details, delivery format and date"
+    ],
+    "6.2": [
+      "f6-2",
+      "Gift voucher step for the recipient’s name, email and language"
+    ],
+    "6.3": [
+      "f6-3",
+      "Gift voucher step to add a title and a personal message"
+    ],
+    "6.4": [
+      "f6-4",
+      "Gift box flow: delivery format, amount, payment and gift sent"
+    ]
+  }
+}
