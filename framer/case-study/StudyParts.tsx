@@ -49,9 +49,11 @@ interface FigureProps { picture?: Picture; caption?: { number: string; text: str
 /** A picture shown whole, with an optional numbered caption. */
 export function Figure({ picture, caption, sizes = "(max-width: 1220px) 100vw, 1140px", first, i = 0 }: FigureProps) {
     if (!picture?.src) return null
+    // Framer puts the size of a picture in its address: with it the space is kept free until the picture has loaded
+    const [, width, height] = picture.src.match(/[?&]width=(\d+)&height=(\d+)/) || []
     return (
         <figure data-r="" style={{ "--i": i } as CSSProperties}>
-            <div className="frame"><img src={picture.src} srcSet={picture.srcSet} sizes={sizes} alt={picture.alt || caption?.text || ""} loading={first ? "eager" : "lazy"} decoding="async" /></div>
+            <div className="frame"><img width={width} height={height} src={picture.src} srcSet={picture.srcSet} sizes={sizes} alt={picture.alt || caption?.text || ""} loading={first ? "eager" : "lazy"} decoding="async" /></div>
             {caption && <figcaption><span className="n">{caption.number}</span>{caption.text}</figcaption>}
         </figure>
     )
