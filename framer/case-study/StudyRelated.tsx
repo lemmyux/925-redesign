@@ -5,22 +5,22 @@ import { useReveal, type Project } from "./CaseParts.tsx"
 import { STUDY_CSS, styled } from "./StudyParts.tsx"
 
 const CSS = `
-.st-related .inner { padding-bottom: 100px; }
-.st-related .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.st-related .head h2 { max-width: 756px; }
-.st-related .head > p { flex: 0 0 360px; line-height: 1.6; }
-.st-related ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 64px 0 0; padding: 0; list-style: none; }
-.st-related .cover { height: 300px; overflow: hidden; border-radius: 4px; background: #171819; }
-.st-related .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22,1,.36,1); }
-@media (hover: hover) { .st-related a:hover .cover img { scale: 1.05; } }
-.st-related li a { display: block; }
-.st-related h3 { margin-top: 16px; font: inherit; }
-.st-related .foot { display: flex; justify-content: space-between; gap: 24px; margin-top: 64px; }
-.st-related .foot span { display: block; }
-.st-related .foot a { height: fit-content; transition: color .2s ease; }
-.st-related .foot a:hover { color: #e11438; }
-@container (max-width: 1023px) { .st-related .head { flex-direction: column; align-items: flex-start; } .st-related .head > p { flex: none; max-width: 560px; } .st-related ul { margin-top: 48px; } .st-related .cover { height: 200px; } }
-@container (max-width: 600px) { .st-related ul { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; } .st-related .cover { height: 260px; } .st-related .foot { margin-top: 48px; } .st-related .inner { padding-bottom: 72px; } }
+.st-925.st-related .inner { padding-bottom: 100px; }
+.st-925.st-related .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.st-925.st-related .head h2 { max-width: 756px; }
+.st-925.st-related .head > p { flex: 0 0 360px; line-height: 1.6; }
+.st-925.st-related ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 64px 0 0; padding: 0; list-style: none; }
+.st-925.st-related .cover { height: 300px; overflow: hidden; border-radius: 4px; background: #171819; }
+.st-925.st-related .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) { .st-925.st-related a:hover .cover img { scale: 1.05; } }
+.st-925.st-related li a { display: block; }
+.st-925.st-related h3 { margin-top: 16px; font: inherit; }
+.st-925.st-related .foot { display: flex; justify-content: space-between; gap: 24px; margin-top: 64px; }
+.st-925.st-related .foot span { display: block; }
+.st-925.st-related .foot a { height: fit-content; transition: color .2s ease; }
+.st-925.st-related .foot a:hover { color: #e11438; }
+@container (max-width: 1023px) { .st-925.st-related .head { flex-direction: column; align-items: flex-start; } .st-925.st-related .head > p { flex: none; max-width: 560px; } .st-925.st-related ul { margin-top: 48px; } .st-925.st-related .cover { height: 200px; } }
+@container (max-width: 600px) { .st-925.st-related ul { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; } .st-925.st-related .cover { height: 260px; } .st-925.st-related .foot { margin-top: 48px; } .st-925.st-related .inner { padding-bottom: 72px; } }
 `
 
 interface Props { name?: string; related?: string; title?: string; text?: string; projects?: Project[]; link?: string; style?: CSSProperties }

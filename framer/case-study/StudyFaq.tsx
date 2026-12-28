@@ -5,12 +5,12 @@ import { rows, STUDY_CSS, styled } from "./StudyParts.tsx"
 import FaqList from "./FaqList.tsx"
 
 const CSS = `
-.st-faq .columns { display: flex; gap: 80px; }
-.st-faq .left { flex: 0 0 420px; }
-.st-faq .left :is(h2, p + p) { margin-top: 24px; }
-.st-faq .left p { color: #ababab; }
-.st-faq .list { flex: 1; min-width: 0; }
-@container (max-width: 1023px) { .st-faq .columns { flex-direction: column; gap: 40px; } .st-faq .left { flex: none; } }
+.st-925.st-faq .columns { display: flex; gap: 80px; }
+.st-925.st-faq .left { flex: 0 0 420px; }
+.st-925.st-faq .left :is(h2, p + p) { margin-top: 24px; }
+.st-925.st-faq .left p { color: #ababab; }
+.st-925.st-faq .list { flex: 1; min-width: 0; }
+@container (max-width: 1023px) { .st-925.st-faq .columns { flex-direction: column; gap: 40px; } .st-925.st-faq .left { flex: none; } }
 `
 
 interface Props { title?: string; name?: string; questions?: string; style?: CSSProperties }

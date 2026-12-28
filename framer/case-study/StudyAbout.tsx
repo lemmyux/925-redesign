@@ -4,20 +4,20 @@ import { useReveal } from "./CaseParts.tsx"
 import { rows, STUDY_CSS, styled } from "./StudyParts.tsx"
 
 const CSS = `
-.st-about .columns { display: flex; gap: 80px; }
-.st-about .left { flex: 0 0 420px; }
-.st-about .left .chip { margin-top: 24px; }
-.st-about .right { flex: 1; min-width: 0; font-size: 18px; line-height: 1.6; color: #ababab; }
-.st-about .right p + p { margin-top: 20px; }
-.st-about .numbers { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin-top: 64px; padding: 40px 0; border: solid #39393b; border-width: 1px 0; text-align: center; }
-.st-about .numbers .n { font-size: 96px; font-weight: 600; line-height: 1.2; color: #e11438; }
-.st-about .numbers p:last-child { max-width: 240px; margin: 12px auto 0; font-size: 14px; letter-spacing: 0; color: #ababab; }
-.st-about .outcome { margin-top: 100px; }
-.st-about blockquote { max-width: 860px; margin: 64px auto 0; text-align: center; }
-.st-about blockquote p { font: italic 400 40px/1.05 "Instrument Serif", serif; letter-spacing: -.03em; text-wrap: balance; }
-.st-about blockquote footer { margin-top: 16px; color: #ababab; }
-@container (max-width: 1023px) { .st-about .columns { flex-direction: column; gap: 32px; } .st-about .left { flex: none; } .st-about .numbers .n { font-size: 68px; } .st-about .outcome { margin-top: 88px; } }
-@container (max-width: 600px) { .st-about .right { font-size: 16px; } .st-about .numbers { grid-auto-flow: row; gap: 32px; margin-top: 48px; } .st-about .outcome { margin-top: 72px; } .st-about blockquote { margin-top: 48px; } .st-about blockquote p { font-size: 30px; } }
+.st-925.st-about .columns { display: flex; gap: 80px; }
+.st-925.st-about .left { flex: 0 0 420px; }
+.st-925.st-about .left .chip { margin-top: 24px; }
+.st-925.st-about .right { flex: 1; min-width: 0; font-size: 18px; line-height: 1.6; color: #ababab; }
+.st-925.st-about .right p + p { margin-top: 20px; }
+.st-925.st-about .numbers { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin-top: 64px; padding: 40px 0; border: solid #39393b; border-width: 1px 0; text-align: center; }
+.st-925.st-about .numbers .n { font-size: 96px; font-weight: 600; line-height: 1.2; color: #e11438; }
+.st-925.st-about .numbers p:last-child { max-width: 240px; margin: 12px auto 0; font-size: 14px; letter-spacing: 0; color: #ababab; }
+.st-925.st-about .outcome { margin-top: 100px; }
+.st-925.st-about blockquote { max-width: 860px; margin: 64px auto 0; text-align: center; }
+.st-925.st-about blockquote p { font: italic 400 40px/1.05 "Instrument Serif", serif; letter-spacing: -.03em; text-wrap: balance; }
+.st-925.st-about blockquote footer { margin-top: 16px; color: #ababab; }
+@container (max-width: 1023px) { .st-925.st-about .columns { flex-direction: column; gap: 32px; } .st-925.st-about .left { flex: none; } .st-925.st-about .numbers .n { font-size: 68px; } .st-925.st-about .outcome { margin-top: 88px; } }
+@container (max-width: 600px) { .st-925.st-about .right { font-size: 16px; } .st-925.st-about .numbers { grid-auto-flow: row; gap: 32px; margin-top: 48px; } .st-925.st-about .outcome { margin-top: 72px; } .st-925.st-about blockquote { margin-top: 48px; } .st-925.st-about blockquote p { font-size: 30px; } }
 `
 
 interface Props { heading?: string; text?: string; badge?: string; numbers?: string; outcome?: string; outcomeText?: string; quote?: string; person?: string; role?: string; style?: CSSProperties }

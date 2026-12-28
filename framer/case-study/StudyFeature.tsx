@@ -4,14 +4,14 @@ import { two, useReveal } from "./CaseParts.tsx"
 import { captionOf, Figure, rows, STUDY_CSS, styled, type Picture } from "./StudyParts.tsx"
 
 const CSS = `
-.st-feature .media { display: grid; gap: 64px; margin-top: 64px; }
-.st-feature .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.st-feature .points { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 24px; margin: 0; padding: 0; list-style: none; }
-.st-feature .points li { box-sizing: border-box; padding: 40px 32px; border: 1px solid #39393b; border-radius: 14px; background: #111; text-align: center; }
-.st-feature .points .n { display: block; font-size: 40px; font-weight: 600; line-height: 48px; color: #e11438; }
-.st-feature .points p { margin-top: 16px; font-size: 24px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
-@container (max-width: 1023px) { .st-feature .media { gap: 40px; margin-top: 48px; } .st-feature .points { gap: 16px; } .st-feature .points li { padding: 32px 20px; } .st-feature .points p { font-size: 20px; } }
-@container (max-width: 600px) { .st-feature .media { gap: 32px; margin-top: 40px; } .st-feature .pair { grid-template-columns: minmax(0, 1fr); gap: 32px; } .st-feature .points { grid-auto-flow: row; } }
+.st-925.st-feature .media { display: grid; gap: 64px; margin-top: 64px; }
+.st-925.st-feature .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.st-925.st-feature .points { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.st-925.st-feature .points li { box-sizing: border-box; padding: 40px 32px; border: 1px solid #39393b; border-radius: 14px; background: #111; text-align: center; }
+.st-925.st-feature .points .n { display: block; font-size: 40px; font-weight: 600; line-height: 48px; color: #e11438; }
+.st-925.st-feature .points p { margin-top: 16px; font-size: 24px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
+@container (max-width: 1023px) { .st-925.st-feature .media { gap: 40px; margin-top: 48px; } .st-925.st-feature .points { gap: 16px; } .st-925.st-feature .points li { padding: 32px 20px; } .st-925.st-feature .points p { font-size: 20px; } }
+@container (max-width: 600px) { .st-925.st-feature .media { gap: 32px; margin-top: 40px; } .st-925.st-feature .pair { grid-template-columns: minmax(0, 1fr); gap: 32px; } .st-925.st-feature .points { grid-auto-flow: row; } }
 `
 
 interface Props { feature?: number; features?: string; captions?: string; points?: string; picture1?: Picture; picture2?: Picture; picture3?: Picture; picture4?: Picture; style?: CSSProperties }

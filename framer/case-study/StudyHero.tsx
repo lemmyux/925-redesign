@@ -5,22 +5,22 @@ import { useReveal } from "./CaseParts.tsx"
 import { captionOf, Figure, rows, STUDY_CSS, styled, type Picture } from "./StudyParts.tsx"
 
 const CSS = `
-.st-hero .inner { padding-top: 140px; }
-.st-hero .top { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.st-hero .back { color: #ababab; transition: color .2s ease; }
-.st-hero .back:hover { color: #fcfcfc; }
-.st-hero .kicker { display: flex; align-items: center; gap: 8px; margin-top: 32px; }
-.st-hero .kicker .n { color: #e11438; }
-.st-hero h1 { max-width: 1140px; margin-top: 32px; font: 400 80px/1 "Instrument Serif", serif; letter-spacing: -.03em; text-wrap: balance; }
-.st-hero .intro { max-width: 640px; margin-top: 32px; line-height: 1.6; color: #ababab; }
-.st-hero .button { margin-top: 32px; }
-.st-hero .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
-.st-hero .facts { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 64px 0; padding: 32px 0; border: solid #39393b; border-width: 1px 0; text-align: center; }
-.st-hero .facts div { padding: 0 8px; }
-.st-hero .facts dt { color: #ababab; }
-.st-hero .facts dd { margin: 8px 0 0; line-height: 1.6; text-wrap: balance; }
-@container (max-width: 1023px) { .st-hero h1 { font-size: 60px; } .st-hero .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; margin: 48px 0; } }
-@container (max-width: 600px) { .st-hero .inner { padding-top: 112px; } .st-hero h1 { font-size: 42px; margin-top: 24px; } .st-hero .intro, .st-hero .button, .st-hero .tags { margin-top: 24px; } }
+.st-925.st-hero .inner { padding-top: 140px; }
+.st-925.st-hero .top { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.st-925.st-hero .back { color: #ababab; transition: color .2s ease; }
+.st-925.st-hero .back:hover { color: #fcfcfc; }
+.st-925.st-hero .kicker { display: flex; align-items: center; gap: 8px; margin-top: 32px; }
+.st-925.st-hero .kicker .n { color: #e11438; }
+.st-925.st-hero h1 { max-width: 1140px; margin-top: 32px; font: 400 80px/1 "Instrument Serif", serif; letter-spacing: -.03em; text-wrap: balance; }
+.st-925.st-hero .intro { max-width: 640px; margin-top: 32px; line-height: 1.6; color: #ababab; }
+.st-925.st-hero .button { margin-top: 32px; }
+.st-925.st-hero .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
+.st-925.st-hero .facts { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 64px 0; padding: 32px 0; border: solid #39393b; border-width: 1px 0; text-align: center; }
+.st-925.st-hero .facts div { padding: 0 8px; }
+.st-925.st-hero .facts dt { color: #ababab; }
+.st-925.st-hero .facts dd { margin: 8px 0 0; line-height: 1.6; text-wrap: balance; }
+@container (max-width: 1023px) { .st-925.st-hero h1 { font-size: 60px; } .st-925.st-hero .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; margin: 48px 0; } }
+@container (max-width: 600px) { .st-925.st-hero .inner { padding-top: 112px; } .st-925.st-hero h1 { font-size: 42px; margin-top: 24px; } .st-925.st-hero .intro, .st-925.st-hero .button, .st-925.st-hero .tags { margin-top: 24px; } }
 `
 
 interface Props { number?: string; name?: string; title?: string; text?: string; tags?: string; facts?: string; cover?: Picture; captions?: string; button?: string; link?: string; back?: string; style?: CSSProperties }
