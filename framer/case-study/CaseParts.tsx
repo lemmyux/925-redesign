@@ -35,6 +35,7 @@ export const CARD_CSS = `
 .cs-925 .card:has(a:focus-visible) { outline: 2px solid #e11438; outline-offset: 3px; }
 .cs-925 .words p { font-size: 14px; line-height: 1.5; color: #39393b; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
 .cs-925 .meta { display: flex; justify-content: space-between; gap: 12px; color: #6b6b69; }
+.cs-925 .meta .n { font-weight: 900; }
 .cs-925 .meta p:last-child { text-align: right; }
 @media (hover: hover) { .cs-925 .card.linked:hover .cover img { scale: 1.03; } .cs-925 .card.linked:hover .open { scale: 1.15; } }
 `
