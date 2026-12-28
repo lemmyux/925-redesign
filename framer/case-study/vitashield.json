@@ -1,0 +1,92 @@
+{
+  "number": "03",
+  "title": "Designing the trust layer for blockchain and AI.",
+  "text": "How we designed VitaShield’s website, pitch deck and illustrations, turning cryptographic verification into a story organisations can follow in one scroll.",
+  "tags": "Web design, Illustration, Pitch deck, Prototype",
+  "facts": "Client | VitaShield\nIndustry | Security · Blockchain · AI\nServices | Website design, Pitch deck, Illustrations\nYear | 2026",
+  "about": "VitaShield is a trust infrastructure platform. It combines AI, digital identity, blockchain and compliance so organisations can issue, secure and verify identities, credentials and documents with cryptographic proofs.\nFake certificates, identity fraud, forged documents and AI-generated misinformation leave organisations unable to prove what is real, and central databases can be hacked or quietly changed. VitaShield wants to be the trust layer between organisations and the people checking their information. Stripe builds payment infrastructure; VitaShield builds trust infrastructure.\nThis case study is for security, compliance and Web3 teams who need a deep technical product explained clearly to buyers.",
+  "badge": "January 2026 · United Kingdom",
+  "numbers": "5 | pages designed: home, two product pages, blog and article\n6 | trust pillars, each with its own illustration\n3 | deliverables: website, pitch deck and illustrations",
+  "outcome": "A deep technical idea anyone can follow in one scroll.",
+  "outcomeText": "The website takes visitors from the problem to the core idea and the platform’s capabilities in one scroll: fingerprint the data, anchor the proof on-chain, then verify against it. Private data stays off-chain. The home page, product pages and blog share one dark, blue-lit system with custom illustrations, and the landing page runs as a clickable prototype.",
+  "quote": "Stripe builds payment infrastructure. VitaShield builds trust infrastructure.",
+  "person": "VitaShield positioning · the line the whole site is built around",
+  "role": "",
+  "features": "A home page that opens on the shield. | The hero sets VitaShield up as security infrastructure for the age of autonomous systems. A glowing shield sits in a ring where circuit traces meet, the headline and two clear actions, Demo request and Free tier signup, sit above it, and a logo strip follows. Every page reuses the same nav, blue-lit header and giant wordmark footer. | full\nWho it’s for, mapped like a circuit. | Five buyer groups, from regulated fintechs to teams running LLM agents in-house, are drawn as nodes on one circuit, so each visitor finds their own line. Below it, a keypad lock illustration leads into the value proposition: continuous security checks for smart contracts and runtime rules for AI agents. | pair, full, full\nSix trust pillars, one illustration each. | The Trust & Security section turns SOC 2-aligned controls into six cards: security framework, secure development pipeline, independent assessments, hardened infrastructure, continuous monitoring, and audit readiness. Each card has its own line illustration, so a dense compliance story reads at a glance. | full\nDecentralised security services, step by step. | The product page leads with a 3D shield and three ways in: a self-audit, a manual audit by blockchain experts, and an on-chain certificate (NFT) as shareable proof. An audit cycle grid then shows the repeatable path from project setup to proven security. | full, full, full\nControl what AI agents can do, before they do it. | The AI Agent Control page explains runtime access control in order: why it exists, what goes wrong in regulated environments, the solution, and the core capabilities. Agent identity, policy-driven runtime controls, tool sandboxing and expert audits sit around an exploded stack illustration. | full, pair\nA blog with its own visual language. | The blog index pairs search and topic filters with generative pattern covers, so every security playbook gets a distinct cover without stock imagery. The article page keeps long reads calm: large headings, short paragraphs, highlighted key lines and full-width pattern breaks. | full, pair, full",
+  "points": "",
+  "captions": "cover | The home page: a glowing shield where circuit traces meet, under a headline about security for autonomous systems.",
+  "faq": "What did 925 Studios do for VitaShield? | We designed the website, the pitch deck and the illustrations, and turned the landing page into a clickable prototype.\nHow do you explain blockchain verification to buyers? | As one flow: fingerprint the file, store the fingerprint on-chain, then compare any later upload against it. A match means authentic; no match means modified.\nDoes VitaShield put private data on the blockchain? | No. Only the cryptographic hash goes on-chain. The original data stays off-chain, and anyone with permission can still verify it.\nWho is VitaShield built for? | Universities, governments, healthcare, finance, compliance and security teams, certification bodies, HR, supply chains and Web3 companies.\nCan 925 design a website for a deep-tech product? | Yes. We turn complex technology into pages, illustrations and decks that buyers can follow, then build them as clickable prototypes.",
+  "related": "SOIN, Scope, Ayurveda Sofia Clinic",
+  "seoTitle": "VitaShield Case Study: Blockchain Web Design | 925",
+  "seoDescription": "How 925 Studios designed VitaShield’s website, pitch deck and illustrations, turning blockchain and AI security into a story buyers can follow.",
+  "pictures": {
+    "cover": [
+      "cover",
+      "VitaShield home page with a glowing blue shield where circuit lines meet"
+    ],
+    "1.1": [
+      "f1-1",
+      "Three VitaShield pages side by side: security services, home and AI agent control"
+    ],
+    "2.1": [
+      "f2-1",
+      "Line illustration of the VitaShield platform as four stacked blocks"
+    ],
+    "2.2": [
+      "f2-2",
+      "Grey VitaShield shield with a dot pattern inside a broken ring"
+    ],
+    "2.3": [
+      "f2-3",
+      "Keypad lock illustration above the Value Proposition heading"
+    ],
+    "2.4": [
+      "f2-4",
+      "Who This Platform Is For section, with five buyer groups joined by circuit lines"
+    ],
+    "3.1": [
+      "f3-1",
+      "Trust and Security section with six illustrated cards, from SOC 2 to audit readiness"
+    ],
+    "4.1": [
+      "f4-1",
+      "VitaShield security services page with a 3D shield and keyhole"
+    ],
+    "4.2": [
+      "f4-2",
+      "Our Best Service section with self-audit and manual audit cards"
+    ],
+    "4.3": [
+      "f4-3",
+      "Our Audit Cycle grid with four illustrated steps"
+    ],
+    "5.1": [
+      "f5-1",
+      "AI Agent Control page with a cube held inside crossing orbits"
+    ],
+    "5.2": [
+      "f5-2",
+      "Exploded stack illustration of the AI agent control layers"
+    ],
+    "5.3": [
+      "f5-3",
+      "Shield illustration from the AI Agent Control page"
+    ],
+    "6.1": [
+      "f6-1",
+      "VitaShield blog page with search, topic filters and patterned article covers"
+    ],
+    "6.2": [
+      "f6-2",
+      "VitaShield article text with highlighted key lines and a blue pattern break"
+    ],
+    "6.3": [
+      "f6-3",
+      "VitaShield article page opening with a large title and a grey pattern cover"
+    ],
+    "6.4": [
+      "f6-4",
+      "VitaShield footer with the giant wordmark and a green striped edge"
+    ]
+  }
+}
