@@ -19,25 +19,19 @@ export const CASE_CSS = `
 `
 
 export const CARD_CSS = `
-.cs-925 .card { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 4px; overflow: hidden; background: #fcfcfc; color: #171819; }
-.cs-925 .cover { position: relative; flex: none; aspect-ratio: 364 / 420; overflow: hidden; background: #171819; }
-.cs-925 .cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s cubic-bezier(.22,1,.36,1); }
-.cs-925 .cover.whole .back { inset: -12%; width: 124%; height: 124%; filter: blur(28px); }
-.cs-925 .cover.whole .front { object-fit: contain; -webkit-mask: linear-gradient(transparent 17.5%, #000 24%, #000 76%, transparent 82.5%); mask: linear-gradient(transparent 17.5%, #000 24%, #000 76%, transparent 82.5%); }
-.cs-925 .open { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: #e11438; color: #fcfcfc; transition: scale .35s cubic-bezier(.22,1,.36,1); }
-.cs-925 .open svg { width: 17px; height: 17px; }
-.cs-925 .panel { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 32px; box-sizing: border-box; min-height: 260px; padding: 28px 24px; }
-.cs-925 .words { display: grid; grid-template-columns: minmax(0, 140fr) minmax(0, 164fr); gap: 12px; }
-.cs-925 .card h2 { font: 500 24px/1.2 "Instrument Sans", sans-serif; letter-spacing: -.02em; color: #171819; }
-.cs-925 .card h2.long { font-size: 17px; line-height: 1.3; }
+.cs-925 .card { position: relative; }
+.cs-925 .cover { position: relative; aspect-ratio: 558 / 400; border-radius: 4px; overflow: hidden; background: #171819; }
+.cs-925 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s cubic-bezier(.22,1,.36,1); }
+.cs-925 .open { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 999px; background: #fcfcfc; color: #171819; opacity: 0; scale: .6; transition: opacity .25s ease, scale .45s cubic-bezier(.22,1,.36,1); }
+.cs-925 .open svg { width: 32px; height: 32px; }
+.cs-925 .about { display: flex; justify-content: space-between; gap: 24px; margin-top: 16px; }
+.cs-925 .card h2 { font: 500 24px/1.2 "Instrument Sans", sans-serif; letter-spacing: -.01em; color: #fcfcfc; text-wrap: balance; }
 .cs-925 .card h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .cs-925 .card h2 a:focus-visible { outline: 0; }
-.cs-925 .card:has(a:focus-visible) { outline: 2px solid #e11438; outline-offset: 3px; }
-.cs-925 .words p { font-size: 14px; line-height: 1.5; color: #39393b; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
-.cs-925 .meta { display: flex; justify-content: space-between; gap: 12px; color: #6b6b69; }
-.cs-925 .meta .n { font-weight: 900; }
-.cs-925 .meta p:last-child { text-align: right; }
-@media (hover: hover) { .cs-925 .card.linked:hover .cover img { scale: 1.03; } .cs-925 .card.linked:hover .open { scale: 1.15; } }
+.cs-925 .card:has(a:focus-visible) { outline: 2px solid #fcfcfc; outline-offset: 6px; border-radius: 4px; }
+.cs-925 .card .services { margin-top: 8px; font-size: 14px; letter-spacing: 0; color: #f2f2f2; }
+.cs-925 .card .year { flex: none; font-size: 14px; line-height: 29px; color: #f2f2f2; }
+@media (hover: hover) { .cs-925 .card.linked:hover .cover img { scale: 1.03; } .cs-925 .card.linked:hover .open { opacity: 1; scale: 1; } }
 `
 
 /** How many projects each step shows. */
@@ -65,24 +59,22 @@ export const numbers = (text = ""): ReactNode => text.split(/(\d[\d,.]*)/).map((
 export const isCanvas = () => RenderTarget.current() === RenderTarget.canvas
 export const arrow = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7" /></svg>
 
-export interface Project { name?: string; text?: string; field?: string; scope?: string; cover?: { src: string; srcSet?: string; alt?: string }; about?: string; link?: string; /** Address of the project in the CMS, to not show it twice */ slug?: string }
+export interface Project { name?: string; services?: string; year?: string; cover?: { src: string; srcSet?: string; alt?: string }; about?: string; link?: string; /** Address of the project in the CMS, to not show it twice */ slug?: string }
 
-export function Card({ project, whole, i = 0 }: { project: Project; whole?: boolean; i?: number }) {
-    const { name = "Project", text, field, scope, cover, about, link } = project
-    const picture = { src: cover?.src, srcSet: cover?.srcSet, sizes: "(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 364px", loading: "lazy" as const, decoding: "async" as const }
+export function Card({ project, i = 0 }: { project: Project; i?: number }) {
+    const { name = "Project", services, year, cover, about, link } = project
     return (
         <article className={`card${link ? " linked" : ""}`} data-r="" style={{ "--i": i } as CSSProperties}>
-            <div className={`cover${whole ? " whole" : ""}`}>
-                {cover?.src && whole && <img {...picture} className="back" alt="" />}
-                {cover?.src && <img {...picture} className="front" alt={about || cover.alt || `${name}, designed by 925Studios`} />}
+            <div className="cover">
+                {cover?.src && <img src={cover.src} srcSet={cover.srcSet} sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 560px" alt={about || cover.alt || `${name}, designed by 925Studios`} loading="lazy" decoding="async" />}
                 {link && <span className="open">{arrow}</span>}
             </div>
-            <div className="panel">
-                <div className="words">
-                    <h2 className={name.length > 28 ? "long" : undefined}>{link ? <Link href={link}><a>{numbers(name)}</a></Link> : name}</h2>
-                    <p>{text}</p>
+            <div className="about">
+                <div>
+                    <h2>{link ? <Link href={link}><a>{numbers(name)}</a></Link> : name}</h2>
+                    <p className="services">{numbers(services)}</p>
                 </div>
-                <div className="meta small"><p>{numbers(field)}</p><p>{numbers(scope)}</p></div>
+                {year && <p className="n year">{year}</p>}
             </div>
         </article>
     )

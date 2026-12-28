@@ -2,11 +2,10 @@ import { forwardRef, useEffect, useRef, type ComponentType } from "react"
 import { setCases, useCases } from "./CaseParts.tsx"
 
 const GRID = `
-.cs-list { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-rows: auto !important; gap: 24px !important; height: auto !important; align-items: stretch; }
+.cs-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-rows: auto !important; gap: 64px 24px !important; height: auto !important; align-items: start; }
 .cs-list > * { display: none !important; height: auto !important; }
-.cs-list > * > * { height: 100% !important; }
-@media (max-width: 1199px) { .cs-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; } }
-@media (max-width: 809px) { .cs-list { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 1199px) { .cs-list { gap: 48px 16px !important; } }
+@media (max-width: 809px) { .cs-list { grid-template-columns: minmax(0, 1fr) !important; gap: 40px !important; } }
 `
 
 /** For the CMS list: every other project is in the page, and "Load more" shows them step by step. */
@@ -36,7 +35,7 @@ export function withCaseList(Component: ComponentType<any>): ComponentType<any> 
         const show = others.slice(0, shown).map((place) => `.cs-list > :nth-child(${place})`).join(",")
         return (
             <>
-                <style dangerouslySetInnerHTML={{ __html: `${GRID}${show ? `${show} { display: block !important; } .cs-list { padding-top: 24px !important; }` : ""}` }} />
+                <style dangerouslySetInnerHTML={{ __html: `${GRID}${show ? `${show} { display: block !important; } .cs-list { padding-top: 64px !important; }` : ""}` }} />
                 <Component
                     {...props}
                     id="more-projects"
