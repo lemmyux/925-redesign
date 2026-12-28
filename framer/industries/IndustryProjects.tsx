@@ -4,7 +4,7 @@ import { addPropertyControls, ControlType, Link } from "framer"
 import { Head, INDUSTRY_CSS, rows, useReveal } from "./IndustryParts.tsx"
 
 const CSS = `
-.sv-925.in-projects .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+.sv-925.in-projects .strip { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
 .sv-925.in-projects .strip a { display: block; color: inherit; text-decoration: none; }
 .sv-925.in-projects .cover { height: 300px; overflow: hidden; border-radius: 4px; background: #171819; }
 .sv-925.in-projects .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22,1,.36,1); }
@@ -17,15 +17,15 @@ const CSS = `
 .sv-925.in-projects .foot a { display: inline-flex; gap: 6px; height: fit-content; color: #fcfcfc; text-decoration: none; transition: color .2s ease; }
 .sv-925.in-projects .foot a:hover { color: #e11438; }
 .sv-925.in-projects .foot svg { width: 14px; height: 14px; }
-@container (max-width: 1023px) { .sv-925.in-projects .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 48px; } .sv-925.in-projects .foot { margin-top: 40px; } }
-@container (max-width: 600px) { .sv-925.in-projects .strip { grid-template-columns: minmax(0, 1fr); margin-top: 40px; } .sv-925.in-projects .foot { flex-wrap: wrap; } }
+@container (max-width: 1023px) { .sv-925.in-projects .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 48px; } .sv-925.in-projects .strip.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sv-925.in-projects .strip.three .cover { height: 200px; } .sv-925.in-projects .foot { margin-top: 40px; } }
+@container (max-width: 600px) { .sv-925.in-projects .strip, .sv-925.in-projects .strip.three { grid-template-columns: minmax(0, 1fr); margin-top: 40px; } .sv-925.in-projects .strip.three .cover { height: 300px; } .sv-925.in-projects .foot { flex-wrap: wrap; } }
 `
 
 type Picture = { src: string; srcSet?: string; alt?: string }
 interface Props { kicker?: string; title?: string; text?: string; projects?: string; picture1?: Picture; picture2?: Picture; picture3?: Picture; picture4?: Picture; work?: string; link?: string; style?: CSSProperties }
 
 /**
- * Four projects from one industry side by side, with a link to all the work.
+ * Three or four projects from one industry side by side, with a link to all the work.
  *
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight auto
@@ -41,12 +41,12 @@ export default function IndustryProjects({ kicker, title, text, projects, pictur
             <style dangerouslySetInnerHTML={{ __html: INDUSTRY_CSS + CSS }} />
             <div className="inner">
                 <Head kicker={kicker} title={title} text={text} />
-                <ul className="strip">
+                <ul className={list.length === 3 ? "strip three" : "strip"} style={{ "--cols": Math.min(4, list.length) } as CSSProperties}>
                     {list.map(([name, type, alt, page], i) => {
                         const picture = pictures[i]
                         const card = (
                             <>
-                                <div className="cover">{picture?.src && <img src={picture.src} srcSet={picture.srcSet} sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 280px" alt={alt || picture.alt || name} loading="lazy" />}</div>
+                                <div className="cover">{picture?.src && <img src={picture.src} srcSet={picture.srcSet} sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 380px" alt={alt || picture.alt || name} loading="lazy" />}</div>
                                 <h3>{name}</h3>
                                 <p className="small">{type}</p>
                             </>
