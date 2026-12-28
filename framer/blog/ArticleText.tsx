@@ -6,11 +6,13 @@ import { isCanvas } from "./BlogParts.tsx"
 /** The article is Framer's own text layer, filled by the CMS. These rules give its special parts the design's look. */
 const T = ":is(#article-text, [data-art-root])"
 const CSS = `
-${T} { counter-reset: none; overflow-wrap: break-word; }
+/* Framer lays the parts out in a flex column, so margins add up instead of collapsing. */
+${T} { overflow-wrap: break-word; }
+${T} > :is(h1, h5, h6).framer-text { color: #fcfcfc; }
 ${T} > .framer-text { margin: 0 0 24px; }
 ${T} > .framer-text:last-child { margin-bottom: 0; }
-${T} > h2.framer-text { margin: 64px 0 24px; scroll-margin-top: 120px; text-wrap: balance; }
-${T} > :is(h3, h4, h5).framer-text { margin: 40px 0 16px; scroll-margin-top: 120px; }
+${T} > h2.framer-text { margin: 40px 0 24px; scroll-margin-top: 120px; text-wrap: balance; }
+${T} > :is(h3, h4, h5).framer-text { margin: 16px 0 16px; scroll-margin-top: 120px; }
 ${T} > h2.framer-text + h3.framer-text, ${T} > :first-child.framer-text { margin-top: 0; }
 ${T} strong.framer-text { font-weight: 500; color: #fcfcfc; }
 ${T} a.framer-text { text-decoration-line: underline; text-decoration-color: #e11438; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -25,11 +27,11 @@ ${T} li.framer-text > p.framer-text + p.framer-text { margin-top: 12px; }
 ${T} ol.framer-text { gap: 24px; }
 ${T} ol.framer-text > li.framer-text { min-height: 40px; padding-left: 64px; counter-increment: step; }
 ${T} ol.framer-text > li.framer-text::before { content: counter(step) !important; top: 0; width: auto; height: auto; background: none; font: 600 40px/1 "Doto", monospace; letter-spacing: -.04em; color: #e11438; }
-${T} img.framer-text { width: 100%; height: auto; margin: 40px 0; }
+${T} img.framer-text { width: 100%; height: auto; margin: 8px 0 32px; }
 ${T} > blockquote.framer-text { padding: 4px 0 4px 24px; border-left: 2px solid #e11438; }
 ${T} > blockquote.framer-text > p.framer-text { margin: 0; }
 ${T} > pre { max-width: 100%; box-sizing: border-box; padding: 24px; border-radius: 14px; background: rgba(252, 252, 252, .06); white-space: pre-wrap; }
-${T} > figure.framer-table-wrapper { max-width: 100%; margin: 40px 0; border: 1px solid rgba(252, 252, 252, .1); border-radius: 14px; overflow-x: auto; }
+${T} > figure.framer-table-wrapper { max-width: 100%; margin: 8px 0 32px; border: 1px solid rgba(252, 252, 252, .1); border-radius: 14px; overflow-x: auto; }
 ${T} table.framer-text { width: 100%; margin: 0; border: 0; border-radius: 0; border-collapse: collapse; }
 ${T} table.framer-text tr.framer-text + tr.framer-text { border-top: 1px solid rgba(252, 252, 252, .1); }
 ${T} table.framer-text tr:first-child > .framer-text { background: rgba(252, 252, 252, .08); }
@@ -41,11 +43,13 @@ ${T} table.framer-text tr:first-child p.framer-text strong { color: inherit; }
 @media (min-width: 1200px) { ${T} > figure.framer-table-wrapper[data-wide] { width: 860px; max-width: none; margin-left: -110px; margin-right: -110px; } }
 ${T} > [data-art="lead"].framer-text { font-size: 20px; line-height: 1.5; color: #fcfcfc; margin-bottom: 32px; }
 ${T} > [data-art="meta"].framer-text { font-size: 14px; line-height: 1.5; letter-spacing: 0; color: #ababab; margin-bottom: 12px; }
-${T} > [data-art="tldr"].framer-text { margin: 32px 0 0; padding: 32px 32px 24px; border: 1px solid rgba(252, 252, 252, .1); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgba(252, 252, 252, .06); font-size: 24px; line-height: 1.2; font-weight: 500; color: #e11438; }
+${T} > [data-art="tldr"].framer-text { margin: 0; padding: 32px 32px 24px; border: 1px solid rgba(252, 252, 252, .1); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgba(252, 252, 252, .06); font-size: 24px; line-height: 1.2; font-weight: 500; color: #e11438; }
 ${T} > [data-art="tldr"].framer-text * { font-size: inherit; font-weight: inherit; color: inherit; }
 ${T} > [data-art="points"].framer-text { gap: 24px; margin: 0 0 32px; padding: 0 32px 32px; border: 1px solid rgba(252, 252, 252, .1); border-top: 0; border-radius: 0 0 14px 14px; background: rgba(252, 252, 252, .06); }
-${T} > [data-art="quick"].framer-text { margin: 32px 0; padding: 4px 0 4px 24px; border-left: 2px solid #e11438; }
-${T} > blockquote[data-art="pull"].framer-text { margin: 64px 0; padding: 0; border: 0; text-align: center; }
+${T} > [data-art="contents"].framer-text, ${T} > [data-art="contents"] ul.framer-text { gap: 8px; margin-top: 0; }
+${T} > [data-art="contents"] ul.framer-text { padding-top: 8px; }
+${T} > [data-art="quick"].framer-text { margin: 0 0 32px; padding: 4px 0 4px 24px; border-left: 2px solid #e11438; }
+${T} > blockquote[data-art="pull"].framer-text { margin: 40px 0 64px; padding: 0; border: 0; text-align: center; }
 ${T} > blockquote[data-art="pull"].framer-text, ${T} > blockquote[data-art="pull"].framer-text * { font-family: "Instrument Serif", serif; font-weight: 400; font-style: normal; font-size: 48px; line-height: 1.1; letter-spacing: -.03em; text-align: center; color: #fcfcfc; }
 @media (min-width: 1200px) { ${T} > blockquote[data-art="pull"].framer-text { margin-left: -110px; margin-right: -110px; } }
 ${T} > [data-art="q"].framer-text { position: relative; margin: 0; padding: 20px 44px 20px 0; border-top: 1px solid #39393b; font-size: 16px; line-height: 1.6; cursor: pointer; }
@@ -58,8 +62,8 @@ ${T} > [data-art="a"].framer-text { margin: -8px 0 20px; }
 ${T} > [data-art="a"][data-shut].framer-text { display: none; }
 ${T} > [data-end].framer-text { box-shadow: 0 1px 0 0 #39393b; }
 @media (max-width: 809px) {
-  ${T} > h2.framer-text { margin-top: 48px; }
-  ${T} > blockquote[data-art="pull"].framer-text { margin: 48px 0; }
+  ${T} > h2.framer-text { margin-top: 24px; }
+  ${T} > blockquote[data-art="pull"].framer-text { margin: 24px 0 48px; }
   ${T} > blockquote[data-art="pull"].framer-text, ${T} > blockquote[data-art="pull"].framer-text * { font-size: 32px; }
   ${T} > [data-art="lead"].framer-text { font-size: 18px; }
   ${T} > [data-art="tldr"].framer-text { padding: 24px 24px 20px; }
@@ -119,6 +123,7 @@ function dress(root: HTMLElement) {
         if (el.tagName === "H2") {
             endFaq()
             started = true
+            if (/^(table of )?contents$/i.test(text) && next && /^(UL|OL)$/.test(next.tagName)) next.setAttribute("data-art", "contents")
             faq = FAQ.test(text) && next?.tagName === "H3"
         } else if (faq && el.tagName === "H3") {
             mark("q")
