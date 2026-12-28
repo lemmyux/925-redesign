@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from "react"
 // @ts-ignore Link is what Framer's own pages use for internal links
 import { addPropertyControls, ControlType, Link } from "framer"
-import { BLOG_CSS, coverFor, industriesOf, isCanvas, PER_PAGE, shortDate, topicsOf, useBlog, useReveal } from "./BlogParts.tsx"
+import { BLOG_CSS, type Cover, coverFor, industriesOf, isCanvas, PER_PAGE, saveCover, shortDate, topicsOf, useBlog, useReveal } from "./BlogParts.tsx"
 
 const CSS = `
 .bl-card { padding-bottom: 64px; }
@@ -23,7 +23,6 @@ const CSS = `
 /** Framer's canvas repeats this card for every article, without the paging. There, take the ones off the first page out of the grid so no blank space is left. */
 const CANVAS_CSS = `[data-bl-off] { display: none !important; }`
 
-interface Cover { image?: { src: string; srcSet?: string; alt?: string }; about?: string; article?: string }
 interface Props { title?: string; text?: string; date?: string; slug?: string; index?: number; link?: string; covers?: Cover[]; style?: CSSProperties }
 
 /**
@@ -37,7 +36,8 @@ export default function BlogCard({ title = "Article title", text, date, slug = "
     const ref = useReveal<HTMLDivElement>()
     const own = covers.findIndex((c) => c.article && c.article === slug)
     const usual = own >= 0 ? own : covers.length ? index % covers.length : 0
-    const cover = covers[useBlog((s) => coverFor(s, slug)) ?? usual]
+    const shown = useBlog((s) => coverFor(s, slug)) ?? usual
+    const cover = covers[shown]
     const off = isCanvas() && index > 0 && (index < 2 || index > PER_PAGE + 1)
     useEffect(() => {
         if (!off) return
@@ -52,7 +52,7 @@ export default function BlogCard({ title = "Article title", text, date, slug = "
     return (
         <div ref={ref} className="bl-925 bl-card" style={style}>
             {(index < 2 || (isCanvas() && index === 2)) && <style dangerouslySetInnerHTML={{ __html: BLOG_CSS + CSS }} />}
-            <article data-title={title} data-slug={slug} data-date={date} data-cover={usual} data-covers={covers.length}>
+            <article data-title={title} data-slug={slug} data-date={date} data-cover={usual} data-covers={covers.length} onClickCapture={() => saveCover(slug, shown)}>
                 <div className="cover" data-r="">
                     {cover?.image?.src && <img src={cover.image.src} srcSet={cover.image.srcSet} sizes="(max-width: 809px) 100vw, 560px" alt={cover.about || cover.image.alt || ""} loading="lazy" decoding="async" />}
                     <span className="open"><svg viewBox="0 0 24 24" fill="none" stroke="#fcfcfc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7" /></svg></span>

@@ -119,6 +119,33 @@ export function coverFor(s: State, slug: string): number | null {
     return null
 }
 
+export interface Cover { image?: { src: string; srcSet?: string; alt?: string }; about?: string; article?: string }
+const COVER_KEY = "bl-cover:"
+/** The article keeps the picture its card had in the list. */
+export const saveCover = (slug: string, cover: number) => {
+    try {
+        sessionStorage.setItem(COVER_KEY + slug, String(cover))
+    } catch {
+        // Private windows may refuse storage: the article then uses its usual picture.
+    }
+}
+export const savedCover = (slug: string, count: number): number | null => {
+    try {
+        const value = sessionStorage.getItem(COVER_KEY + slug)
+        return value && Number(value) < count ? Number(value) : null
+    } catch {
+        return null
+    }
+}
+/** The picture an article gets by itself: the one set only for it, or always the same one of the rest. */
+export function usualCover(covers: Cover[], slug: string) {
+    const own = covers.findIndex((c) => c.article && c.article === slug)
+    if (own >= 0) return own
+    const free = covers.map((_, i) => i).filter((i) => !covers[i].article)
+    const sum = [...slug].reduce((n, letter) => (n * 31 + letter.charCodeAt(0)) >>> 0, 7)
+    return free.length ? free[sum % free.length] : 0
+}
+
 export const RESULTS_ID = "articles"
 export const toResults = () => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
