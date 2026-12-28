@@ -31,7 +31,7 @@ ${T} img.framer-text { width: 100%; height: auto; margin: 8px 0 32px; }
 ${T} > blockquote.framer-text { padding: 4px 0 4px 24px; border-left: 2px solid #e11438; }
 ${T} > blockquote.framer-text > p.framer-text { margin: 0; }
 ${T} > pre { max-width: 100%; box-sizing: border-box; padding: 24px; border-radius: 14px; background: rgba(252, 252, 252, .06); white-space: pre-wrap; }
-${T} > figure.framer-table-wrapper { max-width: 100%; margin: 8px 0 32px; border: 1px solid rgba(252, 252, 252, .1); border-radius: 14px; overflow-x: auto; }
+${T} > figure.framer-table-wrapper { max-width: 100%; margin: 8px 0 32px; border: 1px solid rgba(252, 252, 252, .1); border-radius: 14px; overflow-x: auto; overflow-y: hidden; overscroll-behavior: auto !important; }
 ${T} table.framer-text { width: 100%; margin: 0; border: 0; border-radius: 0; border-collapse: collapse; }
 ${T} table.framer-text tr.framer-text + tr.framer-text { border-top: 1px solid rgba(252, 252, 252, .1); }
 ${T} table.framer-text tr:first-child > .framer-text { background: rgba(252, 252, 252, .08); }
@@ -91,6 +91,12 @@ function toggle(question: Element, open: boolean) {
     question.setAttribute("aria-expanded", String(open))
     for (let el = question.nextElementSibling; el?.getAttribute("data-art") === "a"; el = el.nextElementSibling) el.toggleAttribute("data-shut", !open)
 }
+
+/** Framer asks its smooth scrolling to skip tables, which would stop the page from scrolling while the mouse is over one. */
+const freeScroll = (root: HTMLElement) => root.querySelectorAll("[data-lenis-prevent]").forEach((el) => {
+    el.removeAttribute("data-lenis-prevent")
+    el.setAttribute("data-lenis-prevent-touch", "")
+})
 
 /** Marks the parts the design treats differently. Only attributes change, the CMS text stays as it is. */
 function dress(root: HTMLElement) {
@@ -159,6 +165,7 @@ function dress(root: HTMLElement) {
         }
     })
     endFaq()
+    freeScroll(root)
     root.querySelectorAll('[data-art="q"]').forEach((el, i) => toggle(el, i === 0))
     const all = words(root)
     const signed = parts.some((el) => el.getAttribute("data-art") === "meta" && /Mohammad Yusuf/.test(words(el)))
