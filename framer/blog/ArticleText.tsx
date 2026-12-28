@@ -15,7 +15,7 @@ ${T} > h2.framer-text { margin: 40px 0 24px; scroll-margin-top: 120px; text-wrap
 ${T} > :is(h3, h4, h5).framer-text { margin: 16px 0 16px; scroll-margin-top: 120px; }
 ${T} > h2.framer-text + h3.framer-text, ${T} > :first-child.framer-text { margin-top: 0; }
 ${T} strong.framer-text { font-weight: 500; color: #fcfcfc; }
-${T} a.framer-text { text-decoration-line: underline; text-decoration-color: #e11438; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+${T} a.framer-text { font-size: inherit; line-height: inherit; text-decoration-line: underline; text-decoration-color: #e11438; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 ${T} a.framer-text:focus-visible { outline: 2px solid #fcfcfc; outline-offset: 2px; }
 ${T} :is(ul, ol).framer-text { display: flex; flex-direction: column; gap: 16px; padding: 0; list-style: none; counter-reset: step; }
 ${T} li.framer-text { display: block; position: relative; padding-left: 22px; list-style: none; }
@@ -35,8 +35,8 @@ ${T} > figure.framer-table-wrapper { max-width: 100%; margin: 8px 0 32px; border
 ${T} table.framer-text { width: 100%; margin: 0; border: 0; border-radius: 0; border-collapse: collapse; }
 ${T} table.framer-text tr.framer-text + tr.framer-text { border-top: 1px solid rgba(252, 252, 252, .1); }
 ${T} table.framer-text tr:first-child > .framer-text { background: rgba(252, 252, 252, .08); }
-${T} table.framer-text :is(td, th).framer-text { min-width: 104px; padding: 16px 16px 16px 20px; border: 0; vertical-align: top; text-align: left; font-size: 14px; }
-${T} table.framer-text :is(td, th) p.framer-text { margin: 0; --framer-font-size: 14px; font-size: 14px; line-height: 1.5; letter-spacing: 0; text-align: left; }
+${T} table.framer-text :is(td, th).framer-text { min-width: 136px; box-sizing: border-box; overflow-wrap: normal; word-break: normal; padding: 16px 16px 16px 20px; border: 0; vertical-align: top; text-align: left; font-size: 14px; }
+${T} table.framer-text :is(td, th) p.framer-text { margin: 0; --framer-font-size: 14px; font-size: 14px; line-height: 1.5; letter-spacing: 0; text-align: left; overflow-wrap: normal; word-break: normal; }
 ${T} table.framer-text td:first-child p.framer-text { font-size: 16px; line-height: 1.6; letter-spacing: -.01em; font-weight: 500; color: #fcfcfc; }
 ${T} table.framer-text tr:first-child p.framer-text, ${T} table.framer-text th p.framer-text { font-size: 12px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; font-weight: 500; color: #ababab; }
 ${T} table.framer-text tr:first-child p.framer-text strong { color: inherit; }
@@ -159,9 +159,10 @@ function dress(root: HTMLElement) {
     endFaq()
     root.querySelectorAll('[data-art="q"]').forEach((el, i) => toggle(el, i === 0))
     const all = words(root)
+    const signed = parts.some((el) => el.getAttribute("data-art") === "meta" && /Mohammad Yusuf/.test(words(el)))
     const [, date = "", month = "", year = ""] = all.match(/last updated:? (?:on )?(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/i) || []
     const said = all.slice(0, 1500).match(/(\d+) min(?:ute)?s? read/i)
-    setFacts({ minutes: Number(said?.[1]) || Math.max(1, Math.round(all.split(" ").length / 220)), updated: date && `${Number(date)} ${month} ${year}` })
+    setFacts({ author: signed ? "Mohammad Yusuf" : "", minutes: Number(said?.[1]) || Math.max(1, Math.round(all.split(" ").length / 220)), updated: date && `${Number(date)} ${month} ${year}` })
 }
 
 const findText = (from: HTMLElement | null) => {

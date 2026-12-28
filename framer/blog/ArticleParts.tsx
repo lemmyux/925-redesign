@@ -3,8 +3,8 @@ import { addPropertyControls, ControlType } from "framer"
 import { type Cover } from "./BlogParts.tsx"
 
 /** Facts read from the article's own text, for the line under the title. */
-export interface Facts { minutes: number; updated: string }
-const NONE: Facts = { minutes: 0, updated: "" }
+export interface Facts { minutes: number; updated: string; /** Who signs the article in its own first lines */ author: string }
+const NONE: Facts = { minutes: 0, updated: "", author: "" }
 let facts = NONE
 const listeners = new Set<() => void>()
 const subscribe = (run: () => void) => {
@@ -12,7 +12,7 @@ const subscribe = (run: () => void) => {
     return () => void listeners.delete(run)
 }
 export const setFacts = (next: Facts) => {
-    if (next.minutes === facts.minutes && next.updated === facts.updated) return
+    if (next.minutes === facts.minutes && next.updated === facts.updated && next.author === facts.author) return
     facts = next
     listeners.forEach((run) => run())
 }

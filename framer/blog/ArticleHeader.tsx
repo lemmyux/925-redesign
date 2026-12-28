@@ -41,7 +41,7 @@ interface Props { title?: string; date?: string; author?: string; role?: string;
  */
 export default function ArticleHeader({ title = "Article title", date, author, role, photo, slug = "", back = "Back to blog", backLink, strip = "925studios", stripText = "AI design agency", pictureFrom = "project", picture, covers = [], style }: Props) {
     const ref = useReveal<HTMLDivElement>()
-    const { minutes, updated } = useFacts()
+    const { minutes, updated, author: named } = useFacts()
     const [kept, setKept] = useState<number | null>(null)
     useEffect(() => setKept(savedCover(slug, covers.length)), [slug, covers.length])
     const cover = covers[kept ?? usualCover(covers, slug)]
@@ -49,7 +49,7 @@ export default function ArticleHeader({ title = "Article title", date, author, r
     const alt = pictureFrom === "cms" && picture?.src ? picture.alt || title : altOf(cover)
     const [start, red, year] = splitTitle(title)
     // The photo is Yusuf's, so only the articles signed by Yusuf show it.
-    const signed = author || "925studios"
+    const signed = named || author || "925studios"
     const face = /yusuf/i.test(signed) && photo?.src
     return (
         <div ref={ref} className="bl-925 ar-head" style={style}>
@@ -59,7 +59,7 @@ export default function ArticleHeader({ title = "Article title", date, author, r
                 <div>
                     <h1 data-r="">{start}<em>{red}</em>{year}</h1>
                     <dl className="facts" data-r="" style={{ "--i": 1 } as CSSProperties}>
-                        <div className="by">{face && <img src={photo.src} srcSet={photo.srcSet} sizes="32px" alt="" />}<dt hidden>Author</dt><dd>{signed}{role && <span className="role">, {role}</span>}</dd></div>
+                        <div className="by">{face && <img src={photo.src} srcSet={photo.srcSet} sizes="32px" alt="" />}<dt hidden>Author</dt><dd>{signed}{role && !named && <span className="role">, {role}</span>}</dd></div>
                         {updated && <div><dt>Updated</dt><dd>{updated}</dd></div>}
                         {shortDate(date) && <div><dt>Date</dt><dd>{shortDate(date)}</dd></div>}
                         {minutes > 0 && <div><dt>Read</dt><dd>{minutes} min</dd></div>}
