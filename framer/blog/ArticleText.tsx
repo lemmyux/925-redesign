@@ -47,7 +47,7 @@ ${T} > [data-art="tldr"].framer-text { margin: 0; padding: 32px 32px 24px; borde
 ${T} > [data-art="tldr"].framer-text * { font-size: inherit; font-weight: inherit; color: inherit; }
 ${T} > [data-art="points"].framer-text { gap: 24px; margin: 0 0 32px; padding: 0 32px 32px; border: 1px solid rgba(252, 252, 252, .1); border-top: 0; border-radius: 0 0 14px 14px; background: rgba(252, 252, 252, .06); }
 ${T} > [data-art="contents"].framer-text, ${T} > [data-art="contents"] ul.framer-text { gap: 8px; margin-top: 0; }
-${T} > [data-art="contents"] ul.framer-text { padding-top: 8px; }
+${T} > [data-art="contents"].framer-text li.framer-text > ul.framer-text { margin-top: 0; padding-top: 8px; }
 ${T} > [data-art="quick"].framer-text { margin: 0 0 32px; padding: 4px 0 4px 24px; border-left: 2px solid #e11438; }
 ${T} > blockquote[data-art="pull"].framer-text { margin: 40px 0 64px; padding: 0; border: 0; text-align: center; }
 ${T} > blockquote[data-art="pull"].framer-text, ${T} > blockquote[data-art="pull"].framer-text * { font-family: "Instrument Serif", serif; font-weight: 400; font-style: normal; font-size: 48px; line-height: 1.1; letter-spacing: -.03em; text-align: center; color: #fcfcfc; }
@@ -220,9 +220,10 @@ export default function ArticleText({ title = "", label = "Share", row = false, 
             const link = (e.target as HTMLElement).closest?.("a")
             const hash = link?.getAttribute("href")?.match(/#.+$/)?.[0]
             if (!link || !hash) return
+            const named = root.querySelector<HTMLElement>(`[id="${CSS_ESCAPE(slugOf(words(link)))}"]`)
             const page = link.pathname.replace(/\/$/, "").split("/").pop()
-            if (page && !location.pathname.includes(page) && !link.getAttribute("href")!.startsWith("#")) return
-            const heading = target(hash) || root.querySelector<HTMLElement>(`[id="${CSS_ESCAPE(slugOf(words(link)))}"]`)
+            const here = link.getAttribute("href")!.startsWith("#") || (page && location.pathname.includes(page))
+            const heading = here ? target(hash) || named : named
             if (!heading) return
             e.preventDefault()
             e.stopPropagation()
