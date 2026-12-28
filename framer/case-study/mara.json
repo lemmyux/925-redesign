@@ -1,0 +1,160 @@
+{
+  "number": "07",
+  "title": "How we helped MARA design the AI products behind 85,000+ hotel review replies a month, for a $2M ARR platform",
+  "text": "Since May 2026, 925 Studios has been the product design partner for MARA, the AI reputation platform used by 1,500 hotels ($2M ARR). We design new AI features inside MARA’s six-week cycles, plus the website and feature films that sell them.",
+  "tags": "Product design, UX/UI, Web design, Motion",
+  "facts": "Client | MARA Solutions · Mannheim, Germany\nIndustry | Hospitality AI · SaaS\nServices | Product design, UX/UI, website, motion\nYear | 2026",
+  "about": "# An embedded design partner for a $2M ARR hotel AI platform.\nMARA replies to hotel reviews in each hotel’s own brand voice and turns guest feedback into insight, for 1,500 hotels and 860+ active users every month. Since May 2026 we have worked inside MARA’s six-week product cycles, in the same Slack, Linear and cycles as their team.\nMARA ships new AI features every six weeks, to hoteliers who are busy, multilingual and rarely tech-savvy. Every new capability risked adding another button, setting or screen to learn.\nEvery feature starts with benchmark research, then goes from Figma to a coded prototype built on MARA’s own Storybook components, so developers get something that already behaves like the app.",
+  "badge": "AI product design · Website · Feature films",
+  "numbers": "1,500 | hotels using MARA every month\n85K+ | AI review replies generated every month\n40% | of completed guest surveys lead to a review click",
+  "outcome": "A simpler product for 1,500 hotels, and a website that sells it.",
+  "outcomeText": "MARA now launches new AI products with interfaces that stay simple: hotels on MARA answer 85% of their reviews, and about 40% of completed guest surveys lead to a Google or TripAdvisor click. We also design mara-solutions.com and the feature films that explain each product. Figures are MARA’s own, from December 2026.",
+  "quote": "We always challenge: is this button really needed?",
+  "person": "Tobi, Founder & CEO, MARA",
+  "role": "",
+  "features": "An AI analyst that tells each hotel what to fix, every week. | MARA’s AI Research Assistant reads a hotel’s reviews and reports what to fix. We designed the task overview, the template gallery, the onboarding for report recipients, and the step that turns a one-off Ask AI question into a recurring weekly task. | pair, full | AI Research Assistant\nA survey builder where the editor is the survey. | Hoteliers edit the survey exactly as guests will see it, with no separate form editor. Guests above the rating threshold are invited to review on Google or TripAdvisor: about 40% of completed surveys now end in that click. | full, pair, full | Surveys\nPublic pages that turn reviews into a hotel’s best sales page. | Guest Highlights pages publish what guests love about a hotel, on the hotel’s own domain. We designed the public page, the builder and the domain set-up, with categories nobody can cherry-pick and quotes kept in the guest’s language. | pair, full | Guest Highlights\nA light, modern website, and a film for every product. | We redesigned mara-solutions.com on a Relume system with a bespoke home page and templates for feature, about, careers and blog pages. Each product also gets a 40 to 45 second film, rebuilt from MARA’s real interface. | full, pair | Website and films\nHow hotels see what ChatGPT says about them. | A new product from zero to one: an onboarding that asks for minimal input and suggests the prompts worth tracking, a dashboard of how often AI assistants name the hotel, the sources they cite, and Actions that turn each gap into a task. | full, pair, full | AI Visibility Tracker\nAnalytics that answer one question at a time. | From the MARA score, a single 0 to 5 rating across every platform, down to the topics that move it. On top we designed Custom Classifiers, which flag reviews by guest interest so hotels can use them in their CRM. | full, pair, full | Analytics\nA knowledge base the AI keeps healthy. | Smart Snippets are a hotel’s standard answers, which MARA’s AI rephrases so they never read like templates. We designed a health score for every snippet and an Optimize with AI flow that proposes fixes for the hotelier to review. | full, pair, full | Smart Snippets\nAn inbox where every review already has its reply written. | Reviews from Google, Booking.com, Expedia, TripAdvisor and more land in one list, each with an AI draft already written in the hotel’s brand voice. A To do list splits reviews into those that need a check and those that need a reply. | full, pair, full | Review Inbox\nA quality score on every AI reply, so hotels can trust automation. | Five yes/no checks on every draft roll into a reply score from 0 to 100. Failed checks become warning tags, and an automation rule can send replies on its own only when the score is 80+ and every check passes. | full, pair, full | Reply quality",
+  "points": "",
+  "captions": "",
+  "faq": "What is MARA? | An AI reputation platform for hotels. It writes review replies in each hotel’s brand voice and turns guest feedback into insight, for 1,500 hotels.\nWhat did 925 Studios design? | New AI features inside MARA’s six-week cycles (Research Assistant, Surveys, Guest Highlights, AI Visibility Tracker, Smart Snippets, reply quality), plus mara-solutions.com and the product films.\nHow does 925 work with MARA’s team? | As part of the product team, in the same Slack, Linear and six-week cycles, handing over coded prototypes built on MARA’s Storybook components.\nHow do you keep the product simple? | Every screen has to pass MARA’s own rule: is this button really needed? New features reuse existing layouts instead of adding new screens.\nWhat changed for hotels? | About 40% of completed guest surveys now lead to a Google or TripAdvisor click, and hotels on MARA answer 85% of their reviews.",
+  "related": "Arentha, SOIN, Clona",
+  "seoTitle": "MARA Case Study: Hotel AI Product Design | 925 Studios",
+  "seoDescription": "How 925 Studios designs MARA’s AI products for 1,500 hotels: review replies, surveys, analytics, AI visibility, and the website that sells them.",
+  "pictures": {
+    "cover": [
+      "cover",
+      "MARA review inbox with a guest review, its topics and an AI reply ready to send"
+    ],
+    "1.1": [
+      "f1-1",
+      "AI Research Assistant template gallery with cards for weekly and monthly reports"
+    ],
+    "1.2": [
+      "f1-2",
+      "AI Research Agent page with a task overview table and templates to choose from"
+    ],
+    "1.3": [
+      "f1-3",
+      "Research tasks list with schedules and switches, after a new task was created"
+    ],
+    "2.1": [
+      "f2-1",
+      "Survey thank-you page with buttons to post the review on Google or TripAdvisor"
+    ],
+    "2.2": [
+      "f2-2",
+      "Survey builder showing the guest experience survey as guests will see it"
+    ],
+    "2.3": [
+      "f2-3",
+      "Survey builder with follow-up questions and a rating limit for review invites"
+    ],
+    "2.4": [
+      "f2-4",
+      "Survey preview with choice questions about the guest’s stay"
+    ],
+    "3.1": [
+      "f3-1",
+      "Guest Highlights page for a hotel with its 4.7 rating and guest quotes"
+    ],
+    "3.2": [
+      "f3-2",
+      "The same Guest Highlights page on a phone"
+    ],
+    "3.3": [
+      "f3-3",
+      "Guest Highlights builder that takes its colours from the hotel’s website"
+    ],
+    "4.1": [
+      "f4-1",
+      "MARA website home page with the headline Every guest review, answered in your voice"
+    ],
+    "4.2": [
+      "f4-2",
+      "Full MARA home page with awards, a product picture and customer logos"
+    ],
+    "4.3": [
+      "f4-3",
+      "Template for MARA feature pages with space for a headline and a picture"
+    ],
+    "5.1": [
+      "f5-1",
+      "AI Visibility onboarding that asks for hotel name, website, country and language"
+    ],
+    "5.2": [
+      "f5-2",
+      "AI Visibility step for reviewing suggested prompts, beside a tracking plan"
+    ],
+    "5.3": [
+      "f5-3",
+      "AI Visibility dashboard with a score of 48, a hotel ranking and an action plan"
+    ],
+    "5.4": [
+      "f5-4",
+      "AI Visibility actions list showing how each finished action changed visibility"
+    ],
+    "6.1": [
+      "f6-1",
+      "Review Insights with rising and falling topics and a table of categories"
+    ],
+    "6.2": [
+      "f6-2",
+      "Custom Classifiers list with thresholds and on and off switches"
+    ],
+    "6.3": [
+      "f6-3",
+      "Test panel that scores one review against every custom classifier"
+    ],
+    "6.4": [
+      "f6-4",
+      "Survey results page with totals, a trend per property and question charts"
+    ],
+    "7.1": [
+      "f7-1",
+      "Smart Snippets list with a health score and a tip on how to fix one reply"
+    ],
+    "7.2": [
+      "f7-2",
+      "Smart Snippets row with three things to fix, listed in a pop-up"
+    ],
+    "7.3": [
+      "f7-3",
+      "Smart Snippets pop-up that explains how the health score works"
+    ],
+    "7.4": [
+      "f7-4",
+      "Smart Snippets after eight AI changes were applied, with a health score of 92"
+    ],
+    "8.1": [
+      "f8-1",
+      "Review inbox with a German review, its translation and an AI reply"
+    ],
+    "8.2": [
+      "f8-2",
+      "Review inbox where MARA asks the hotel for one missing detail"
+    ],
+    "8.3": [
+      "f8-3",
+      "Review inbox where MARA asks if the reply is ready to send"
+    ],
+    "8.4": [
+      "f8-4",
+      "Survey review in the inbox with follow-up answers, stay details and a reply"
+    ],
+    "9.1": [
+      "f9-1",
+      "Reply score pop-up listing which quality checks passed and failed"
+    ],
+    "9.2": [
+      "f9-2",
+      "AI reply with warning tags for the checks it did not pass"
+    ],
+    "9.3": [
+      "f9-3",
+      "Reply quality criteria list with thresholds, weights and switches"
+    ],
+    "9.4": [
+      "f9-4",
+      "New automation rule form with a minimum reply score and language settings"
+    ]
+  }
+}
