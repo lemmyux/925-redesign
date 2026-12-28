@@ -19,7 +19,7 @@ const CSS = `
 .st-925.st-hero .facts div { padding: 0 8px; }
 .st-925.st-hero .facts dt { color: #ababab; }
 .st-925.st-hero .facts dd { margin: 8px 0 0; line-height: 1.6; text-wrap: balance; }
-@container (max-width: 1023px) { .st-925.st-hero h1 { font-size: 60px; } .st-925.st-hero .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; margin: 48px 0; } }
+@container (max-width: 1023px) { .st-925.st-hero h1 { font-size: 60px; } .st-925.st-hero .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; margin: 48px 0; } .st-925.st-hero .facts div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @container (max-width: 600px) { .st-925.st-hero .inner { padding-top: 112px; } .st-925.st-hero h1 { font-size: 42px; margin-top: 24px; } .st-925.st-hero .intro, .st-925.st-hero .button, .st-925.st-hero .tags { margin-top: 24px; } }
 `
 
