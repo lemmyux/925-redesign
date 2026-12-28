@@ -3,7 +3,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 export const BLOG_CSS = `
 .bl-925 { container-type: inline-size; position: relative; width: 100%; color: #fcfcfc; font: 400 16px/1.6 "Instrument Sans", sans-serif; letter-spacing: -.01em; }
-.bl-925 h1, .bl-925 h2, .bl-925 h3, .bl-925 p { margin: 0; padding: 0; }
+:where(.bl-925) :where(h1, h2, h3, p) { margin: 0; padding: 0; }
 .bl-925 h1, .bl-925 h2 { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -.03em; color: #fcfcfc; }
 .bl-925 em { font-style: italic; color: #e11438; }
 .bl-925 a { color: inherit; text-decoration: none; }

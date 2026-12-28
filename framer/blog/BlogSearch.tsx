@@ -8,8 +8,8 @@ const CSS = `
 .bl-search .bar { display: flex; align-items: center; gap: 16px; box-sizing: border-box; height: 68px; margin: 24px 0 0; padding: 0 8px 0 24px; border: 1px solid #39393b; border-radius: 999px; background: #171819; transition: border-color .2s ease; }
 .bl-search .bar:focus-within { border-color: #fcfcfc; }
 .bl-search .bar > svg { flex: none; width: 22px; height: 22px; color: #ababab; }
-.bl-search input { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: #fcfcfc; font: 400 20px/1.5 "Instrument Sans", sans-serif; letter-spacing: -.01em; appearance: none; }
-.bl-search input::placeholder { color: #ababab; opacity: 1; }
+.bl-search input { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: #fcfcfc; font: 400 20px/1.5 "Instrument Sans", sans-serif; letter-spacing: -.01em; appearance: none; text-overflow: ellipsis; }
+.bl-search input::placeholder { color: #ababab; opacity: 1; text-overflow: ellipsis; }
 .bl-search input::-webkit-search-cancel-button { display: none; }
 .bl-search .filters { display: flex; justify-content: space-between; gap: 16px 24px; margin-top: 24px; }
 .bl-search .group { display: flex; flex-wrap: wrap; gap: 8px; }
