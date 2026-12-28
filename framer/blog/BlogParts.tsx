@@ -15,8 +15,8 @@ export const BLOG_CSS = `
 .bl-925 :is(a, button):focus-visible { outline: 2px solid #fcfcfc; outline-offset: 3px; }
 @media (hover: hover) { .bl-925 .red-button:hover { background: #fcfcfc; color: #e11438; } }
 .bl-925[data-anim] [data-r] { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .9s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * .09s); }
-.bl-925[data-anim] [data-r][data-on] { opacity: 1; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .bl-925[data-anim] [data-r] { opacity: 1; translate: 0 0; transition: none; } }
+.bl-925[data-anim] [data-r][data-on] { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) { .bl-925[data-anim] [data-r] { opacity: 1; translate: none; transition: none; } }
 `
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
