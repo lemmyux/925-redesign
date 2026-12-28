@@ -6,6 +6,6 @@ Copies of the code used on `/case-study` (branch "Case study" in the 925 Studios
 
 ## Detail pages
 
-`StudyHero`, `StudyAbout`, `StudyFeature` (one per feature), `StudyFaq` and `StudyRelated` build `/case-study/:slug` from the fields of the CMS collection "Projects"; `StudyParts` holds what they share. `arentha.json` is a copy of what is filled in for Arentha. A project without a "Case study title" keeps its old page.
+`StudyHero`, `StudyAbout`, `StudyFeature` (one per feature), `StudyFaq` and `StudyRelated` build `/case-study/:slug` from the fields of the CMS collection "Projects"; `StudyParts` holds what they share. `arentha.json` and `scope.json` are copies of what is filled in for each project. A project without a "Case study title" keeps its old page.
 
 List fields hold one item per line, with parts separated by `|`. Words between `*asterisks*` are italic, between `**double asterisks**` italic and red. In "Features" the last part is the picture layout: `full` takes one picture, `pair` takes two.
