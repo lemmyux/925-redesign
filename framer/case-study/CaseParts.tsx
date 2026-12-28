@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react"
 // @ts-ignore Link is what Framer's own pages use for internal links
 import { addPropertyControls, ControlType, Link, RenderTarget } from "framer"
 
@@ -22,14 +22,14 @@ export const CARD_CSS = `
 .cs-925 .card { position: relative; }
 .cs-925 .cover { position: relative; aspect-ratio: 558 / 400; border-radius: 4px; overflow: hidden; background: #171819; }
 .cs-925 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s cubic-bezier(.22,1,.36,1); }
-.cs-925 .open { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 999px; background: #fcfcfc; color: #171819; opacity: 0; scale: .6; transition: opacity .25s ease, scale .45s cubic-bezier(.22,1,.36,1); }
+.cs-925 .open { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 999px; background: #fcfcfc; color: #171819; box-shadow: 0 8px 32px rgb(0 0 0 / .25); opacity: 0; scale: .6; transition: opacity .25s ease, scale .45s cubic-bezier(.22,1,.36,1); }
 .cs-925 .open svg { width: 32px; height: 32px; }
 .cs-925 .about { display: flex; justify-content: space-between; gap: 24px; margin-top: 16px; }
 .cs-925 .card h2 { font: 500 24px/1.2 "Instrument Sans", sans-serif; letter-spacing: -.01em; color: #fcfcfc; text-wrap: balance; }
 .cs-925 .card h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .cs-925 .card h2 a:focus-visible { outline: 0; }
 .cs-925 .card:has(a:focus-visible) { outline: 2px solid #fcfcfc; outline-offset: 6px; border-radius: 4px; }
-.cs-925 .card .services { margin-top: 8px; font-size: 14px; letter-spacing: 0; color: #f2f2f2; }
+.cs-925 .card .services { margin-top: 8px; font-size: 14px; letter-spacing: 0; white-space: pre-wrap; color: #f2f2f2; }
 .cs-925 .card .year { flex: none; font-size: 14px; line-height: 29px; color: #f2f2f2; }
 @media (hover: hover) { .cs-925 .card.linked:hover .cover img { scale: 1.03; } .cs-925 .card.linked:hover .open { opacity: 1; scale: 1; } }
 `
@@ -54,8 +54,6 @@ export const useCases = () => useSyncExternalStore(subscribe, () => state, () =>
 export const totalOf = (s: State, typed: number) => (s.others.length ? s.first + s.others.length : typed)
 
 export const two = (n: number) => String(n).padStart(2, "0")
-/** Numbers are always in Doto. */
-export const numbers = (text = ""): ReactNode => text.split(/(\d[\d,.]*)/).map((part, i) => (i % 2 ? <span key={i} className="n">{part}</span> : part))
 export const isCanvas = () => RenderTarget.current() === RenderTarget.canvas
 export const arrow = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7" /></svg>
 
@@ -71,8 +69,8 @@ export function Card({ project, i = 0 }: { project: Project; i?: number }) {
             </div>
             <div className="about">
                 <div>
-                    <h2>{link ? <Link href={link}><a>{numbers(name)}</a></Link> : name}</h2>
-                    <p className="services">{numbers(services)}</p>
+                    <h2>{link ? <Link href={link}><a>{name}</a></Link> : name}</h2>
+                    <p className="services">{services}</p>
                 </div>
                 {year && <p className="n year">{year}</p>}
             </div>

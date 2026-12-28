@@ -25,10 +25,11 @@ export default function CaseCard({ name, industry, timeline, year, cover, slug, 
         return () => cell?.removeAttribute("data-cs-off")
     }, [off])
     if (off) return <div ref={ref} style={{ height: 0, overflow: "hidden" }}><style dangerouslySetInnerHTML={{ __html: CANVAS_CSS }} /></div>
+    const field = (industry || "").trim()
     return (
         <div ref={ref} className="cs-925 cs-card" data-slug={slug} style={style}>
             {index < 2 && <style dangerouslySetInnerHTML={{ __html: CASE_CSS + CARD_CSS }} />}
-            <Card i={index % 2} project={{ name, services: [industry, timeline].filter(Boolean).join("  ·  "), year, cover, link }} />
+            <Card i={index % 2} project={{ name, services: [field.charAt(0).toUpperCase() + field.slice(1), timeline].filter(Boolean).join("  ·  "), year, cover, link }} />
         </div>
     )
 }
