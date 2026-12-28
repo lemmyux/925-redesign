@@ -1,0 +1,256 @@
+{
+  "hoppin": {
+    "id": "rrBvsuIgf",
+    "number": "10",
+    "title": "How we helped Hoppin show people the busiest bars and clubs in real time",
+    "tags": "App design, Social media, Mobile app",
+    "client": "Hoppin",
+    "services": "App design",
+    "heading": "A nightlife app that shows where the energy is.",
+    "badge": "App design · Mobile",
+    "outcome": "Crowd insights people can trust.",
+    "f": [
+      [
+        "A heatmap is only as good as its data.",
+        "Challenges"
+      ],
+      [
+        "An app that invites every check-in.",
+        "Mobile app"
+      ]
+    ],
+    "related": "SOIN, Clona, Scope",
+    "alts": [
+      "Three Hoppin phone screens: search, a bar page and the live crowd map",
+      "Hoppin search screen with colourful nightlife categories",
+      "Hoppin list of popular venues with music, crowd size and waiting time",
+      "Hoppin crowd map beside a screen for rating a night out",
+      "Hoppin feed, search and check-in screens side by side",
+      "Hoppin venue page beside the activity feed"
+    ]
+  },
+  "stealth": {
+    "id": "mUOSDcmuZ",
+    "number": "11",
+    "title": "How we helped a stealth Web3 platform track $120M across 12K creators",
+    "tags": "App design, Web design, Branding, Web3",
+    "client": "Under NDA",
+    "services": "App design, Web design, Branding",
+    "heading": "Live returns, turned into one clear dashboard.",
+    "badge": "App design · Web design · Branding",
+    "outcome": "",
+    "f": [],
+    "related": "Scope, SOIN, Clona",
+    "alts": [
+      "NDA signed. Hop on a call to see the project."
+    ]
+  },
+  "fluffy-couch": {
+    "id": "gb0zXcOM1",
+    "number": "12",
+    "title": "How we helped Fluffy Couch make rent and shared bills simple for roommates",
+    "tags": "MVP design, B2B software, Shared living",
+    "client": "Fluffy Couch",
+    "services": "MVP design",
+    "heading": "One app for rent, bills and roommates.",
+    "badge": "MVP design",
+    "outcome": "Rent split fairly and paid on time.",
+    "f": [
+      [
+        "Shared bills without the confusion.",
+        "Challenges"
+      ],
+      [
+        "A clearer view for landlords.",
+        "Product design"
+      ]
+    ],
+    "related": "VitaShield, Ayurveda Sofia Clinic, Arentha",
+    "alts": [
+      "Two Fluffy Couch dashboards with rent due, roommates and expenses",
+      "Fluffy Couch task list with an open cleaning task",
+      "Fluffy Couch Rent Assist page with a $500 balance and previous requests",
+      "Fluffy Couch dashboard with rent, cards, tasks and transactions",
+      "Fluffy Couch list of recent shared expenses",
+      "Fluffy Couch dashboard with roommates, shared expenses and a group chat",
+      "Fluffy Couch Rent Assist page shown at an angle"
+    ]
+  },
+  "audioh": {
+    "id": "eFafkR6mJ",
+    "number": "13",
+    "title": "How we helped Audioh design a social audiobook app that raised $2M in pre-seed funding",
+    "tags": "App design, Social, Audiobooks",
+    "client": "Audioh",
+    "services": "App design",
+    "heading": "An affordable, social way to enjoy audiobooks.",
+    "badge": "App design",
+    "outcome": "From launch to paying users in three months.",
+    "f": [
+      [
+        "Audiobooks were expensive and restrictive.",
+        "Challenges"
+      ],
+      [
+        "Authors needed a fairer deal.",
+        "iOS app"
+      ]
+    ],
+    "related": "SOIN, Clona, Arentha",
+    "alts": [
+      "Three Audioh phone screens: a profile, a book club and the home page",
+      "Audioh search screen with colourful audiobook genres",
+      "Close-up of the Audioh search screen with top genres and categories",
+      "Two Audioh dashboard screens with traffic and location charts",
+      "Audioh invite, audiobook and chat screens side by side",
+      "Audioh home screen beside an audiobook page"
+    ]
+  },
+  "cerebria": {
+    "id": "o12rZNn61",
+    "number": "14",
+    "title": "How we helped Cerebria bring lead generation and an AI assistant into one platform",
+    "tags": "MVP design, AI SaaS, Lead generation",
+    "client": "Cerebria",
+    "services": "MVP design",
+    "heading": "A website, a lead platform and an AI assistant that work as one.",
+    "badge": "MVP design · AI SaaS",
+    "outcome": "Clearer tasks and stronger lead management.",
+    "f": [
+      [
+        "Managing leads needed a simpler path.",
+        "Challenges"
+      ],
+      [
+        "One set of patterns for every user.",
+        "SaaS platform"
+      ]
+    ],
+    "related": "VitaShield, Arentha, SOIN",
+    "alts": [
+      "Cerebria dashboard with email results and a table of leads",
+      "Cerebria people search with a table of contacts",
+      "Cerebria lead list with names, quick actions and industries",
+      "Cerebria dashboard with a line chart of email activity",
+      "Cerebria people search with filters and contact cards",
+      "Cerebria lead list with names, quick actions and industries"
+    ]
+  },
+  "flux": {
+    "id": "JHOwJ70O1",
+    "number": "15",
+    "title": "How we helped Flux make crypto trading clearer and easier to trust",
+    "tags": "App design, Web3, Mobile app",
+    "client": "Flux",
+    "services": "App design",
+    "heading": "A crypto app for new and experienced users alike.",
+    "badge": "App design · Mobile",
+    "outcome": "More people finish onboarding, and more of them stay.",
+    "f": [
+      [
+        "Crypto apps were too complex.",
+        "Challenges"
+      ],
+      [
+        "Clear feedback for every financial action.",
+        "Mobile app"
+      ]
+    ],
+    "related": "Scope, Clona, SOIN",
+    "alts": [
+      "Three Flux phone screens: welcome, Solana price chart and wallet balance",
+      "Close-up of the Flux Solana price chart",
+      "Flux Solana price screen with a Trade button",
+      "Two Flux wallet screens with a Solana balance ring",
+      "Flux price chart beside the wallet balance screen"
+    ]
+  },
+  "vaultflow": {
+    "id": "R_M5hqVAK",
+    "number": "16",
+    "title": "How we helped Vaultflow explain complex finance on a clear, modern website",
+    "tags": "Web design, Fintech, Website",
+    "client": "Vaultflow",
+    "services": "Web design",
+    "heading": "A fintech website built on clarity and trust.",
+    "badge": "Web design",
+    "outcome": "Clearer messages, stronger conversions.",
+    "f": [
+      [
+        "Financial ideas were hard to explain.",
+        "Challenges"
+      ],
+      [
+        "A structure that leads to action.",
+        "Website"
+      ]
+    ],
+    "related": "VitaShield, Arentha, Clona",
+    "alts": [
+      "Two views of the Vaultflow website with its hero and feature sections",
+      "Vaultflow home page with the headline Modern analytics for the modern world",
+      "Vaultflow footer with a message about powerful analytics",
+      "Vaultflow features: analytics dashboard, digital credit tokens and code collaboration",
+      "Vaultflow home page shown in perspective"
+    ]
+  },
+  "aloha": {
+    "id": "lbdbsr7zG",
+    "number": "17",
+    "title": "How we helped AlohaBridge Club guide students and parents to the right program",
+    "tags": "App design, Education, Website",
+    "client": "AlohaBridge Club",
+    "services": "App design",
+    "heading": "A modern home for a bridge club’s courses.",
+    "badge": "Education · Website",
+    "outcome": "A clearer path to enrollment.",
+    "f": [
+      [
+        "Programs were hard to understand quickly.",
+        "Challenges"
+      ],
+      [
+        "Navigation that helps families decide.",
+        "Website"
+      ]
+    ],
+    "related": "Ayurveda Sofia Clinic, Arentha, VitaShield",
+    "alts": [
+      "Aloha home page with a hand of cards and the headline Learn Bridge. Connect. Thrive.",
+      "Aloha programs page with beginner and advanced bridge courses",
+      "Aloha course page for Bridge 101 with what you will learn",
+      "Aloha pages for Bridge 101, Bridge 202 and the club",
+      "Aloha page with six student reviews",
+      "Aloha footer asking if you are ready to start your course"
+    ]
+  },
+  "better-fast": {
+    "id": "taDMk1Rno",
+    "number": "18",
+    "title": "How we helped BetterFast keep people on track with their weight goals",
+    "tags": "App design, Web design, Healthtech",
+    "client": "BetterFast",
+    "services": "App design, Web design",
+    "heading": "A clearer, more accountable way to manage weight.",
+    "badge": "App design · Web design",
+    "outcome": "Smoother routines that keep people coming back.",
+    "f": [
+      [
+        "Daily tracking was scattered.",
+        "Challenges"
+      ],
+      [
+        "Coaches needed better tools.",
+        "Web & mobile"
+      ]
+    ],
+    "related": "Ayurveda Sofia Clinic, VitaShield, Arentha",
+    "alts": [
+      "Two BetterFast screens asking which areas you would like to improve",
+      "BetterFast screen creating a personal plan, 75% done",
+      "BetterFast chart predicting a weight of 70 kg by June 6",
+      "BetterFast question about bad habits with six answers",
+      "BetterFast question about how much water you drink in a day"
+    ]
+  }
+}
