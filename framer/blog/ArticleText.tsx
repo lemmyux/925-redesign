@@ -60,7 +60,7 @@ ${T} > [data-art="q"][aria-expanded="true"].framer-text::after { background: #e1
 ${T} > [data-art="q"].framer-text:focus-visible { outline: 2px solid #fcfcfc; outline-offset: 2px; }
 ${T} > [data-art="a"].framer-text { margin: -8px 0 20px; }
 ${T} > [data-art="a"][data-shut].framer-text { display: none; }
-${T} > [data-end].framer-text { box-shadow: 0 1px 0 0 #39393b; }
+${T} > [data-art="a"][data-end].framer-text, ${T} > [data-art="q"][data-end][aria-expanded="false"].framer-text { box-shadow: 0 1px 0 0 #39393b; }
 @media (max-width: 809px) {
   ${T} > h2.framer-text { margin-top: 24px; }
   ${T} > blockquote[data-art="pull"].framer-text { margin: 24px 0 48px; }
@@ -102,11 +102,13 @@ function dress(root: HTMLElement) {
     let quoted = false
     let faq = false
     let last: HTMLElement | null = null
+    let question: HTMLElement | null = null
     const used = new Set<string>()
     const endFaq = () => {
         last?.setAttribute("data-end", "")
+        question?.setAttribute("data-end", "")
         faq = false
-        last = null
+        last = question = null
     }
     parts.forEach((el, i) => {
         const text = words(el)
@@ -129,7 +131,7 @@ function dress(root: HTMLElement) {
             mark("q")
             el.setAttribute("role", "button")
             el.setAttribute("tabindex", "0")
-            last = el
+            last = question = el
         } else if (faq && last && /^(P|UL|OL)$/.test(el.tagName)) {
             mark("a")
             last = el
