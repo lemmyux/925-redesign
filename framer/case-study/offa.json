@@ -1,0 +1,108 @@
+{
+  "number": "08",
+  "title": "How we helped Offa design a real estate marketplace for 114,000 wholesalers and buyers, on 500,000+ properties",
+  "text": "For a year, 925 Studios was the product design partner for Offa, a subscription marketplace that matches real estate wholesalers with off-market buyers. We designed it from scratch on web and mobile, around a BuyBox: buyers say what they want once, and matching deals come to them.",
+  "tags": "Product design, Real estate, Web & mobile, Two-sided marketplace",
+  "facts": "Client | Offa\nIndustry | Real estate · AI marketplace\nServices | Product design, UX/UI for web and mobile, MVP design\nYear | 2026",
+  "about": "# A marketplace for deals that never reach the open market.\nOffa is a subscription marketplace for real estate wholesalers and off-market buyers, built on a database of more than 500,000 properties. Wholesalers list deals on one side, and buyers evaluate them on the other.\nWe designed the platform from the ground up over a year, around one idea: the BuyBox. Buyers describe what they want once, and matching deals come to them, on web and on mobile.\nBuyers could not filter, judge or trust off-market deals, and wholesalers had no way to show a verified deal to the buyers it suited. Both sides were doing manual work the product should absorb.",
+  "badge": "Web app · Mobile app · Two-sided marketplace",
+  "numbers": "114K | active wholesalers and buyers\n500K+ | properties in the deal database\n1 | year as Offa’s product design partner",
+  "outcome": "From a firehose of listings to deals that find the buyer.",
+  "outcomeText": "The BuyBox made matching faster and deal checks clearer, and it brought new and returning users back more often. Offa now has 114,000 active wholesalers and buyers on the platform we designed.",
+  "quote": "925 Studios partnered with us for over a year, and the results speak for themselves. Thanks to their work, the platform now serves over 100,000 active users.",
+  "person": "Mohammed",
+  "role": "CTO, Offa",
+  "features": "The BuyBox: say what you want once. | Instead of re-filtering every session, buyers set their BuyBox once: location, price, property type, beds and baths. Offa then brings the matching deals to them, so the person with the least context about what is available does the least work. | full, pair | BuyBox · Web\nSwipe through deals, one card at a time. | On mobile each deal is a full-screen card with price, ARV, beds, baths, type and size. One tap passes, likes, messages, shares or undoes, so a buyer can get through a day’s deals in minutes. | pair, full | Swipe to match · Mobile\nMap and list, side by side. | On web, the map clusters deals by area and the list beside it shows the same deals as cards, with filters for price, property type, and beds and baths. | full, pair | Map search\nTrust shown on the card, not behind it. | Trust was the real blocker, so the numbers a buyer checks first, asking price against after-repair value, sit on every card at the moment of scanning instead of one click deeper. | full, pair, full | Deal cards\nListing a deal for the buyers it fits. | Wholesalers get their own side of the product to list off-market properties and reach the buyers whose BuyBox each deal matches. | full, pair | Wholesalers\nEverything after the match, in one place. | Saved deals, chat with the other side and the subscription that unlocks the marketplace sit in one tab bar on mobile and one sidebar on web. | full, pair, full | Saved deals, chat & subscription",
+  "points": "",
+  "captions": "cover | The swipe deck, map and list on mobile: one Offa look across all of them.",
+  "faq": "What is Offa? | A subscription marketplace that connects real estate wholesalers with off-market buyers, built on a database of more than 500,000 properties.\nWhat did 925 Studios design? | The Offa product from scratch on web and mobile: the BuyBox, swipe-to-match deals, map search, both sides of the marketplace and the subscription flow.\nHow long did the project run? | About a year, as Offa’s product design partner.\nWhat is a BuyBox? | A buyer’s saved criteria: location, price, property type, beds and baths. Offa uses it to bring matching deals to the buyer instead of making them search.\nHow many people use Offa? | 114,000 active wholesalers and buyers.",
+  "related": "Scope, Ayurveda Sofia Clinic, VitaShield",
+  "seoTitle": "Offa Case Study: Real Estate App Design | 925 Studios",
+  "seoDescription": "How 925 Studios designed Offa, a real estate marketplace for 114,000 wholesalers and buyers, on web and mobile around one BuyBox.",
+  "pictures": {
+    "cover": [
+      "cover",
+      "Three Offa phone screens: a swipe card, a map with prices and a list of deals"
+    ],
+    "1.1": [
+      "f1-1",
+      "Offa web app with a map of deals across the United States and a panel of saved BuyBoxes"
+    ],
+    "1.2": [
+      "f1-2",
+      "BuyBox panel with saved searches for Austin, Miami and New York"
+    ],
+    "1.3": [
+      "f1-3",
+      "Mobile map with filter chips, beside the map with a deal card"
+    ],
+    "2.1": [
+      "f2-1",
+      "Swipe card of a brick house with price, ARV, beds, baths and action buttons"
+    ],
+    "2.2": [
+      "f2-2",
+      "Close-up of the undo, pass, offer, like and share buttons on a swipe card"
+    ],
+    "2.3": [
+      "f2-3",
+      "Swipe screen on a phone beside a larger view of the same deal card"
+    ],
+    "3.1": [
+      "f3-1",
+      "Three phones with the Offa map: filter chips, a selected price and a deal sheet"
+    ],
+    "3.2": [
+      "f3-2",
+      "Mobile map of the Orlando area with a deal sheet below"
+    ],
+    "3.3": [
+      "f3-3",
+      "Mobile map with chips for hot deals, top picks and newly listed homes"
+    ],
+    "4.1": [
+      "f4-1",
+      "List of deals on a phone beside two deal cards with price and ARV"
+    ],
+    "4.2": [
+      "f4-2",
+      "Deal card with a $499k price, a $525k ARV, beds, baths and size"
+    ],
+    "4.3": [
+      "f4-3",
+      "Smaller deal card from the map with price, ARV and address"
+    ],
+    "4.4": [
+      "f4-4",
+      "Three deal card designs, each with price and ARV side by side"
+    ],
+    "5.1": [
+      "f5-1",
+      "Offa home screen with the Sell button enlarged above a deal card"
+    ],
+    "5.2": [
+      "f5-2",
+      "List of deals on a phone with one deal card enlarged"
+    ],
+    "5.3": [
+      "f5-3",
+      "Map on a phone with the price pins enlarged"
+    ],
+    "6.1": [
+      "f6-1",
+      "Three phones with the deal list, map preview and deal sheet above the same tab bar"
+    ],
+    "6.2": [
+      "f6-2",
+      "List of deals with share and save buttons on each card"
+    ],
+    "6.3": [
+      "f6-3",
+      "Map with a selected $499k pin and its deal card"
+    ],
+    "6.4": [
+      "f6-4",
+      "Five Offa mobile screens in a row: swipe, map, deal sheet, list and filters"
+    ]
+  }
+}
