@@ -1,7 +1,7 @@
-import { type CSSProperties } from "react"
+import { useEffect, type CSSProperties } from "react"
 // @ts-ignore Link is what Framer's own pages use for internal links
 import { addPropertyControls, ControlType, Link } from "framer"
-import { BLOG_CSS, coverFor, industriesOf, isCanvas, shortDate, topicsOf, useBlog, useReveal } from "./BlogParts.tsx"
+import { BLOG_CSS, coverFor, industriesOf, isCanvas, PER_PAGE, shortDate, topicsOf, useBlog, useReveal } from "./BlogParts.tsx"
 
 const CSS = `
 .bl-card { padding-bottom: 64px; }
@@ -20,6 +20,9 @@ const CSS = `
 @container (max-width: 480px) { .bl-card { padding-bottom: 48px; } .bl-card h3 { font-size: 22px; } }
 `
 
+/** Framer's canvas repeats this card for every article, without the paging. There, take the ones off the first page out of the grid so no blank space is left. */
+const CANVAS_CSS = `[data-bl-off] { display: none !important; }`
+
 interface Cover { image?: { src: string; srcSet?: string; alt?: string }; about?: string; article?: string }
 interface Props { title?: string; text?: string; date?: string; slug?: string; index?: number; link?: string; covers?: Cover[]; style?: CSSProperties }
 
@@ -35,12 +38,20 @@ export default function BlogCard({ title = "Article title", text, date, slug = "
     const own = covers.findIndex((c) => c.article && c.article === slug)
     const usual = own >= 0 ? own : covers.length ? index % covers.length : 0
     const cover = covers[useBlog((s) => coverFor(s, slug)) ?? usual]
-    if (isCanvas() && index > 7) return null
+    const off = isCanvas() && index > 0 && (index < 2 || index > PER_PAGE + 1)
+    useEffect(() => {
+        if (!off) return
+        let cell: HTMLElement | null = ref.current
+        while (cell && (cell.parentElement?.children.length ?? 0) < 2 * PER_PAGE) cell = cell.parentElement
+        cell?.setAttribute("data-bl-off", "")
+        return () => cell?.removeAttribute("data-bl-off")
+    }, [off])
+    if (off) return <div ref={ref} style={{ height: 0, overflow: "hidden" }}><style dangerouslySetInnerHTML={{ __html: CANVAS_CSS }} /></div>
     const topics = topicsOf(title)
     const tags = [...new Set([...topics, ...industriesOf(title).filter((name) => !(name === "AI" && topics.includes("AI UX")))])].slice(0, 3)
     return (
         <div ref={ref} className="bl-925 bl-card" style={style}>
-            {index < 2 && <style dangerouslySetInnerHTML={{ __html: BLOG_CSS + CSS }} />}
+            {(index < 2 || (isCanvas() && index === 2)) && <style dangerouslySetInnerHTML={{ __html: BLOG_CSS + CSS }} />}
             <article data-title={title} data-slug={slug} data-date={date} data-cover={usual} data-covers={covers.length}>
                 <div className="cover" data-r="">
                     {cover?.image?.src && <img src={cover.image.src} srcSet={cover.image.srcSet} sizes="(max-width: 809px) 100vw, 560px" alt={cover.about || cover.image.alt || ""} loading="lazy" decoding="async" />}
