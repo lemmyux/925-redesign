@@ -1,0 +1,96 @@
+{
+  "number": "05",
+  "title": "How we helped Clona design perps and copy trading on Hyperliquid, across web and mobile in 60+ screens",
+  "text": "Clona is a Web3 trading platform on Hyperliquid for perpetual futures and copy trading. 925 Studios designed its perps trading experience for web and mobile, and its copy trading features for mobile, so traders can trade crypto, stocks and commodities, or copy the traders who do it well.",
+  "tags": "Product design, Web3 trading, Web & mobile, Copy trading",
+  "facts": "Client | Clona\nIndustry | Web3 · DeFi trading\nServices | Product design, UX/UI for web and mobile, Trading flows",
+  "about": "# One app to trade perps, or copy the people who trade them.\nClona is a Web3 trading platform built on Hyperliquid. It does two things: perpetual futures trading across crypto, stocks, commodities and other markets, and copy trading, where users follow top traders and mirror their positions.\nWe designed the perps trading experience for both web and mobile, from the market list and order ticket to positions, leverage and TP/SL. On mobile we also designed the copy trading features: finding traders, studying their record, setting up a copy and managing it after.\nTrading tools are dense and the stakes are real money, so every number had to be readable and every risky action had to be clear.",
+  "badge": "Perps on web and mobile · Copy trading on mobile",
+  "numbers": "2 | platforms designed, web and mobile\n60+ | screens across perps and copy trading\n4 | risk controls set before every copy",
+  "outcome": "Pro-level trading, without a pro-level learning curve.",
+  "outcomeText": "Perps and copy trading share one visual language: dark surfaces, Clona blue for actions, and green and red saved for gains, losses, long and short. New users can copy a trader in a few taps, while active traders get a full terminal on web and the same controls on their phone.",
+  "quote": "Copy the best crypto traders on Hyperliquid.",
+  "person": "Clona’s product promise · clona.trade",
+  "role": "",
+  "features": "A terminal built for fast decisions. | Chart, order book and order panel sit side by side. Cross margin, leverage, limit or market orders and TP/SL are set in one panel, with Long and Short as the two clear final actions. | full | Perps · Web\nThe full order ticket, sized for one thumb. | Markets are grouped into crypto, stocks, AI, ETF and commodities tabs. Tapping a coin opens the order ticket with leverage, an amount slider, TP/SL and a PNL preview, and open positions stay one tab away. | pair, full | Perps · Mobile\nRisk controls you can’t miss. | Leverage, take profit, stop loss and market close each get a focused pop-up with the numbers that matter: entry price, mark price, liquidation price and expected PNL. Every confirmation shows what will happen before it happens. | full, pair | Perps · Risk\nFinding a trader worth copying. | Top traders are ranked by portfolio value, PNL, ROI, win rate and drawdown, in card or list view. Each trader profile shows a performance chart, trading stats and a PNL/ROI calendar, so users see consistency, not one lucky win. | full, pair, full | Copy trading · Mobile\nCopying with guardrails. | Setting up a copy takes one sheet: choose an allocation or mirror trades only, then set take profit, stop loss and an inactivity timeout. A copy summary with a clear risk disclosure comes before the final confirm. | pair | Copy trading · Mobile\nEverything after the trade, in one place. | A watchlist keeps favourite traders close, and active and closed copies stay visible. Deposits by QR code and transfers between funding and perps take a few taps, and on web the positions table shows margin, entry, mark price, PNL and TP/SL with close actions inline. | full, pair, full | Positions & funds",
+  "points": "",
+  "captions": "",
+  "faq": "What is Clona? | A Web3 trading platform on Hyperliquid for perpetual futures and copy trading, on web and mobile.\nWhat did 925 Studios design? | The perps trading experience for web and mobile, and the copy trading features for mobile.\nWhich markets can users trade? | The designs cover crypto, stocks, AI, ETF and commodity markets, grouped into tabs so users can scan one category at a time.\nHow does the design handle risk? | Leverage, TP/SL and market close each have a focused confirmation, copying starts with a summary and a risk disclosure, and green and red are kept for gains, losses, long and short.\nWhy design copy trading for the phone? | People check traders and copies often and quickly, so discovering, checking, copying and managing a trader were designed for a few taps on mobile.",
+  "related": "Scope, SOIN, VitaShield",
+  "seoTitle": "Clona Case Study: Web3 Trading App Design | 925 Studios",
+  "seoDescription": "How 925 Studios designed Clona’s perps and copy trading on Hyperliquid, across web and mobile in 60+ screens.",
+  "pictures": {
+    "cover": [
+      "cover",
+      "Clona trading terminal open on a laptop on a wooden table beside a grey sofa"
+    ],
+    "1.1": [
+      "f1-1",
+      "Clona web terminal with the SOLUSDT order book and an order panel with Long and Short buttons"
+    ],
+    "2.1": [
+      "f2-1",
+      "Clona mobile home with portfolio balance, a top trader and market tabs"
+    ],
+    "2.2": [
+      "f2-2",
+      "Mobile order ticket with 10x leverage, limit price, amount slider and TP/SL"
+    ],
+    "2.3": [
+      "f2-3",
+      "Three Clona phone screens: market list, order ticket and open positions"
+    ],
+    "3.1": [
+      "f3-1",
+      "TP/SL pop-up over the blurred web terminal"
+    ],
+    "3.2": [
+      "f3-2",
+      "TP/SL sheet on mobile with entry price, mark price, gain and loss"
+    ],
+    "3.3": [
+      "f3-3",
+      "Leverage sheet on mobile with a slider from 1x to 100x"
+    ],
+    "4.1": [
+      "f4-1",
+      "Copy trading account with ranked top traders, between two copy setup sheets"
+    ],
+    "4.2": [
+      "f4-2",
+      "MANA/USDT position card with leverage, entry price and unrealized PNL"
+    ],
+    "4.3": [
+      "f4-3",
+      "Top trader card with portfolio value, PNL, ROI and a Copy button"
+    ],
+    "4.4": [
+      "f4-4",
+      "Trader profile with a portfolio chart and stats, beside a monthly PNL/ROI calendar"
+    ],
+    "5.1": [
+      "f5-1",
+      "Copy setup sheet with take profit, stop loss and inactivity timeout"
+    ],
+    "5.2": [
+      "f5-2",
+      "Copy summary with total allocation and a risk disclosure before confirming"
+    ],
+    "6.1": [
+      "f6-1",
+      "Four pop-ups: transfer, market buy, market sell and market close"
+    ],
+    "6.2": [
+      "f6-2",
+      "Asset picker with USDC, SOL, USDT, ETH and POL"
+    ],
+    "6.3": [
+      "f6-3",
+      "Deposit sheet with a QR code and a wallet address to copy"
+    ],
+    "6.4": [
+      "f6-4",
+      "Web open orders table with prices, TP/SL and close buttons on each row"
+    ]
+  }
+}
