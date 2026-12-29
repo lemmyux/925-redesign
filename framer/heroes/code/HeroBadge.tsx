@@ -5,10 +5,9 @@ const LEAVES = "M14.21 30.43C13 30.71 12.11 31.33 12.23 31.81C12.34 32.3 13.41 3
 const STEMS = "M14.42 31.31A13.79 13.79 0 0 1 8.24 8.24M21.56 31.31A13.79 13.79 0 0 0 27.74 8.24"
 const FIVE = "M8.82 14.29h.75v.75h-.75zM9.92 14.29h.75v.75h-.75zM11.02 14.29h.75v.75h-.75zM12.12 14.29h.75v.75h-.75zM13.22 14.29h.75v.75h-.75zM8.82 15.39h.75v.75h-.75zM8.82 16.49h.75v.75h-.75zM11.02 16.49h.75v.75h-.75zM12.12 16.49h.75v.75h-.75zM8.82 17.59h.75v.75h-.75zM9.92 17.59h.75v.75h-.75zM13.22 17.59h.75v.75h-.75zM13.22 18.69h.75v.75h-.75zM8.82 19.79h.75v.75h-.75zM13.22 19.79h.75v.75h-.75zM9.92 20.89h.75v.75h-.75zM11.02 20.89h.75v.75h-.75zM12.12 20.89h.75v.75h-.75zM17.17 19.79h.75v.75h-.75zM16.07 20.89h.75v.75h-.75zM17.17 20.89h.75v.75h-.75zM18.27 20.89h.75v.75h-.75zM17.17 21.99h.75v.75h-.75zM23.33 14.29h.75v.75h-.75zM22.23 15.39h.75v.75h-.75zM24.43 15.39h.75v.75h-.75zM21.13 16.49h.75v.75h-.75zM25.53 16.49h.75v.75h-.75zM21.13 17.59h.75v.75h-.75zM25.53 17.59h.75v.75h-.75zM21.13 18.69h.75v.75h-.75zM25.53 18.69h.75v.75h-.75zM22.23 19.79h.75v.75h-.75zM24.43 19.79h.75v.75h-.75zM23.33 20.89h.75v.75h-.75z"
 
-// Glass: a dark see-through pill with a light rim, brightest at the top left and bottom right.
+// Glass, same as in the design: black at 20%, a soft blur and a hairline of light at the top left and bottom right.
 const CSS = `
-.hero-badge-925 { background: linear-gradient(135deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,.05) 100%), rgba(0,0,0,.2); box-shadow: inset 0 0 10px rgba(255,255,255,.1), inset 0 1px 6px rgba(255,255,255,.08); -webkit-backdrop-filter: blur(4px) saturate(1.15); backdrop-filter: blur(4px) saturate(1.15); }
-.hero-badge-925::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(252,252,252,.8) 0%, rgba(252,252,252,.4) 14%, rgba(252,252,252,.16) 50%, rgba(252,252,252,.36) 86%, rgba(252,252,252,.75) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.hero-badge-925 { background: rgba(0,0,0,.2); box-shadow: inset 1px 1px 0 -.35px rgba(255,255,255,.4), inset -1px -1px 0 -.35px rgba(255,255,255,.28); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 `
 
 const DEPTH = 20
@@ -80,7 +79,7 @@ export default function HeroBadge({ label = "Best AI SaaS & Web3 UI/UX Studio’
         <div
             ref={ref}
             className="hero-badge-925"
-            style={{ ...style, position: "relative", display: "inline-flex", alignItems: "center", gap: 4, boxSizing: "border-box", width: "max-content", maxWidth: "100%", minHeight: 54, padding: "8px 18px 8px 17px", borderRadius: 100, ...(lens?.map ? { backdropFilter: `url(#${id}) blur(1.5px) saturate(1.15)` } : null) }}
+            style={{ ...style, position: "relative", display: "inline-flex", alignItems: "center", gap: 4, boxSizing: "border-box", width: "max-content", maxWidth: "100%", minHeight: 54, padding: "8px 18px 8px 17px", borderRadius: 100, ...(lens?.map ? { backdropFilter: `url(#${id}) blur(2px)` } : null) }}
         >
             <style>{CSS}</style>
             {lens?.map && (
