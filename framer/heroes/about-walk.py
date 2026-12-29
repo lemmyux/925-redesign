@@ -1,4 +1,5 @@
-import numpy as np,sys
+import numpy as np,sys,cv2
+cv2.setNumThreads(1)
 from PIL import Image,ImageDraw,ImageFilter
 S=1280/1740
 src=np.asarray(Image.open('people.jpg').convert('RGB').resize((1280,717),Image.LANCZOS),np.float32)
@@ -41,78 +42,120 @@ low=low*(1-q)+gb(low,45,2)*q
 Y=np.arange(H)[:,None,None]/S
 k=np.clip((Y-540)/70,0,1);k=k*k*(3-2*k)
 plate=wall*(1-k)+low*k
-# ---- people: torso cut from the photo, legs drawn
+# ---- people: torso cut from the photo, legs drawn on a real walking cycle
+# H = body height, g = ground line, hip = true hip joint (hidden under the coat), n = strides in one loop,
+# trip = share of the full width walked in one loop. One stride always equals the distance walked in that
+# time, so a foot on the ground stays where it is while the body passes over it.
 P=dict(
- p1=dict(poly=[(345,285),(385,250),(462,250),(492,305),(538,372),(560,520),(560,740),(400,740),(365,690),(385,560),(380,430),(400,350),(350,335)],hip=(470,690),leg=330,w=84,dir=-1,far=0),
- p2=dict(poly=[(690,350),(740,335),(840,365),(850,420),(870,520),(860,660),(850,790),(700,790),(690,640),(640,560),(650,520),(700,500),(715,430),(690,400)],hip=(780,730),leg=210,w=40,dir=-1,far=0,skirt=1),
- p3=dict(poly=[(1190,205),(1222,152),(1335,162),(1362,232),(1330,292),(1328,340),(1390,450),(1395,680),(1370,800),(1270,830),(1000,840),(960,690),(1050,640),(1060,450),(1100,330),(1165,260)],hip=(1240,740),leg=330,w=104,dir=1,far=0),
- p4=dict(poly=[(1555,420),(1597,395),(1668,395),(1688,450),(1690,480),(1720,560),(1710,700),(1690,780),(1540,780),(1520,640),(1530,500)],hip=(1615,700),leg=235,w=60,dir=1,far=1),
+ p1=dict(poly=[(350,285),(388,256),(456,256),(482,305),(530,376),(560,520),(560,740),(400,740),(365,690),(385,560),(380,430),(400,350),(350,335)],x=480,g=1045,H=795,w=92,dir=-1,far=0,n=4,arm=(345,470,345,680,20)),
+ p2=dict(poly=[(690,350),(740,342),(822,366),(830,415),(846,470),(852,560),(852,660),(845,790),(705,790),(690,640),(640,560),(650,520),(700,500),(715,430),(690,400)],x=778,g=925,H=590,w=46,dir=-1,far=0,n=6,skirt=1),
+ p3=dict(poly=[(1196,205),(1226,160),(1330,168),(1354,232),(1322,290),(1312,340),(1345,440),(1362,600),(1385,640),(1372,690),(1330,800),(1270,830),(1000,840),(960,690),(1050,640),(1060,450),(1100,330),(1165,260)],x=1200,g=1125,H=975,w=112,dir=1,far=0,n=4,arm=(960,1270,320,660,24)),
+ p4=dict(poly=[(1588,418),(1606,402),(1656,402),(1670,440),(1660,470),(1690,500),(1704,570),(1700,700),(1684,780),(1548,780),(1536,640),(1540,530),(1562,484),(1592,466)],x=1615,g=930,H=535,w=62,dir=1,far=1,n=3),
 )
 P['p5']=dict(P['p4'],dir=-1,flip=1)
-GC=4 # gait cycles per loop for near people
-def legs(p,ph):
-    q=2;L=Image.new('L',(W//1,H));d=ImageDraw.Draw(L)
-    skin=Image.new('L',(W,H));ds=ImageDraw.Draw(skin)
-    hx,hy=p['hip'];ln=p['leg'];w=p['w'];D=p['dir']
-    hx=W/2/S
-    for k in(0,1):
-        a=2*np.pi*(ph+k*.5)
-        th=.42*np.sin(a)                      # thigh swing, forward positive
-        kn=.12+.55*max(0,np.cos(a))**1.5      # knee bends while the leg comes forward
-        x1=hx+D*np.sin(th)*ln*.5;y1=hy+np.cos(th)*ln*.5
-        x2=x1+D*np.sin(th-kn)*ln*.52;y2=y1+np.cos(th-kn)*ln*.52
-        def limb(dr,xa,ya,wa,xb,yb,wb,f=255):
-            v=np.array([xb-xa,yb-ya]);n=np.array([-v[1],v[0]])/np.hypot(*v)
-            pts=[(xa+n[0]*wa/2,ya+n[1]*wa/2),(xb+n[0]*wb/2,yb+n[1]*wb/2),(xb-n[0]*wb/2,yb-n[1]*wb/2),(xa-n[0]*wa/2,ya-n[1]*wa/2)]
-            dr.polygon([(x*S,y*S) for x,y in pts],fill=f)
-            for x,y,r in((xa,ya,wa/2),(xb,yb,wb/2)): dr.ellipse([(x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S],fill=f)
-        t=d if not p.get('skirt') else ds
-        limb(d,hx,hy-20,w*1.15,x1,y1,w*.86)
-        limb(t,x1,y1,w*.86,x2,y2,w*.52)
-        limb(d,x2-D*10,y2+4,w*.36,x2+D*w*.62,y2+10,w*.26)
-    s1=17 if not p['far'] else 13
-    return tuple(np.asarray(z.filter(ImageFilter.GaussianBlur((s1,4))),np.float32)/255 for z in(L,skin))
-def shift(a,dx,dy=0):
-    o=np.zeros_like(a);i=int(np.floor(dx));f=dx-i
-    j=int(round(dy))
-    for ii,ww in((i,1-f),(i+1,f)):
-        if ww<=0 or abs(ii)>=W: continue
-        x0,x1=max(0,ii),min(W,W+ii);y0,y1=max(0,j),min(H,H+j)
-        o[y0:y1,x0:x1]+=ww*a[y0-j:y1-j,x0-ii:x1-ii]
-    return o
+SPAN=2440
+HERM=lambda u,p0,v0,p1,v1:(2*u**3-3*u*u+1)*p0+(u**3-2*u*u+u)*v0+(-2*u**3+3*u*u)*p1+(u**3-u*u)*v1
+sm=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+DUTY=.6
+def bob(H,ph): return .011*H*np.cos(4*np.pi*(ph-.04))   # down when both feet are on the ground, up in the middle
+def foot(p,u):
+    """ankle position and foot angle at moment u of the stride (0 = heel lands). x forward from the hip, y up from the ground"""
+    H=p['H'];stride=SPAN*(.5 if p['far'] else 1)/p['n'];ah,heel,ball=.045*H,.03*H,.085*H
+    land=.245*stride+heel*.3                       # heel contact point, ahead of the hip
+    def stance(u):
+        hx=land-stride*u                            # heel contact seen from the moving hip
+        up=.33*(1-sm(u,0,.09))                      # toes up on landing
+        off=1.0*sm(u,.34,DUTY+.02)**1.25            # heel lifts, foot rolls over the ball
+        if off<=0:
+            c,s=np.cos(up),np.sin(up);return hx+heel*c-ah*s,heel*s+ah*c,up
+        bx=hx+heel+ball;c,s=np.cos(off),np.sin(off)
+        return bx-ball*c+ah*s,ball*s+ah*c,-off
+    if u<=DUTY: return stance(u)
+    e=1e-3;T=1-DUTY
+    x0,y0,a0=stance(DUTY);xa,ya,aa=stance(DUTY-e);x1,y1,a1=stance(0);xb,yb,ab=stance(e)
+    t=(u-DUTY)/T
+    x=HERM(t,x0,(x0-xa)/e*T,x1,(xb-x1)/e*T);y=HERM(t,y0,(y0-ya)/e*T*.6,y1,(yb-y1)/e*T)
+    return x,max(y,ah*.95),HERM(t,a0,(a0-aa)/e*T*.4,a1,0)
+def leg(p,u,hipx,hipy):
+    """hip, knee, ankle, foot angle; the knee always bends forward"""
+    H=p['H'];L1,L2=.251*H,.247*H
+    ax,ay,an=foot(p,u);dx,dy=ax-hipx,ay-hipy;d=np.hypot(dx,dy);m=(L1+L2)*.998
+    if d>m: ay=hipy-np.sqrt(max(m*m-dx*dx,1));dy=ay-hipy;d=np.hypot(dx,dy)
+    k=(L1*L1-L2*L2+d*d)/(2*d);h=np.sqrt(max(L1*L1-k*k,0))
+    return (hipx,hipy),(hipx+dx/d*k-dy/d*h,hipy+dy/d*k+dx/d*h),(ax,ay),an
+Q=4 # sub-pixel precision
+def fill(im,pts,v): cv2.fillPoly(im,[np.round(np.array(pts)*2**Q).astype(np.int32)],v,cv2.LINE_AA,Q)
+def limb(im,a,wa,b,wb,v):
+    a,b=np.array(a),np.array(b);n=np.array([-(b-a)[1],(b-a)[0]])/max(np.hypot(*(b-a)),1e-6)
+    fill(im,[a+n*wa/2,b+n*wb/2,b-n*wb/2,a-n*wa/2],v)
+    for c,w in((a,wa),(b,wb)): cv2.circle(im,tuple(np.round(c*2**Q).astype(int).tolist()),int(w/2*2**Q),v,-1,cv2.LINE_AA,Q)
+SH=np.linspace(-1,1,9);SW=np.exp(-(SH*1.4)**2);SW/=SW.sum()
+def drawlegs(p,ph,cx):
+    """both legs, softened by their own movement: a planted foot stays sharp, a swinging foot blurs"""
+    H_=p['H'];w=p['w'];D=p['dir'];stride=SPAN*(.5 if p['far'] else 1)/p['n'];out=[]
+    for side in(1,0):                               # leg on the other side first
+        cloth=np.zeros((H,W),np.float32);skin=np.zeros((H,W),np.float32)
+        for o,ww in zip(SH*.045,SW):
+            q=ph+o;u=(q+side*.5)%1;sway=.012*H_*np.cos(2*np.pi*u)   # the hip goes forward with its leg
+            hip,kn,an,ang=leg(p,u,sway,.52*H_-bob(H_,q))
+            X=lambda c:((cx+D*(c[0]+stride*o))*S,(p['g']-(.012*H_ if side else 0)-c[1])*S)
+            a,b=np.zeros((H,W),np.uint8),np.zeros((H,W),np.uint8)
+            t=b if p.get('skirt') else a
+            limb(a,X(hip),w*1.3*S,X(kn),w*(.86 if t is a else 1.1)*S,255)
+            limb(t,X(kn),w*.86*S,X((an[0],an[1]+.01*H_)),w*(.6 if t is a else .5)*S,255)
+            c,s=np.cos(ang),np.sin(ang);R=lambda x,y:X((an[0]+x*c-y*s,an[1]+x*s+y*c));h=H_
+            fill(a,[R(-.032*h,.012*h),R(-.034*h,-.045*h),R(.086*h,-.045*h),R(.092*h,-.03*h),R(.045*h,.012*h)],255)
+            cloth+=ww*a;skin+=ww*b
+        bl=(7,3) if not p['far'] else (6,3)
+        out.append([cv2.GaussianBlur(z,(0,0),bl[0],sigmaY=bl[1])/255 for z in(cloth,skin)])
+    return out
+def shift(a,dx):
+    return cv2.warpAffine(a,np.float32([[1,0,dx],[0,1,0]]),(W,H),flags=cv2.INTER_LINEAR)
 for k,p in P.items():
-    p['m']=poly(p['poly'],13 if not p['far'] else 11,5)
-    # centre each person so shifting never cuts them off
-    off=W/2-p['hip'][0]*S;p['off']=off
-    p['rgb']=shift(src,off);p['m']=shift(p['m'],off)
-    inside=shift(np.ones((H,W),np.float32),off);p['m']*=inside
-    if p.get('flip'): p['m']=p['m'][:,::-1];p['rgb']=p['rgb'][:,::-1]
-    p['pm']=p['rgb']*p['m'][...,None]
-SPAN=2440*S
+    m=poly(p['poly'],11 if not p['far'] else 7,4).astype(np.float32)
+    off=W/2-p['x']*S;p['off']=off                   # centre each person so moving never cuts them off
+    p['m']=shift(m,off);p['pm']=shift((src*m[...,None]).astype(np.float32),off)
+    if p.get('flip'): p['m']=p['m'][:,::-1].copy();p['pm']=p['pm'][:,::-1].copy()
+gy,gx=np.mgrid[0:H,0:W].astype(np.float32)
+def torso(p,ph,dx):
+    """the photo's upper body, moved with the legs: rises and dips, leans a little, arm and coat swing"""
+    H_=p['H'];D=p['dir'];b=bob(H_,ph)*S;hy=(p['g']-.52*H_)*S
+    up=np.clip((hy-gy)/(.5*H_*S),0,1);low=np.clip((gy-hy+20*S)/(.2*H_*S),0,1.2)
+    d=D*S*H_*(.004*np.sin(4*np.pi*(ph-.1))*up+.007*np.sin(4*np.pi*(ph-.02))*low)
+    if 'arm' in p:
+        x0,x1,y0,y1,A=p['arm'];ox=gx-p['off'];x0,x1,y0,y1=(z*S for z in(x0,x1,y0,y1))
+        wx=1-sm(ox,x1-(x1-x0)*.45,x1+20*S)
+        d=d-D*A*S*np.cos(2*np.pi*(ph-.03))*wx*np.clip((gy-y0)/(y1-y0),0,1.15)**1.3
+    mx,my=(gx-dx-d).astype(np.float32),(gy-b).astype(np.float32)
+    return tuple(cv2.remap(z,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT) for z in(p['m'],p['pm']))
+START={'p5':.1,'p1':.27,'p2':.6,'p3':.3,'p4':.05}
 def walker(img,k,t,extra=0.):
-    p=P[k];far=p['far'];cyc=GC if not far else 3
-    ph=t*cyc+{'p5':.1,'p1':.27,'p2':.6,'p3':.22,'p4':.05}[k]+extra
-    dist=SPAN*(1 if not far else .5)
-    x=p['hip'][0]*S*(1 if k!='p5' else .55)+p['dir']*dist*t+extra*SPAN
-    lo=W/2-SPAN/2;x=(x-lo)%SPAN+lo
-    dx=x-W/2
-    if abs(dx)>W/2+300*S+60: return img
-    bob=-5*S*np.cos(4*np.pi*ph)*(1 if not far else .6)
-    n=int(round((ph%1)*96))%96
-    if n not in p.setdefault('c',{}): p['c'][n]=legs(p,n/96)
-    lg,sk=p['c'][n]
-    col=np.array([5,5,9],np.float32) if not far else np.array([7,8,12],np.float32)
-    if p.get('skirt'):
-        a=shift(sk,dx,0)[...,None]*.62;img=img*(1-a)+a*np.array([104,72,58],np.float32)
-    a=shift(lg,dx,0)[...,None]*(.95 if not far else .85);img=img*(1-a)+a*col
-    a=shift(p['m'],dx,bob)[...,None]*(1 if not far else .9);img=img*(1-a)+shift(p['pm'],dx,bob)*(1 if not far else .9)
-    return img
+    p=P[k];far=p['far'];trip=SPAN*(.5 if far else 1)
+    ph=t*p['n']+START[k]+extra*(2 if far else 1)*p['n']
+    x=p['x']*(1 if k!='p5' else .55)+p['dir']*trip*t+extra*SPAN
+    lo=870-SPAN/2;x=(x-lo)%SPAN+lo
+    if abs(x-870)>870+420: return img
+    for i,(c,s) in enumerate(drawlegs(p,ph,x)):
+        if p.get('skirt'):
+            a=s[...,None]*(.5 if i==0 else .64);img=img*(1-a)+a*np.array([104,72,58],np.float32)*(.7 if i==0 else 1)
+        col=np.array([9,10,15] if i==0 else [5,5,9],np.float32)+(3 if far else 0)
+        a=c[...,None]*(.95 if not far else .85);img=img*(1-a)+a*col
+    m,pm=torso(p,ph,x*S-W/2);f=1 if not far else .9
+    return img*(1-m[...,None]*f)+pm*f
 def frame(t):
     img=plate.copy()
     for k,e in(('p4',0),('p5',0),('p4',.5),('p5',.5),('p2',0),('p1',0),('p3',0)): img=walker(img,k,t,e)
     return np.clip(img,0,255)
 if __name__=='__main__':
-    if sys.argv[1]=='test':
+    if sys.argv[1]=='strip':
+        k=sys.argv[2];p=P[k];sh=Image.new('RGB',(8*240,2*500));sp=SPAN*(.5 if p['far'] else 1)
+        t0=((870-p['x']*(1 if k!='p5' else .55))/p['dir']/sp)%1;t0=t0-.5/p['n']
+        for i in range(16):
+            t=t0+i/16/p['n'];f=walker(plate.copy(),k,t);f=255*(np.clip(f,0,255)/255)**.55
+            cx=int((870+p['dir']*sp*(t-t0-.5/p['n']))*S);z=Image.fromarray(f.astype(np.uint8)).crop((cx-172,0,cx+172,717)).resize((240,500))
+            sh.paste(z,((i%8)*240,(i//8)*500))
+        sh.save(f'strip-{k}.jpg',quality=88)
+    elif sys.argv[1]=='test':
         T=[0,.06,.12,.2,.35,.5,.65,.8]
         sh=Image.new('RGB',(1280*2,717*4+717))
         g=lambda a:Image.fromarray((255*(a/255)**.6).astype(np.uint8))
