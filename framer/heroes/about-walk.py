@@ -28,7 +28,16 @@ m=gb(hole.astype(np.float32),12,4)[...,None]
 low=low*(1-m)+gb(low,30,6)*m
 # the wall is made of upright shapes, so its hidden parts continue what shows above them
 top=src[int(20*S):int(120*S)].mean(0);up=np.repeat(gb(top[None],6,0),H,0)
+for x0,y0,x1 in((0,375,170),(330,225,560),(620,320,930),(1470,370,1740)):
+    c=gb(src[int((y0-60)*S):int((y0-22)*S)].mean(0)[None],6,0);a,b=int(x0*S),min(W,int(x1*S)+40)
+    e=np.clip((np.arange(W)-a+30)/30,0,1)*np.clip((b-np.arange(W))/30,0,1)
+    if x0==0: e=np.clip((b-np.arange(W))/30,0,1)
+    if x1==1740: e=np.clip((np.arange(W)-a+30)/30,0,1)
+    up=up*(1-e[None,:,None])+c*e[None,:,None]
 wall=src*(1-m)+up*m
+# the small bright marks at the foot of the pillar
+q=(np.clip((np.arange(H)-590*S)/20,0,1)[:,None]*np.clip((330*S-np.arange(W))/40,0,1)[None])[...,None]
+low=low*(1-q)+gb(low,45,2)*q
 Y=np.arange(H)[:,None,None]/S
 k=np.clip((Y-540)/70,0,1);k=k*k*(3-2*k)
 plate=wall*(1-k)+low*k
