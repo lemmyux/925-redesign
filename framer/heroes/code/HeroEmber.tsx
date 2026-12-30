@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType, useIsStaticRenderer } from "framer"
 
 // The background is drawn live: a soft light map seen through woven glass tiles, so it stays sharp at any size.
-// The tiles stand still. Only the light and its color move behind them.
+// The tiles stand still. The light and its color move behind them, and the cursor leaves a wake of ember that flows,
+// bends the light and cools back to red.
 const VERTEX = `#version 300 es
 in vec2 a;
 void main() { gl_Position = vec4(a, 0.0, 1.0); }`
@@ -12,6 +13,8 @@ precision highp float;
 precision highp sampler2D;
 uniform sampler2D u_light;
 uniform sampler2D u_ramp;
+uniform sampler2D u_wake;
+uniform vec2 u_span;
 uniform vec2 u_view;
 uniform vec2 u_origin;
 uniform float u_step;
@@ -34,6 +37,19 @@ vec2 light(vec2 at) {
        + (texture(u_light, vec2(lo.x, hi.y)).rg * a.x + texture(u_light, hi).rg * b.x) * b.y;
 }
 
+// The cursor's wake: x is how much ember it left, yz is where the light is being pushed.
+vec3 wake(vec2 at) {
+  vec2 size = vec2(textureSize(u_wake, 0));
+  vec2 p = clamp((at - u_origin) / u_span, 0.0, 1.0) * size - 0.5;
+  vec2 i = floor(p), f = p - i, g = 1.0 - f;
+  vec2 w0 = g * g * g / 6.0, w1 = 2.0 / 3.0 - 0.5 * f * f * (2.0 - f);
+  vec2 w3 = f * f * f / 6.0, w2 = 2.0 / 3.0 - 0.5 * g * g * (2.0 - g);
+  vec2 a = w0 + w1, b = w2 + w3;
+  vec2 lo = (i - 0.5 + w1 / a) / size, hi = (i + 1.5 + w3 / b) / size;
+  return (texture(u_wake, lo).rgb * a.x + texture(u_wake, vec2(hi.x, lo.y)).rgb * b.x) * a.y
+       + (texture(u_wake, vec2(lo.x, hi.y)).rgb * a.x + texture(u_wake, hi).rgb * b.x) * b.y;
+}
+
 float lens(float p, float q) {
   float d = abs(2.0 * p);
   return 52.747 * (-0.51 * p + 0.2495 * sign(p) * pow(d, 7.05) - 0.1695 * pow(d, 6.93)) * (1.0 - 0.115 * 4.0 * q * q);
@@ -46,13 +62,14 @@ vec3 shade(vec2 at) {
   float t = u_time;
 
   // The light sways slowly, and parts like water around the cursor.
-  s += u_amp * vec2(6.0 * sin(s.y * 0.011 + t * 0.5) + 4.0 * sin(s.y * 0.023 - t * 0.36 + s.x * 0.006),
-                    5.0 * cos(s.x * 0.009 - t * 0.42));
+  s += u_amp * vec2(9.0 * sin(s.y * 0.011 + t * 0.6) + 6.0 * sin(s.y * 0.023 - t * 0.43 + s.x * 0.006),
+                    8.0 * cos(s.x * 0.009 - t * 0.5));
   vec2 d = s - u_mouse.xy;
   float r = length(d) / 900.0;
   vec2 dir = d / max(length(d), 0.001);
-  float near = exp(-r * r * 14.0) * u_mouse.z;
-  s += dir * sin(r * 38.0 - t * 5.0) * exp(-r * 5.5) * 9.0 * u_mouse.z - d * exp(-r * r * 18.0) * 0.06 * u_mouse.z;
+  s += dir * sin(r * 38.0 - t * 5.0) * exp(-r * 5.5) * 12.0 * u_mouse.z - d * exp(-r * r * 18.0) * 0.08 * u_mouse.z;
+  vec3 w = wake(mix(at, s, 0.3));
+  s -= w.yz;
 
   vec2 m = light(s);
   float k = u_amp * u_color;
@@ -60,10 +77,20 @@ vec3 shade(vec2 at) {
   float rise = sin(6.2832 * (s.y / 620.0 + t / 8.0) + 1.3 * sin(s.x / 170.0 + t * 0.23));
   float body = smoothstep(0.08, 0.6, m.x);
   float l = m.x * (1.0 + k * 0.13 * sin(s.x * 0.0045 - t * 0.35 + s.y * 0.002));
-  l += k * m.y * body * (0.11 * rise - 0.02);
+  l += k * m.y * body * (0.17 * rise - 0.03);
   float h = m.y * (1.0 + k * 0.30 * (rise - 1.0));
-  l *= 1.0 + 0.30 * near;
-  h = min(1.0, h + 0.30 * near * body);
+  // Where the cursor passed, every fold heats up: dark red, red, ember, then peach on the brightest lines.
+  float hot = smoothstep(0.0, 1.0, w.x);
+  // Kept lower behind the copy: the left side on wide screens, the full width on phones.
+  vec2 q = (at - u_origin) / u_span;
+  float copy = smoothstep(0.34, 0.54, q.y) * max(smoothstep(0.58, 0.26, q.x), smoothstep(800.0, 560.0, u_span.x));
+  hot *= u_color * (1.0 - 0.5 * copy);
+  // It shows as folds of light, never as a flat patch.
+  vec2 z = mix(at - w.yz, s, 0.45);
+  float fold = 0.5 + 0.5 * sin(z.x * 0.062 + 1.4 * sin(z.x * 0.013 + 1.0) + 2.1 * sin(z.y * 0.0085 + t * 0.35) + 0.9 * sin(z.y * 0.021 - t * 0.5));
+  float thin = fold * fold * fold;
+  l += hot * (0.10 + 0.30 * fold + 0.52 * thin * hot) * (1.0 - 0.45 * m.x);
+  h = mix(h, 1.0, min(1.0, 1.4 * hot));
   float x = (clamp(l / 1.26, 0.0, 1.0) * 127.0 + 0.5) / 128.0;
   return mix(texture(u_ramp, vec2(x, 0.25)).rgb, texture(u_ramp, vec2(x, 0.75)).rgb, clamp(h, 0.0, 1.0));
 }
@@ -103,6 +130,102 @@ function readLight(picture: HTMLImageElement) {
     return { data, width, height }
 }
 
+/** A small fluid the cursor stirs: it carries the ember along, curls it and lets it cool. */
+function makeWake(width: number, height: number) {
+    const count = width * height
+    const zero = () => new Float32Array(count)
+    let u = zero()
+    let v = zero()
+    let dye = zero()
+    let a = zero()
+    let b = zero()
+    let c = zero()
+    const p = zero()
+    const div = zero()
+    const curl = zero()
+    const carry = (out: Float32Array, field: Float32Array, dt: number, keep: number) => {
+        for (let j = 1; j < height - 1; j++)
+            for (let i = 1, k = j * width + 1; i < width - 1; i++, k++) {
+                const x = Math.min(width - 1.501, Math.max(0.5, i - dt * u[k]))
+                const y = Math.min(height - 1.501, Math.max(0.5, j - dt * v[k]))
+                const x0 = x | 0
+                const y0 = y | 0
+                const fx = x - x0
+                const fy = y - y0
+                const q = y0 * width + x0
+                out[k] = keep * ((field[q] * (1 - fx) + field[q + 1] * fx) * (1 - fy) + (field[q + width] * (1 - fx) + field[q + width + 1] * fx) * fy)
+            }
+    }
+    return {
+        width,
+        height,
+        drop(x: number, y: number, dx: number, dy: number, size: number, ink: number) {
+            const reach = Math.ceil(size * 2.6)
+            for (let j = Math.max(1, Math.floor(y - reach)); j < Math.min(height - 1, y + reach + 1); j++)
+                for (let i = Math.max(1, Math.floor(x - reach)); i < Math.min(width - 1, x + reach + 1); i++) {
+                    const g = Math.exp(-((i - x) ** 2 + (j - y) ** 2) / (size * size))
+                    const k = j * width + i
+                    const m = Math.min(1, g * 0.55)
+                    u[k] += (dx - u[k]) * m
+                    v[k] += (dy - v[k]) * m
+                    dye[k] = Math.max(dye[k], Math.min(1, dye[k] + g * ink))
+                }
+        },
+        step(dt: number, t: number) {
+            for (let j = 1; j < height - 1; j++)
+                for (let i = 1, k = j * width + 1; i < width - 1; i++, k++) {
+                    const x = i / height
+                    const y = j / height
+                    u[k] += dt * width * 0.1 * (Math.sin(y * 9 + t * 0.9) + Math.sin(x * 5 - t * 0.6 + y * 4))
+                    v[k] += dt * width * 0.1 * (Math.cos(x * 8 - t * 0.7) + Math.sin(y * 5 + t * 0.5 - x * 3))
+                    curl[k] = (v[k + 1] - v[k - 1] - u[k + width] + u[k - width]) * 0.5
+                }
+            for (let j = 2; j < height - 2; j++)
+                for (let i = 2, k = j * width + 2; i < width - 2; i++, k++) {
+                    const gx = Math.abs(curl[k + 1]) - Math.abs(curl[k - 1])
+                    const gy = Math.abs(curl[k + width]) - Math.abs(curl[k - width])
+                    const force = (curl[k] * dt * 9) / (Math.hypot(gx, gy) + 0.001)
+                    u[k] += gy * force
+                    v[k] -= gx * force
+                }
+            for (let k = width; k < count - width; k++) div[k] = -0.5 * (u[k + 1] - u[k - 1] + v[k + width] - v[k - width])
+            for (let k = 0; k < count; k++) p[k] *= 0.8
+            for (let s = 0; s < 10; s++)
+                for (let j = 1; j < height - 1; j++)
+                    for (let i = 1, k = j * width + 1; i < width - 1; i++, k++) p[k] = (div[k] + p[k - 1] + p[k + 1] + p[k - width] + p[k + width]) * 0.25
+            for (let j = 1; j < height - 1; j++)
+                for (let i = 1, k = j * width + 1; i < width - 1; i++, k++) {
+                    u[k] -= 0.5 * (p[k + 1] - p[k - 1])
+                    v[k] -= 0.5 * (p[k + width] - p[k - width])
+                }
+            const drag = Math.exp(-dt * 1.7)
+            carry(a, u, dt, drag)
+            carry(b, v, dt, drag)
+            carry(c, dye, dt, Math.exp(-dt / 1.6))
+            ;[u, a] = [a, u]
+            ;[v, b] = [b, v]
+            ;[dye, c] = [c, dye]
+            let most = 0
+            for (let k = 0; k < count; k++) {
+                dye[k] = Math.max(0, dye[k] - dt * 0.04)
+                if (dye[k] > most) most = dye[k]
+            }
+            return most
+        },
+        /** Ember in red, push in green and blue, kept within a few fold widths. */
+        write(out: Float32Array, cell: number) {
+            for (let k = 0; k < count; k++) {
+                const x = u[k] * cell * 0.09
+                const y = v[k] * cell * 0.09
+                const cap = Math.min(1, dye[k] * 3) / (1 + Math.hypot(x, y) / 46)
+                out[k * 4] = dye[k]
+                out[k * 4 + 1] = x * cap
+                out[k * 4 + 2] = y * cap
+            }
+        },
+    }
+}
+
 interface Props {
     image?: { src: string; srcSet?: string; alt?: string }
     light?: { src: string }
@@ -114,8 +237,8 @@ interface Props {
 }
 
 /**
- * Red background with ember light moving through the folds. The still picture shows until the motion
- * is ready, and stays for visitors who prefer reduced motion.
+ * Red background with ember light moving through the folds. Moving the cursor paints a flowing
+ * trail of ember that cools back to red. The still picture shows until the motion is ready.
  *
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
@@ -129,7 +252,8 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
     useEffect(() => {
         const canvas = canvasRef.current
         if (isStatic || !motion || !map || !canvas) return
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+        // With reduced motion nothing moves by itself, but the color still answers the cursor.
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" })
         if (!gl) return
 
@@ -157,8 +281,10 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
         const uMouse = at("u_mouse")
         const uTime = at("u_time")
         const uAmp = at("u_amp")
+        const uSpan = at("u_span")
         gl.uniform1i(at("u_light"), 0)
         gl.uniform1i(at("u_ramp"), 1)
+        gl.uniform1i(at("u_wake"), 2)
         gl.uniform1f(at("u_color"), color / 100)
 
         const texture = (unit: number, inner: number, format: number, width: number, height: number, data: Float32Array) => {
@@ -172,6 +298,10 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
         ;[...COOL, ...WARM].forEach((value, i) => (ramp[Math.floor(i / 3) * 4 + (i % 3)] = value))
         texture(1, gl.RGBA16F, gl.RGBA, 128, 2, ramp)
 
+        let fluid = makeWake(2, 2)
+        let flow = new Float32Array(16)
+        texture(2, gl.RGBA16F, gl.RGBA, 2, 2, flow)
+
         let loaded = false
         let inView = true
         let frame = 0
@@ -181,7 +311,9 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
         let limit = 2
         let hover = 0
         let hoverTarget = 0
+        let wet = 0
         const mouse = { x: 720, y: 450, tx: 720, ty: 450 }
+        const brush = { x: 0, y: 0, tx: 0, ty: 0 }
         // Same crop as the still picture: cover the frame, leaning towards the focus point.
         const fit = { scale: 1, x: 0, y: 0 }
 
@@ -195,6 +327,45 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
             fit.scale = Math.max(width / 1440, height / 900)
             fit.x = (1440 - width / fit.scale) * (focus / 100)
             fit.y = (900 - height / fit.scale) / 2
+            const columns = Math.max(24, Math.round(Math.sqrt((13000 * width) / height)))
+            const rows = Math.max(24, Math.round((columns * height) / width))
+            if (columns !== fluid.width || rows !== fluid.height) {
+                fluid = makeWake(columns, rows)
+                flow = new Float32Array(columns * rows * 4)
+                gl.activeTexture(gl.TEXTURE2)
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, columns, rows, 0, gl.RGBA, gl.FLOAT, flow)
+            }
+        }
+        // Moving the cursor lays down ember and pushes the light along. A resting cursor adds nothing.
+        const paint = (dt: number) => {
+            const reach = 1 - Math.exp(-dt / 0.06)
+            const x = brush.x
+            const y = brush.y
+            brush.x += (brush.tx - x) * reach
+            brush.y += (brush.ty - y) * reach
+            const width = fluid.width
+            const height = fluid.height
+            const dx = (brush.x - x) * width
+            const dy = (brush.y - y) * height
+            const far = Math.hypot(dx, dy)
+            if (far < 0.001) return
+            const size = Math.max(0.052 * width, (64 / canvas.clientWidth) * width)
+            const steps = Math.max(1, Math.ceil(far / (size * 0.4)))
+            const amount = Math.min(1, (far / dt / width) * 2.4) * Math.min(1, dt * 26)
+            for (let i = 1; i <= steps; i++)
+                fluid.drop(x * width + (dx * i) / steps, y * height + (dy * i) / steps, (dx / dt) * 0.55, (dy / dt) * 0.55, size, amount)
+            wet = 1
+        }
+        const stir = (seconds: number) => {
+            if (!hoverTarget && wet <= 0.01) return
+            const steps = Math.max(1, Math.min(4, Math.ceil(seconds / 0.02)))
+            for (let i = 0; i < steps; i++) {
+                if (hoverTarget) paint(seconds / steps)
+                wet = Math.max(fluid.step(seconds / steps, clock), 0)
+            }
+            fluid.write(flow, 1440 / fluid.width)
+            gl.activeTexture(gl.TEXTURE2)
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, fluid.width, fluid.height, gl.RGBA, gl.FLOAT, flow)
         }
         const render = (now: number) => {
             const passed = last ? now - last : 16
@@ -210,11 +381,13 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
             mouse.x += (mouse.tx - mouse.x) * 0.08
             mouse.y += (mouse.ty - mouse.y) * 0.08
             hover += (hoverTarget - hover) * 0.06
-            const ease = Math.min(1, clock / 2.5)
+            stir(Math.min(passed, 66) / 1000)
+            const ease = calm ? 0 : Math.min(1, clock / 2.5)
+            gl.uniform2f(uSpan, canvas.clientWidth / fit.scale, canvas.clientHeight / fit.scale)
             gl.uniform2f(uView, canvas.width, canvas.height)
             gl.uniform2f(uOrigin, fit.x, fit.y)
             gl.uniform1f(uStep, canvas.clientWidth / canvas.width / fit.scale)
-            gl.uniform3f(uMouse, mouse.x, mouse.y, hover)
+            gl.uniform3f(uMouse, mouse.x, mouse.y, calm ? 0 : hover)
             gl.uniform1f(uTime, clock)
             gl.uniform1f(uAmp, ease * ease * (3 - 2 * ease))
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
@@ -250,14 +423,30 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
             const box = canvas.getBoundingClientRect()
             const x = event.clientX - box.left
             const y = event.clientY - box.top
-            hoverTarget = event.pointerType !== "touch" && x >= 0 && x <= box.width && y >= 0 && y <= box.height ? 1 : 0
-            if (hoverTarget) {
-                mouse.tx = fit.x + x / fit.scale
-                mouse.ty = fit.y + y / fit.scale
+            const inside = x >= 0 && x <= box.width && y >= 0 && y <= box.height
+            if (!inside) {
+                hoverTarget = 0
+                return
             }
+            brush.tx = x / box.width
+            brush.ty = y / box.height
+            mouse.tx = fit.x + x / fit.scale
+            mouse.ty = fit.y + y / fit.scale
+            if (!hoverTarget) {
+                brush.x = brush.tx
+                brush.y = brush.ty
+                if (hover < 0.05) {
+                    mouse.x = mouse.tx
+                    mouse.y = mouse.ty
+                }
+            }
+            hoverTarget = 1
         }
         const onLeave = () => {
             hoverTarget = 0
+        }
+        const onLift = (event: PointerEvent) => {
+            if (event.pointerType === "touch") hoverTarget = 0
         }
         const onLost = () => {
             loaded = false
@@ -265,6 +454,8 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
             update()
         }
         window.addEventListener("pointermove", onMove, { passive: true })
+        window.addEventListener("pointerup", onLift)
+        window.addEventListener("pointercancel", onLift)
         document.documentElement.addEventListener("pointerleave", onLeave)
         document.addEventListener("visibilitychange", update)
         canvas.addEventListener("webglcontextlost", onLost)
@@ -283,6 +474,8 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
             sizes.disconnect()
             views.disconnect()
             window.removeEventListener("pointermove", onMove)
+            window.removeEventListener("pointerup", onLift)
+            window.removeEventListener("pointercancel", onLift)
             document.documentElement.removeEventListener("pointerleave", onLeave)
             document.removeEventListener("visibilitychange", update)
             canvas.removeEventListener("webglcontextlost", onLost)
