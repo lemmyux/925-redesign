@@ -83,6 +83,9 @@ const WARM = [10,2,3,11,2,3,11,2,3,12,2,3,14,2,3,15,2,4,16,2,4,18,3,4,20,3,5,22,
 const SHADE =
     "linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 62%,rgba(0,0,0,0.8) 88%,rgba(0,0,0,0.95) 100%),linear-gradient(90deg,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.25) 50%,rgba(0,0,0,0) 80%)"
 
+// Framer compresses pictures, which would spoil the light map, so the exact file is asked for.
+const exact = (src: string) => (src.includes("framerusercontent.com") ? `${src.split("?")[0]}?lossless=1` : src)
+
 /** The light map is a picture: red and green hold the light in fine steps, blue holds where the ember goes. */
 function readLight(picture: HTMLImageElement) {
     const canvas = document.createElement("canvas")
@@ -240,7 +243,7 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
             setReady(true)
             update()
         }
-        picture.src = map
+        picture.src = exact(map)
 
         // The copy sits on top of the background, so the pointer is followed on the window.
         const onMove = (event: PointerEvent) => {
