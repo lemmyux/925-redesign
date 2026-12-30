@@ -24,10 +24,11 @@ uniform float u_amp;
 uniform float u_color;
 out vec4 result;
 
+// Light maps come in two sizes: one point every 3 units, or every 6 for the light file.
 // Smooth cubic lookup: x is the light, y says how far it may turn to ember.
 vec2 light(vec2 at) {
   vec2 size = vec2(textureSize(u_light, 0));
-  vec2 p = clamp((at + 40.0) / 3.0, vec2(0.0), size - 1.0);
+  vec2 p = clamp((at + 40.0) / (size.x < 400.0 ? 6.0 : 3.0), vec2(0.0), size - 1.0);
   vec2 i = floor(p), f = p - i, g = 1.0 - f;
   vec2 w0 = g * g * g / 6.0, w1 = 2.0 / 3.0 - 0.5 * f * f * (2.0 - f);
   vec2 w3 = f * f * f / 6.0, w2 = 2.0 / 3.0 - 0.5 * g * g * (2.0 - g);
@@ -111,6 +112,7 @@ const SHADE =
     "linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 62%,rgba(0,0,0,0.8) 88%,rgba(0,0,0,0.95) 100%),linear-gradient(90deg,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.25) 50%,rgba(0,0,0,0) 80%)"
 
 // Framer compresses pictures, which would spoil the light map, so the exact file is asked for.
+const FIRST = { fetchpriority: "high" } as Record<string, string>
 const exact = (src: string) => (src.includes("framerusercontent.com") ? `${src.split("?")[0]}?lossless=1` : src)
 
 /** The light map is a picture: red and green hold the light in fine steps, blue holds where the ember goes. */
@@ -382,7 +384,7 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
             mouse.y += (mouse.ty - mouse.y) * 0.08
             hover += (hoverTarget - hover) * 0.06
             stir(Math.min(passed, 66) / 1000)
-            const ease = calm ? 0 : Math.min(1, clock / 2.5)
+            const ease = calm ? 0 : Math.min(1, clock / 1.2)
             gl.uniform2f(uSpan, canvas.clientWidth / fit.scale, canvas.clientHeight / fit.scale)
             gl.uniform2f(uView, canvas.width, canvas.height)
             gl.uniform2f(uOrigin, fit.x, fit.y)
@@ -408,6 +410,7 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
         let cancelled = false
         const picture = new Image()
         picture.crossOrigin = "anonymous"
+        picture.fetchPriority = "high"
         picture.onload = () => {
             const read = cancelled ? null : readLight(picture)
             if (!read) return
@@ -485,7 +488,9 @@ export default function HeroEmber({ image, light, focus = 50, color = 100, speed
     const fill: CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%" }
     return (
         <div aria-hidden="true" style={{ ...style, position: "relative", overflow: "hidden", background: "#0a0203", pointerEvents: "none" }}>
-            {image?.src && <img src={image.src} srcSet={image.srcSet} sizes="max(100vw, 160vh)" alt="" style={{ ...fill, objectFit: "cover", objectPosition: `${focus}% 50%` }} />}
+            {/* Asked for in the page itself, so the motion can start as soon as the scripts run. */}
+            {motion && map && <link rel="preload" as="image" href={exact(map)} crossOrigin="anonymous" {...FIRST} />}
+            {image?.src && <img {...FIRST} src={image.src} srcSet={image.srcSet} sizes="max(100vw, 160vh)" alt="" style={{ ...fill, objectFit: "cover", objectPosition: `${focus}% 50%` }} />}
             <canvas ref={canvasRef} style={{ ...fill, opacity: ready ? 1 : 0, transition: "opacity .4s ease" }} />
             <div style={{ ...fill, background: SHADE }} />
             <div style={{ position: "absolute", left: 0, right: 0, bottom: -1, height: 14, background: "linear-gradient(to bottom, rgba(0,0,0,0.76), #000 90%)" }} />
