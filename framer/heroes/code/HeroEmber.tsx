@@ -83,8 +83,8 @@ vec3 shade(vec2 at) {
   float hot = smoothstep(0.0, 1.0, w.x);
   // Kept lower behind the copy: the left side on wide screens, the full width on phones.
   vec2 q = (at - u_origin) / u_span;
-  float copy = smoothstep(0.34, 0.54, q.y) * max(smoothstep(0.58, 0.26, q.x), smoothstep(800.0, 560.0, u_span.x));
-  hot *= u_color * (1.0 - 0.5 * copy);
+  float copy = smoothstep(0.34, 0.54, q.y) * max(smoothstep(0.74, 0.46, q.x), smoothstep(800.0, 560.0, u_span.x));
+  hot *= u_color * (1.0 - 0.62 * copy);
   // It shows as folds of light, never as a flat patch.
   vec2 z = mix(at - w.yz, s, 0.45);
   float fold = 0.5 + 0.5 * sin(z.x * 0.062 + 1.4 * sin(z.x * 0.013 + 1.0) + 2.1 * sin(z.y * 0.0085 + t * 0.35) + 0.9 * sin(z.y * 0.021 - t * 0.5));
