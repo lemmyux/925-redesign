@@ -1,0 +1,85 @@
+/* Blog listing and article pages (blog.ts). The export has inline styles, so overrides need !important. */
+.bl-press { cursor: pointer; }
+:is(.bl-press, .bl-clear, .bl-title, .bl-link, .bl-table):focus-visible { outline: 2px solid #fcfcfc; outline-offset: 2px; }
+
+.bl-find, .bl-find :is([data-name="Search section"], [data-name="Filters"], [data-name="Dropdowns"]) { overflow: visible !important; }
+.bl-find [data-name="Search section"] { position: relative; z-index: 2; }
+.bl-input { flex: 1 1 0; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: #fcfcfc; font: 400 20px/1.5 "Instrument Sans", sans-serif; letter-spacing: -0.01em; }
+.bl-input::placeholder { color: #ababab; opacity: 1; }
+.bl-input::-webkit-search-cancel-button { display: none; }
+[data-name="Search bar"]:focus-within { box-shadow: inset 0 0 0 1px #fcfcfc !important; }
+
+.bl-find [data-name="Industry"] > *, .bl-find [data-name^="Dropdown ·"], .bl-find [data-name="Pagination"] > * { transition: background-color .2s ease, box-shadow .2s ease; }
+.bl-find :is([data-name="Industry"] > [aria-pressed="false"], [data-name^="Dropdown ·"], [data-name="Pagination"] > .bl-press:not([aria-current])):hover { box-shadow: inset 0 0 0 1px #fcfcfc !important; }
+.bl-find .is-empty { opacity: .4; }
+.bl-dd { position: relative; }
+.bl-dd [data-name^="Dropdown"] > .v:last-child { transition: transform .25s ease; }
+.bl-dd.is-open [data-name^="Dropdown"] > .v:last-child { transform: rotate(180deg); }
+.bl-menu { position: absolute !important; right: 0; top: calc(100% + 8px); z-index: 5; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; box-shadow: inset 0 0 0 1px #39393b, 0 24px 48px rgba(0, 0, 0, .6) !important; }
+.bl-dd.is-open .bl-menu { opacity: 1; visibility: visible; transform: none; }
+.bl-menu > :hover { background: #28282a !important; }
+
+.bl-find [data-name="Results line"] { column-gap: 16px; }
+.bl-find [data-name="Results line"] > p:last-child { margin-left: auto; }
+.bl-clear { padding: 0; border: 0; background: none; color: #fcfcfc; font: 500 14px/1.5 "Instrument Sans", sans-serif; text-decoration: underline; text-decoration-color: #e11438; text-underline-offset: 4px; cursor: pointer; }
+.bl-clear[hidden], .bl-find [data-name="Pagination"][hidden] { display: none !important; }
+.bl-none { grid-column: 1 / -1; padding: 48px 0; color: #ababab; font: 400 20px/1.5 "Instrument Sans", sans-serif; }
+
+.bl-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px !important; align-self: stretch !important; overflow: visible !important; }
+.bl-grid > .bl-card { min-width: 0; }
+.bl-grid :is([data-name="Cover"], [data-name="Copy"], [data-name="Copy"] > p) { width: 100% !important; }
+.bl-grid [data-name="Cover"] { height: auto !important; aspect-ratio: 558 / 392; background-size: cover !important; background-position: center !important; }
+.bl-grid [data-name="Open"] { left: auto !important; right: 16px; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.bl-grid .bl-card:hover [data-name="Open"] { transform: scale(1.15); }
+.bl-grid [data-name="Tags"] { flex-wrap: wrap; row-gap: 8px; }
+.bl-card { cursor: pointer; }
+.bl-title { color: inherit; text-decoration: none; background: linear-gradient(#e11438, #e11438) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
+.bl-card:hover .bl-title { background-size: 100% 1px; }
+.bl-find .is-off { opacity: .35; }
+
+.bl-article { overflow: visible !important; }
+.bl-link { color: #fcfcfc; text-decoration: underline; text-decoration-color: #e11438; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.bl-link:hover { color: #e11438; }
+[data-name="Red call to action"] .bl-link { text-decoration-color: #fcfcfc; }
+[data-name="Red call to action"] .bl-link:hover { color: #fcfcfc; }
+.bl-table { max-width: 100%; border-radius: 14px; overflow-x: auto; }
+.bl-code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; }
+.bl-pre { margin: 0; box-sizing: border-box; max-width: 100%; padding: 24px; border-radius: 14px; background: rgba(252, 252, 252, .06); color: rgba(252, 252, 252, .8); font: 14px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bl-rail { position: absolute; left: 294px; top: 100px; bottom: 100px; width: 42px; }
+.bl-rail > .f { position: sticky !important; left: 0 !important; top: 120px !important; height: auto !important; overflow: visible !important; }
+.bl-rail { transition: opacity .25s ease, visibility .25s; }
+.bl-rail.is-behind { opacity: 0; visibility: hidden; }
+.bl-rail .bl-press { transition: background-color .2s ease; }
+.bl-rail .bl-press:hover { background: #e11438; }
+/* Controls never wait for the scroll reveal. */
+:is(.bl-menu, .bl-article .faq-item, .bl-find [data-name="Filters"], .bl-find [data-name="Results line"]) p { opacity: 1 !important; transform: none !important; }
+
+@media (max-width: 1199px) {
+  .fluid .bl-find [data-name="Filters"] { flex-wrap: wrap; row-gap: 16px !important; }
+  .fluid .bl-find [data-name="Industry"] { flex-wrap: wrap; row-gap: 8px; max-width: 100%; }
+  .fluid .bl-grid { gap: 48px 16px !important; }
+  .fluid .bl-table { overflow-x: auto; }
+  .fluid .bl-table [data-name="Table"] { max-width: none; }
+  .fluid .bl-table :is(.f, p) { max-width: none; }
+  .fluid .bl-rail { position: static; width: 640px; max-width: 100%; }
+  .fluid .bl-rail > .f { position: relative !important; top: 0 !important; width: 100% !important; flex-direction: row !important; column-gap: 12px; }
+  .fluid [data-name="Title row"] { flex-direction: column !important; row-gap: 32px; }
+  .fluid [data-name="Title row"] > * { width: 100% !important; flex: none !important; }
+  .fluid [data-name="Title + details"] [data-name="Details"] { flex-wrap: wrap; gap: 16px 32px; justify-content: flex-start !important; }
+}
+@media (max-width: 767px) {
+  .fluid .bl-grid { grid-template-columns: minmax(0, 1fr); row-gap: 48px !important; }
+  .fluid .bl-input { font-size: 16px; }
+  .fluid .bl-find [data-name="Search bar"] { padding-left: 18px !important; column-gap: 10px !important; }
+  .fluid .bl-find [data-name="Dropdowns"] { width: 100%; }
+  .fluid .bl-dd { flex: 1 1 0; min-width: 0; }
+  .fluid .bl-dd [data-name^="Dropdown"] > p { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .fluid .bl-dd:first-child .bl-menu { left: 0; right: auto; }
+  .fluid .bl-menu { max-width: calc(100vw - 2 * var(--pad)); }
+  .fluid .bl-find [data-name="Pagination"] { column-gap: 4px !important; }
+  .fluid .bl-find [data-name="Pagination"] > * { width: 44px !important; height: 44px !important; }
+  .fluid .bl-find [data-name="Pagination"]:has(> :nth-child(8)) > .is-near { display: none !important; }
+  .fluid .bl-pair { flex-direction: column !important; row-gap: 4px; }
+  .fluid .bl-pair > p { width: 100% !important; flex: none !important; }
+  .fluid .bl-article :is(.f[data-name="TL;DR"], [data-name^="Project ·"], [data-name="Conclusion"], [data-name="Red call to action"]) { padding: 24px !important; }
+}

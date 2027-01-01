@@ -1,0 +1,28 @@
+/* 404 page (Figma 2921:655): "404" made of specks, message and two buttons. notFound.ts runs the specks. */
+.prototype-page > .nf {
+  position: relative; box-sizing: border-box; width: 1440px; height: 900px !important; padding: 166px 0 0 !important;
+  display: flex !important; flex-direction: column; align-items: center; row-gap: 0 !important; flex-shrink: 0;
+  background: #000; overflow: hidden; touch-action: pan-y;
+}
+.nf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nf-art { width: 1010px; height: 408px; flex-shrink: 0; }
+.nf .nf-label { margin: 48px 0 0; font: 500 12px/1.33 "Instrument Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #ababab; }
+.nf .nf-title { margin: 24px 0 0; font: 400 48px/1.1 "Instrument Serif", serif; letter-spacing: -.04em; text-align: center; text-wrap: balance; color: #fcfcfc; }
+.nf .nf-title em { font-style: italic; color: #e11438; }
+.nf-actions { position: relative; display: flex; gap: 8px; margin-top: 24px; }
+.nf-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 20px; border: 0; border-radius: 999px; font: 500 16px/1.6 "Instrument Sans", sans-serif; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: opacity .2s ease; }
+.nf-button:hover { opacity: .85; }
+.nf-button:focus-visible { outline: 2px solid #fcfcfc; outline-offset: 3px; }
+.nf-button-white { background: #fcfcfc; color: #e11438; }
+.nf-button-red { background: #e11438; color: #fcfcfc; }
+.nf-owl { position: absolute; left: -20px; top: -20px; pointer-events: none; opacity: 0; will-change: transform; transition: opacity .2s ease; }
+.nf.has-owl { cursor: none; }
+.nf.has-owl .nf-owl { opacity: 1; }
+
+@media (max-width: 1199px) {
+  .prototype-page > .nf { width: 100% !important; height: auto !important; min-height: min(100svh, 900px); justify-content: center; padding: 140px 24px 80px !important; }
+  .nf-art { width: 100%; height: auto; aspect-ratio: 1010 / 408; }
+}
+@media (max-width: 767px) {
+  .nf .nf-title { font-size: 36px; }
+}
